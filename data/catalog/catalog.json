@@ -1,0 +1,1069 @@
+[
+  {
+    "id": "mudo_march_sofa",
+    "name": "March Velvet 3-Seater Sofa",
+    "brand": "Mudo",
+    "category": "sofa",
+    "style": "Lounge",
+    "styleTags": [
+      "Lounge",
+      "Modern"
+    ],
+    "priceTry": 99990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Polyester velvet, black wood legs",
+    "dimensions_m": {
+      "w": 2.15,
+      "d": 1,
+      "h": 0.9
+    },
+    "thumbnailUrl": "/catalog/images/mudo_march_sofa.jpg",
+    "glbUrl": "/catalog/models/mudo_march_sofa.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab44d2a/tLsikE2F-p7fnpPN3xJC4_mudo_march_sofa.glb",
+    "sourceUrl": "https://www.mudo.com.tr/march-koltuk-casino-terracotta-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a222d4-7375-7153-9d9b-a53bc60864b6",
+    "generationSec": 92.2,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "variants": [
+      {
+        "id": "terracotta",
+        "label": "Terracotta Velvet",
+        "hex": "#a94d38",
+        "glbUrl": "/catalog/models/mudo_march_sofa.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab44d2a/tLsikE2F-p7fnpPN3xJC4_mudo_march_sofa.glb",
+        "thumbnailUrl": "/catalog/images/mudo_march_sofa.jpg",
+        "requestId": "01a222d4-7375-7153-9d9b-a53bc60864b6",
+        "generationSec": 92.2,
+        "costUsd": 0.3,
+        "default": true
+      },
+      {
+        "id": "forest_green",
+        "label": "Forest Green Velvet",
+        "hex": "#284a3c",
+        "glbUrl": "/catalog/models/mudo_march_sofa_forest_green.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4516e/9UsPwjylFrNuxMk6mve2n_game.glb",
+        "thumbnailUrl": "/catalog/images/mudo_march_sofa_forest_green.jpg",
+        "recolorRequestId": "01a223a8-c760-7be2-bd88-d2801e566597",
+        "requestId": "01a223aa-678a-7963-890a-761003a05890",
+        "generationSec": 163.4,
+        "costUsd": 0.348
+      },
+      {
+        "id": "linen_beige",
+        "label": "Warm Linen Beige",
+        "hex": "#d4c5b0",
+        "glbUrl": "/catalog/models/mudo_march_sofa_linen_beige.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45173/TBkgurNiv1vas5mOoQwo1_game.glb",
+        "thumbnailUrl": "/catalog/images/mudo_march_sofa_linen_beige.jpg",
+        "recolorRequestId": "01a223a8-c76f-7243-9530-7eb16bc93f26",
+        "requestId": "01a223aa-678c-7132-a02e-2b174aa4b3c1",
+        "generationSec": 219.6,
+        "costUsd": 0.348
+      }
+    ]
+  },
+  {
+    "id": "vivense_masse_corner_sofa",
+    "name": "Masse L-Shaped Corner Sofa (Cream)",
+    "brand": "Vivense",
+    "category": "sofa",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Lounge"
+    ],
+    "priceTry": 27899,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Textured cream woven fabric, walnut wood legs",
+    "dimensions_m": {
+      "w": 2.85,
+      "d": 2.3,
+      "h": 0.76
+    },
+    "thumbnailUrl": "/catalog/images/vivense_masse_corner_sofa.jpg",
+    "glbUrl": "/catalog/models/vivense_masse_corner_sofa.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45174/llB7xR-3Fxtq-HiD7BvHS_game.glb",
+    "sourceUrl": "https://www.vivense.com/masse-kose-koltuk-krem-sol-kose-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "isolateRequestId": "01a223a8-c7ac-7d42-a3c0-f7377c462a81",
+    "requestId": "01a223aa-678c-7333-ba8a-890870187bb6",
+    "generationSec": 230.6,
+    "triangles": 30000,
+    "costUsd": 0.348
+  },
+  {
+    "id": "kelebek_tune_armchair",
+    "name": "Tune Cantilever Lounge Armchair (Burnt Orange)",
+    "brand": "Kelebek",
+    "category": "armchair",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Lounge"
+    ],
+    "priceTry": 27569,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Textured burnt-orange cotton weave, tubular black steel frame, walnut armrests",
+    "dimensions_m": {
+      "w": 0.75,
+      "d": 0.85,
+      "h": 0.95
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_tune_armchair.jpg",
+    "glbUrl": "/catalog/models/kelebek_tune_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4517b/K3A05Xk2zkhkgrzbRGyKC_game.glb",
+    "sourceUrl": "https://www.kelebek.com/tune-berjer-pamuk-dokulu-turuncu-3120017376",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a223aa-6ca0-79b2-bdb7-df95a1e537fc",
+    "generationSec": 292.3,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "tepehome_carmen_table",
+    "name": "Carmen Stone-Top Dining Table (180×108)",
+    "brand": "Tepe Home",
+    "category": "table",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Minimal"
+    ],
+    "priceTry": 33100,
+    "listPriceTry": 55167,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Charcoal stone-textured top, angled matte black legs",
+    "dimensions_m": {
+      "w": 1.8,
+      "d": 1.08,
+      "h": 0.75
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_carmen_table.jpg",
+    "glbUrl": "/catalog/models/tepehome_carmen_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4515a/4mu74wRr_HE0QKHEFJSTn_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/carmen-sabit-yemek-masasi-p-1009324",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a223a8-f1e9-7f42-ad67-4cc2e6a60a5e",
+    "generationSec": 62.7,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_rachel_table",
+    "name": "Rachel Ceramic Coffee Table (120×80)",
+    "brand": "Mudo",
+    "category": "coffee_table",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Modern"
+    ],
+    "priceTry": 99990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Porcelain ceramic top, champagne iron base",
+    "dimensions_m": {
+      "w": 1.2,
+      "d": 0.8,
+      "h": 0.4
+    },
+    "thumbnailUrl": "/catalog/images/mudo_rachel_table.jpg",
+    "glbUrl": "/catalog/models/mudo_rachel_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab44d2a/RHHOnoNtMvug-e3kouT27_mudo_rachel_table.glb",
+    "sourceUrl": "https://www.mudo.com.tr/rachel-kahve-sehpasi-120x80x40-cm-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a222db-e9df-7b53-9499-f233f06fb6c1",
+    "generationSec": 186.3,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_wabi_console",
+    "name": "Wabi Solid Oak Console (180×40)",
+    "brand": "Mudo",
+    "category": "storage",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Minimal"
+    ],
+    "priceTry": 169990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Solid oak",
+    "dimensions_m": {
+      "w": 1.8,
+      "d": 0.4,
+      "h": 0.85
+    },
+    "thumbnailUrl": "/catalog/images/mudo_wabi_console.jpg",
+    "glbUrl": "/catalog/models/mudo_wabi_console.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab44d2b/q_a0q2q3GWmCNzBXkPhs5_mudo_wabi_console.glb",
+    "sourceUrl": "https://www.mudo.com.tr/wabi-konsol-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a222db-e9fb-7da0-833c-5b74efe36d8c",
+    "generationSec": 228.4,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_vesta_lamp",
+    "name": "Vesta Arched Floor Lamp (Burgundy & Cream)",
+    "brand": "Vivense",
+    "category": "lighting",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Modern"
+    ],
+    "priceTry": 2399,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Powder-coated burgundy steel arch, glossy cream metal dome shade",
+    "dimensions_m": {
+      "w": 0.3,
+      "d": 0.35,
+      "h": 1.5
+    },
+    "thumbnailUrl": "/catalog/images/vivense_vesta_lamp.jpg",
+    "glbUrl": "/catalog/models/vivense_vesta_lamp.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45173/_VdqoGsYV1hwoH88H8wcq_game.glb",
+    "sourceUrl": "https://www.vivense.com/vesta-lambader-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "isolateRequestId": "01a223a8-c89e-7a32-a864-6c3e375a77c2",
+    "requestId": "01a223aa-678e-7710-9d40-a6c3235c5382",
+    "generationSec": 219.4,
+    "triangles": 30000,
+    "costUsd": 0.348
+  },
+  {
+    "id": "tepehome_edmond_sofa",
+    "name": "Edmond Ivory Linen 3-Seater Sofa",
+    "brand": "Tepe Home",
+    "category": "sofa",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Lounge"
+    ],
+    "priceTry": 53600,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Ivory textured linen-blend upholstery, walnut wood legs",
+    "dimensions_m": {
+      "w": 2.41,
+      "d": 0.97,
+      "h": 0.84
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_edmond_sofa.jpg",
+    "glbUrl": "/catalog/models/tepehome_edmond_sofa.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4560e/IRucyg-rodUFRIhnGX1NK_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/edmond-uclu-koltuk-p-1009028",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22460-3c7c-74e2-89f8-28d02d085a89",
+    "generationSec": 87.2,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 97455
+  },
+  {
+    "id": "kelebek_noven_sofa",
+    "name": "Noven Warm Beige 3-Seater Sofa",
+    "brand": "Kelebek",
+    "category": "sofa",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Lounge"
+    ],
+    "priceTry": 50982,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Warm beige woven chenille fabric, rounded bolster arms",
+    "dimensions_m": {
+      "w": 2.47,
+      "d": 0.96,
+      "h": 0.81
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_noven_sofa.jpg",
+    "glbUrl": "/catalog/models/kelebek_noven_sofa.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45628/J-F5VbXaLQOOz25yjQb3X_game.glb",
+    "sourceUrl": "https://www.kelebek.com/noven-uclu-koltuk-3120031238",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22463-f2fd-7022-aa3b-b11bb1757195",
+    "generationSec": 107.1,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_side_coffee_table",
+    "name": "Side Fluted Oak Round Coffee Table (Ø80)",
+    "brand": "Vivense",
+    "category": "coffee_table",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Minimal"
+    ],
+    "priceTry": 3372,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Natural oak-grain round top, fluted wooden drum pedestal",
+    "dimensions_m": {
+      "w": 0.8,
+      "d": 0.8,
+      "h": 0.4
+    },
+    "thumbnailUrl": "/catalog/images/vivense_side_coffee_table.jpg",
+    "glbUrl": "/catalog/models/vivense_side_coffee_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45604/bSyKp0A4kIFSYSMQl4t_h_game.glb",
+    "sourceUrl": "https://www.vivense.com/side-yuvarlak-citali-orta-sehpa-naturel-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245d-c991-7ac0-ae62-b8d5a2d334dd",
+    "generationSec": 155.4,
+    "triangles": 29994,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_lagos_armchair",
+    "name": "Lagos Ivory Boucle Swivel Armchair",
+    "brand": "Mudo",
+    "category": "armchair",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Lounge"
+    ],
+    "priceTry": 99990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Ivory textured boucle upholstery, concealed swivel base",
+    "dimensions_m": {
+      "w": 0.89,
+      "d": 0.89,
+      "h": 0.71
+    },
+    "thumbnailUrl": "/catalog/images/mudo_lagos_armchair.jpg",
+    "glbUrl": "/catalog/models/mudo_lagos_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab455fa/x-95OgzsVtJeIJ0JwwslY_game.glb",
+    "sourceUrl": "https://www.mudo.com.tr/lagos-berjer-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245b-8a73-77f1-b893-b4eb9312a0c5",
+    "generationSec": 194.5,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "tepehome_roma_sofa",
+    "name": "Roma Espresso Velvet 3-Seater Sofa",
+    "brand": "Tepe Home",
+    "category": "sofa",
+    "style": "Lounge",
+    "styleTags": [
+      "Lounge",
+      "Warm Wood"
+    ],
+    "priceTry": 49400,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Espresso velvet fabric, classic rolled armrests, dark wood feet",
+    "dimensions_m": {
+      "w": 2.3,
+      "d": 0.95,
+      "h": 0.7
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_roma_sofa.jpg",
+    "glbUrl": "/catalog/models/tepehome_roma_sofa.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4560e/X1eoj8Cct9azYt5T5L0zr_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/roma-uclu-koltuk-p-1009201",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22460-74cd-7de1-9eb6-0f509e8bb7a5",
+    "generationSec": 80.9,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 89818
+  },
+  {
+    "id": "kelebek_savia_sofa",
+    "name": "Savia Cocoa Velvet 2-Seater Sofa",
+    "brand": "Kelebek",
+    "category": "sofa",
+    "style": "Lounge",
+    "styleTags": [
+      "Lounge",
+      "Warm Wood"
+    ],
+    "priceTry": 26950,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Cocoa brown velvet-textured upholstery, natural wood dowel legs",
+    "dimensions_m": {
+      "w": 1.88,
+      "d": 0.98,
+      "h": 0.69
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_savia_sofa.jpg",
+    "glbUrl": "/catalog/models/kelebek_savia_sofa.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4562b/AvS4HJctJwFm1L7H-xCA__game.glb",
+    "sourceUrl": "https://www.kelebek.com/savia-ikili-koltuk-kadife-dokulu-kahve-3120031084",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22464-5eba-7363-a4d3-1c0290428052",
+    "generationSec": 109,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_lesley_coffee_table",
+    "name": "Lesley Travertine Square Coffee Table (80×80)",
+    "brand": "Vivense",
+    "category": "coffee_table",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Modern"
+    ],
+    "priceTry": 3514,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Matte travertine-effect plinth, recessed architectural base",
+    "dimensions_m": {
+      "w": 0.8,
+      "d": 0.8,
+      "h": 0.35
+    },
+    "thumbnailUrl": "/catalog/images/vivense_lesley_coffee_table.jpg",
+    "glbUrl": "/catalog/models/vivense_lesley_coffee_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45603/BIXDE4NQy58ZlD8lS8fOr_game.glb",
+    "sourceUrl": "https://www.vivense.com/lesley-kare-orta-sehpa-traverten-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245e-8e2a-7c20-a5ef-8becf54ef247",
+    "generationSec": 89.5,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_bond_armchair",
+    "name": "Bond Taupe Boucle Lounge Chair",
+    "brand": "Mudo",
+    "category": "armchair",
+    "style": "Lounge",
+    "styleTags": [
+      "Lounge",
+      "Minimal"
+    ],
+    "priceTry": 59990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Warm taupe boucle fabric, matte black plinth base",
+    "dimensions_m": {
+      "w": 0.7,
+      "d": 0.9,
+      "h": 0.65
+    },
+    "thumbnailUrl": "/catalog/images/mudo_bond_armchair.jpg",
+    "glbUrl": "/catalog/models/mudo_bond_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45604/XcUz_au3o4Bas44doQBkG_game.glb",
+    "sourceUrl": "https://www.mudo.com.tr/bond-berjer-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245c-3ba3-7880-9076-0dc887a7a014",
+    "generationSec": 253,
+    "triangles": 30000,
+    "costUsd": 0.348,
+    "isolateRequestId": "01a2245b-8a88-7ba2-b29b-c1cf426984eb"
+  },
+  {
+    "id": "tepehome_oregon_armchair",
+    "name": "Oregon Cream Boucle Barrel Armchair",
+    "brand": "Tepe Home",
+    "category": "armchair",
+    "style": "Lounge",
+    "styleTags": [
+      "Lounge",
+      "Minimal"
+    ],
+    "priceTry": 23300,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Cream boucle upholstery, wrap-around barrel back, swivel plinth",
+    "dimensions_m": {
+      "w": 0.95,
+      "d": 0.85,
+      "h": 0.71
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_oregon_armchair.jpg",
+    "glbUrl": "/catalog/models/tepehome_oregon_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45619/ii_ILZLapCif0NafAp9RJ_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/oregon-berjer-p-1008873",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22461-0793-7b82-a120-40a7063a99b2",
+    "generationSec": 148.7,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 42364
+  },
+  {
+    "id": "kelebek_lisa_armchair",
+    "name": "Lisa Deep Emerald Rocking Lounge Chair",
+    "brand": "Kelebek",
+    "category": "armchair",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Lounge"
+    ],
+    "priceTry": 19296,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Deep emerald cotton weave, bentwood oak rocking runners",
+    "dimensions_m": {
+      "w": 0.73,
+      "d": 0.96,
+      "h": 0.8
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_lisa_armchair.jpg",
+    "glbUrl": "/catalog/models/kelebek_lisa_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4562b/1k7_-jnJlD3iMbxe7J-vj_game.glb",
+    "sourceUrl": "https://www.kelebek.com/lisa-berjer-pamuk-dokulu-koyu-yesil-3120008473",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22464-9949-7b60-b256-7fd4dccb190a",
+    "generationSec": 97.9,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_madera_dining_table",
+    "name": "Madera Two-Tone Dining Table (190×92)",
+    "brand": "Vivense",
+    "category": "table",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Modern"
+    ],
+    "priceTry": 13949,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Light ash-grain tabletop, architectural walnut sled legs",
+    "dimensions_m": {
+      "w": 1.9,
+      "d": 0.92,
+      "h": 0.76
+    },
+    "thumbnailUrl": "/catalog/images/vivense_madera_dining_table.jpg",
+    "glbUrl": "/catalog/models/vivense_madera_dining_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45606/4o7xM07PIyh3pW23aaTzg_game.glb",
+    "sourceUrl": "https://www.vivense.com/madera-masa-190x92-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245f-2a85-7e70-8c72-ed18f9728fcb",
+    "generationSec": 81.1,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_lina_dining_table",
+    "name": "Lina Sculpted Oval Dining Table (220×125)",
+    "brand": "Mudo",
+    "category": "table",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Modern"
+    ],
+    "priceTry": 229990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Smoked oak veneer oval top, sculpted conical pedestal base",
+    "dimensions_m": {
+      "w": 2.2,
+      "d": 1.25,
+      "h": 0.76
+    },
+    "thumbnailUrl": "/catalog/images/mudo_lina_dining_table.jpg",
+    "glbUrl": "/catalog/models/mudo_lina_dining_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab455fd/hTIf_JmozbamP4F-_tIaA_game.glb",
+    "sourceUrl": "https://www.mudo.com.tr/lina-masa-220-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245b-8c05-73c3-a3b9-6bebf0df6506",
+    "generationSec": 233.2,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "tepehome_stockholm_armchair",
+    "name": "Stockholm Taupe Sculptural Lounge Chair",
+    "brand": "Tepe Home",
+    "category": "armchair",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Lounge"
+    ],
+    "priceTry": 33100,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Warm taupe nubuck-feel upholstery, low sculptural lounge form",
+    "dimensions_m": {
+      "w": 0.96,
+      "d": 1.04,
+      "h": 0.87
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_stockholm_armchair.jpg",
+    "glbUrl": "/catalog/models/tepehome_stockholm_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4561d/ZGR9AuA9IuGn5Ktw-EE8U_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/stockholm-berjer-p-1008796",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22461-9fd4-7052-a1f4-090be71ef2f4",
+    "generationSec": 148.7,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 60182
+  },
+  {
+    "id": "kelebek_poggie_armchair",
+    "name": "Poggie Charcoal Wood-Frame Armchair",
+    "brand": "Kelebek",
+    "category": "armchair",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Warm Wood"
+    ],
+    "priceTry": 22054,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Anthracite cotton-blend upholstery, sculpted natural ash frame",
+    "dimensions_m": {
+      "w": 0.64,
+      "d": 0.73,
+      "h": 0.78
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_poggie_armchair.jpg",
+    "glbUrl": "/catalog/models/kelebek_poggie_armchair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4562b/mzJ8qCal6pCwUFmsxMzuk_game.glb",
+    "sourceUrl": "https://www.kelebek.com/poggie-berjer-pamuk-dokulu-antrasit-gri-3120027812",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22464-d127-7e41-b56c-428ec5278a19",
+    "generationSec": 85.4,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_calen_chair",
+    "name": "Calen Terracotta Upholstered Dining Chair",
+    "brand": "Vivense",
+    "category": "chair",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Lounge"
+    ],
+    "priceTry": 4988,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Terracotta woven fabric, tapered natural beech legs",
+    "dimensions_m": {
+      "w": 0.49,
+      "d": 0.66,
+      "h": 0.89
+    },
+    "thumbnailUrl": "/catalog/images/vivense_calen_chair.jpg",
+    "glbUrl": "/catalog/models/vivense_calen_chair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45605/3VxgokHCmvcFaluBbRiaS_game.glb",
+    "sourceUrl": "https://www.vivense.com/calen-sandalye-kiremit-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245f-2f87-7f41-b5dc-e90d47291e43",
+    "generationSec": 66.3,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_harvey_tv_console",
+    "name": "Harvey Curved Taupe TV Console (196)",
+    "brand": "Mudo",
+    "category": "storage",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Modern"
+    ],
+    "priceTry": 149990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Matte lacquered taupe wood, rounded ends, dark bronze legs",
+    "dimensions_m": {
+      "w": 1.96,
+      "d": 0.45,
+      "h": 0.52
+    },
+    "thumbnailUrl": "/catalog/images/mudo_harvey_tv_console.jpg",
+    "glbUrl": "/catalog/models/mudo_harvey_tv_console.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab455ec/dDkWpuop-G8SwZ0YAicUY_game.glb",
+    "sourceUrl": "https://www.mudo.com.tr/harvey-tv-konsolu-196-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245b-8a2b-70d2-a222-ffb4dfe8c52e",
+    "generationSec": 59.9,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "tepehome_alaska_coffee_table",
+    "name": "Alaska Organic Stone Coffee Table (130×80)",
+    "brand": "Tepe Home",
+    "category": "coffee_table",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Minimal"
+    ],
+    "priceTry": 49000,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Stone-effect beveled top, sculpted bronze-taupe dual pedestal",
+    "dimensions_m": {
+      "w": 1.3,
+      "d": 0.8,
+      "h": 0.34
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_alaska_coffee_table.jpg",
+    "glbUrl": "/catalog/models/tepehome_alaska_coffee_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45622/It2TUMc_Ddf8Edt9DCqgu_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/alaska-dikdortgen-orta-sehpa-p-1023683",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22461-bd4a-7750-b981-9a0d4d5a5327",
+    "generationSec": 198.3,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 81667
+  },
+  {
+    "id": "kelebek_armin_coffee_table",
+    "name": "Armin Walnut & Glass Coffee Table (120×73)",
+    "brand": "Kelebek",
+    "category": "coffee_table",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Warm Wood"
+    ],
+    "priceTry": 15384,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Walnut wood top with smoked glass accent tray, matte black steel frame",
+    "dimensions_m": {
+      "w": 1.2,
+      "d": 0.73,
+      "h": 0.5
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_armin_coffee_table.jpg",
+    "glbUrl": "/catalog/models/kelebek_armin_coffee_table.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4562f/l-IMmUpJZBe5YgTQhy-d9_game.glb",
+    "sourceUrl": "https://www.kelebek.com/armin-orta-sehpa-3200420387",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22465-0d88-7571-92f5-ab7c1086a579",
+    "generationSec": 111.2,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_sento_chair",
+    "name": "Sento Cream Wingback Dining Chair",
+    "brand": "Vivense",
+    "category": "chair",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Modern"
+    ],
+    "priceTry": 5320,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Cream textured fabric, curved backrest, walnut wood legs",
+    "dimensions_m": {
+      "w": 0.56,
+      "d": 0.56,
+      "h": 0.8
+    },
+    "thumbnailUrl": "/catalog/images/vivense_sento_chair.jpg",
+    "glbUrl": "/catalog/models/vivense_sento_chair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4560a/_5VJugni8VP4K9gwwTpR3_game.glb",
+    "sourceUrl": "https://www.vivense.com/sento-sandalye-1764312342359-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245f-f9e9-76a2-bab1-eea7096aacc4",
+    "generationSec": 65.8,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "mudo_gala_bookcase",
+    "name": "Gala Asymmetric Brushed Brass Bookcase",
+    "brand": "Mudo",
+    "category": "storage",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Minimal"
+    ],
+    "priceTry": 129990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Brushed brass steel frame, clear tempered glass shelves",
+    "dimensions_m": {
+      "w": 0.9,
+      "d": 0.4,
+      "h": 2.02
+    },
+    "thumbnailUrl": "/catalog/images/mudo_gala_bookcase.jpg",
+    "glbUrl": "/catalog/models/mudo_gala_bookcase.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab455f4/zfdSyY3j4j52q7mhfWmDc_game.glb",
+    "sourceUrl": "https://www.mudo.com.tr/gala-kitaplik-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245b-8a36-74a3-bb0d-38139517c773",
+    "generationSec": 144.3,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "tepehome_orenda_desk",
+    "name": "Orenda Walnut & Steel Home Office Desk (123)",
+    "brand": "Tepe Home",
+    "category": "table",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Warm Wood"
+    ],
+    "priceTry": 12500,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Walnut veneer 2-drawer desktop, matte black X-frame steel legs",
+    "dimensions_m": {
+      "w": 1.23,
+      "d": 0.66,
+      "h": 0.78
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_orenda_desk.jpg",
+    "glbUrl": "/catalog/models/tepehome_orenda_desk.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4561f/k-V1YpuAgmSPH2RdtXRkD_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/orenda-calisma-masasi-p-orn01cm476",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22462-8ba9-75b3-ae11-d5f40bd482ab",
+    "generationSec": 116.6,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 20833
+  },
+  {
+    "id": "kelebek_savia_console",
+    "name": "Savia Light Oak Sideboard Console (184)",
+    "brand": "Kelebek",
+    "category": "storage",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Minimal"
+    ],
+    "priceTry": 9471,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Light oak fluted-accent cabinet, brass knob pulls, angled legs",
+    "dimensions_m": {
+      "w": 1.84,
+      "d": 0.45,
+      "h": 0.79
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_savia_console.jpg",
+    "glbUrl": "/catalog/models/kelebek_savia_console.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45638/2fM7PpBh3qlABBk_w08cO_game.glb",
+    "sourceUrl": "https://www.kelebek.com/savia-konsol-krem-3200428817",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22465-9f70-7b31-855e-5b0555864e2c",
+    "generationSec": 157,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_talia_console",
+    "name": "Talia Fluted Sage Sideboard Console (180)",
+    "brand": "Vivense",
+    "category": "storage",
+    "style": "Minimal",
+    "styleTags": [
+      "Minimal",
+      "Warm Wood"
+    ],
+    "priceTry": 6935,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Matte sage-taupe fluted doors, solid tapered wood legs",
+    "dimensions_m": {
+      "w": 1.8,
+      "d": 0.47,
+      "h": 0.84
+    },
+    "thumbnailUrl": "/catalog/images/vivense_talia_console.jpg",
+    "glbUrl": "/catalog/models/vivense_talia_console.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45619/KzUehkkyGKIp2IqGD2rJb_game.glb",
+    "sourceUrl": "https://www.vivense.com/talia-konsol-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22461-3c7c-7b03-a86c-aeb69ae70ad9",
+    "generationSec": 131.9,
+    "triangles": 30000,
+    "costUsd": 0.348,
+    "isolateRequestId": "01a22460-24eb-7970-873b-9cf91ff07d41"
+  },
+  {
+    "id": "mudo_troy_pouf",
+    "name": "Troy Terracotta Upholstered Bench Pouf",
+    "brand": "Mudo",
+    "category": "sofa",
+    "style": "Lounge",
+    "styleTags": [
+      "Lounge",
+      "Warm Wood"
+    ],
+    "priceTry": 39990,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Terracotta woven upholstery, solid hardwood inner frame",
+    "dimensions_m": {
+      "w": 1.15,
+      "d": 0.7,
+      "h": 0.43
+    },
+    "thumbnailUrl": "/catalog/images/mudo_troy_pouf.jpg",
+    "glbUrl": "/catalog/models/mudo_troy_pouf.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab455fd/H5lal1C-hvbX9NoC3no1Z_game.glb",
+    "sourceUrl": "https://www.mudo.com.tr/troy-puf-kiremit-renksiz/",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a2245c-8181-7cc0-828b-d1e997593684",
+    "generationSec": 172.5,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "tepehome_stafford_chair",
+    "name": "Stafford Cognac Leather Dining Armchair",
+    "brand": "Tepe Home",
+    "category": "chair",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Modern"
+    ],
+    "priceTry": 10000,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Cognac leather seat and strapped armrests, solid dark walnut frame",
+    "dimensions_m": {
+      "w": 0.63,
+      "d": 0.6,
+      "h": 0.82
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_stafford_chair.jpg",
+    "glbUrl": "/catalog/models/tepehome_stafford_chair.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45621/ByYViYGuGP904VL46LeiF_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/stafford-sandalye-p-1009614",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22463-4e6f-7910-98c7-eff0cba64381",
+    "generationSec": 81.4,
+    "triangles": 30000,
+    "costUsd": 0.3,
+    "listPriceTry": 16667
+  },
+  {
+    "id": "kelebek_sanda_bookcase",
+    "name": "Sanda Asymmetric Oak & Steel Bookcase",
+    "brand": "Kelebek",
+    "category": "storage",
+    "style": "Modern",
+    "styleTags": [
+      "Modern",
+      "Minimal"
+    ],
+    "priceTry": 5499,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Natural oak staggered shelves, matte black geometric steel frame",
+    "dimensions_m": {
+      "w": 0.86,
+      "d": 0.31,
+      "h": 1.82
+    },
+    "thumbnailUrl": "/catalog/images/kelebek_sanda_bookcase.jpg",
+    "glbUrl": "/catalog/models/kelebek_sanda_bookcase.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45633/AW1bvdYPSxs3ZTqxT_5sD_game.glb",
+    "sourceUrl": "https://www.kelebek.com/sanda-kitaplik-3200420919",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22466-13e7-7512-82f4-86eee6ff559c",
+    "generationSec": 81.2,
+    "triangles": 30000,
+    "costUsd": 0.3
+  },
+  {
+    "id": "vivense_torenna_cabinet",
+    "name": "Torenna Cane Rattan 4-Door Cabinet",
+    "brand": "Vivense",
+    "category": "storage",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Minimal"
+    ],
+    "priceTry": 6570,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Natural oak body, woven cane rattan door panels, solid wood legs",
+    "dimensions_m": {
+      "w": 0.77,
+      "d": 0.33,
+      "h": 1.1
+    },
+    "thumbnailUrl": "/catalog/images/vivense_torenna_cabinet.jpg",
+    "glbUrl": "/catalog/models/vivense_torenna_cabinet.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45614/sYzli1se2PHKkwLPBD_hL_game.glb",
+    "sourceUrl": "https://www.vivense.com/torenna-bufe-4-kapakli-modeli.html",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22460-c849-73a1-93f0-907ab132eed3",
+    "generationSec": 111.9,
+    "triangles": 30000,
+    "costUsd": 0.348,
+    "isolateRequestId": "01a22460-3679-7863-a979-43e536f0c321"
+  },
+  {
+    "id": "tepehome_wood_table_lamp",
+    "name": "Turned Walnut Modern Table Lamp",
+    "brand": "Tepe Home",
+    "category": "lighting",
+    "style": "Warm Wood",
+    "styleTags": [
+      "Warm Wood",
+      "Minimal"
+    ],
+    "priceTry": 3300,
+    "currency": "TRY",
+    "priceVerifiedAt": "2026-11-29",
+    "material": "Turned natural walnut cylinder base, matte black steel foot, ivory linen shade",
+    "dimensions_m": {
+      "w": 0.3,
+      "d": 0.3,
+      "h": 0.6
+    },
+    "thumbnailUrl": "/catalog/images/tepehome_wood_table_lamp.jpg",
+    "glbUrl": "/catalog/models/tepehome_wood_table_lamp.glb",
+    "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45624/jCBd2oKpV1F2QV_sBrrw5_game.glb",
+    "sourceUrl": "https://www.tepehome.com.tr/modern-masa-lambasi-1229-m-bsy-p-2056987",
+    "generatorModel": "speridlabs/idol/max",
+    "requestId": "01a22463-cf45-7771-8722-e716cd84290f",
+    "generationSec": 78.5,
+    "triangles": 30000,
+    "costUsd": 0.348,
+    "isolateRequestId": "01a22463-57a9-7a91-9125-057dead761a1"
+  }
+]

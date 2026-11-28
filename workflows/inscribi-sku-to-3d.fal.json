@@ -1,0 +1,57 @@
+{
+  "name": "inscribi-sku-to-3d-pbr",
+  "title": "Inscribi Architect — Multi-Brand SKU Photo & Fabric Variant to 1:1 3D PBR",
+  "description": "Production fal.ai workflow used by Inscribi Architect white-glove onboarding: isolates or recolors a single 2D furniture photo via blackforestlabs/flux-3/edit-image ($0.048) and converts it into a 30,000-triangle PBR 3D mesh via speridlabs/idol/max ($0.30).",
+  "measuredUnitEconomics": {
+    "isolationOrRecolorUsd": 0.048,
+    "mesh3dUsd": 0.30,
+    "totalPerVariantUsd": 0.348,
+    "shopperRuntimeCostUsd": 0.0
+  },
+  "nodes": {
+    "isolate_or_recolor": {
+      "type": "run",
+      "id": "isolate_or_recolor",
+      "app": "blackforestlabs/flux-3/edit-image",
+      "depends": ["input"],
+      "input": {
+        "image_urls": ["$input.image_url"],
+        "prompt": "$input.prompt",
+        "aspect_ratio": "1:1",
+        "enable_prompt_expansion": false,
+        "output_format": "png"
+      }
+    },
+    "mesh_3d": {
+      "type": "run",
+      "id": "mesh_3d",
+      "app": "speridlabs/idol/max",
+      "depends": ["isolate_or_recolor"],
+      "input": {
+        "image_url": "$isolate_or_recolor.images.0.url",
+        "image_type": "real",
+        "mesh_resolution": 1024,
+        "enable_pbr": true
+      }
+    },
+    "output": {
+      "type": "display",
+      "id": "output",
+      "depends": ["mesh_3d"],
+      "fields": {
+        "studio_image_url": "$isolate_or_recolor.images.0.url",
+        "glb_url": "$mesh_3d.game_glb.url"
+      }
+    }
+  },
+  "schema": {
+    "input": {
+      "image_url": { "name": "image_url", "type": "string", "required": true },
+      "prompt": { "name": "prompt", "type": "string", "required": true }
+    },
+    "output": {
+      "studio_image_url": { "name": "studio_image_url", "type": "string" },
+      "glb_url": { "name": "glb_url", "type": "string" }
+    }
+  }
+}

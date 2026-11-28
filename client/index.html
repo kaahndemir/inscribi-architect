@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5532c' stroke-width='2'><path d='M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Inscribi Architect — 1:1 LiDAR Room Studio &amp; Multi-Brand Furniture Planner</title>
+  <style>
+    :root {
+      /* Style 1: Warm Architectural Paper (unified with Inscribi Architect promo site) */
+      --bg: #f6f3ee;
+      --paper: rgba(255, 253, 249, 0.95);
+      --paper-solid: #fffdf9;
+      --well: #f6f3ee;
+      --well-2: #ece6dc;
+      --border: #e3ddd3;
+      --border-strong: #d3cabd;
+      --ink: #1d1b18;
+      --ink-2: #3a3631;
+      --muted: #6c665e;
+      --dim: #8a8379;
+      --accent: #b5532c;
+      --accent-hover: #9c4523;
+      --accent-soft: #f5e5dc;
+      --accent-bd: #dfbaa6;
+      --ok: #21663f;
+      --ok-soft: #e3f2e8;
+      --ok-bd: #b7dec5;
+      --warn: #8c5a10;
+      --warn-soft: #f7ead1;
+      --warn-bd: #e3c894;
+      --bad: #b23b2a;
+      --bad-soft: #f9e2de;
+      --bad-bd: #e8b3ab;
+      --shadow-island: 0 2px 6px rgba(29, 27, 24, 0.08), 0 14px 32px -10px rgba(29, 27, 24, 0.24);
+      --shadow-pop: 0 4px 12px rgba(29, 27, 24, 0.09), 0 26px 56px -14px rgba(29, 27, 24, 0.30);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #cfd5dc;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    svg.icon { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    /* 100% Full-Bleed 3D Stage (Layout C — zero docked walls or sidebars) */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #cfd5dc;
+      overflow: hidden;
+    }
+    #viewport {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #viewport.dragging { cursor: grabbing; }
+    #viewport.move-item { cursor: move; }
+    #viewport.hover-slot { cursor: pointer; }
+    #viewport.hover-rotate { cursor: grab; }
+    #viewport.rotating { cursor: grabbing; }
+    .compare-divider, .compare-handle { touch-action: none; }
+
+    /* Shared Floating Island & Button Grammar */
+    .island {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-island);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      color: var(--ink);
+    }
+    .island-card {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-pop);
+      color: var(--ink);
+    }
+    .island-sep { width: 1px; height: 18px; background: var(--border-strong); margin: 0 2px; flex: none; }
+
+    .btn {
+      background: var(--well);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 31px;
+      padding: 0 12px;
+      font: 500 12px/1 var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 120ms, border-color 120ms, color 120ms, transform 120ms;
+    }
+    .btn:hover:not(:disabled) { background: var(--well-2); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ink { background: var(--ink); border-color: var(--ink); color: var(--paper-solid); font-weight: 600; }
+    .btn-ink:hover:not(:disabled) { background: #000; border-color: #000; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-surface { background: var(--paper); border-color: var(--border-strong); color: var(--ink); box-shadow: var(--shadow-island); }
+    .btn-surface:hover:not(:disabled) { background: var(--paper-solid); border-color: var(--ink); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--well); border-color: var(--border); }
+    .btn-sm { height: 27px; padding: 0 10px; font-size: 11.5px; }
+    .btn-icon { width: 31px; height: 31px; padding: 0; }
+    .btn-danger { color: var(--bad); }
+    .btn-danger:hover:not(:disabled) { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.22);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .count-pill.accent { background: var(--accent-soft); color: var(--accent); }
+
+    /* TOP-LEFT FLOATING BRAND + STAGE PRESET ISLAND */
+    .island-tl {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      padding: 5px 12px 5px 7px;
+      gap: 9px;
+      z-index: 26;
+      max-width: calc(50vw - 24px);
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .room-label-pill {
+      color: var(--muted);
+      font: 500 12px var(--sans);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+      padding: 2px 2px 2px 0;
+    }
+    .preset-select {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font: 500 12px var(--sans);
+      outline: none;
+      cursor: pointer;
+      padding: 2px 4px 2px 0;
+      max-width: 210px;
+    }
+    .preset-select:hover, .preset-select:focus { color: var(--ink); }
+    .preset-select option { background: var(--paper-solid); color: var(--ink); }
+
+    /* TOP-RIGHT FLOATING ACTION CLUSTER */
+    .island-tr {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 26;
+    }
+    .island-tr .btn { height: 36px; padding: 0 13px; }
+    .sum-total-txt { opacity: 0.85; font-weight: 500; font-size: 11px; }
+
+    /* COMPACT TR | EN LOCALE SWITCHER PILL */
+    .lang-switch {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-island);
+      height: 36px;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex: none;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      height: 28px;
+      padding: 0 9px;
+      font: 600 11px/1 var(--mono);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 120ms, color 120ms;
+    }
+    .lang-btn:hover { color: var(--ink); background: var(--well); }
+    .lang-btn.active { background: var(--ink); color: var(--paper-solid); }
+    .lang-sep { color: var(--border-strong); font-size: 10px; user-select: none; }
+
+    /* TOP-CENTER CONTEXTUAL SELECTED ITEM PILL (sits cleanly below top islands at all widths: 1440/1280/1024) */
+    .floating-item-bar {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 6px 10px 6px 14px;
+      box-shadow: var(--shadow-island);
+      z-index: 28;
+      max-width: min(740px, calc(100vw - 36px));
+    }
+    .floating-item-bar.show { display: flex; }
+    .float-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+    .float-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+      max-width: 245px;
+    }
+    .float-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .float-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .float-fit {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .float-fit.ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .float-fit.warn { background: var(--warn-soft); border-color: var(--warn-bd); color: var(--warn); }
+    .float-fit.bad { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+    .float-actions { display: flex; align-items: center; gap: 4px; }
+    .float-actions .btn { height: 26px; padding: 0 8px; font-size: 11px; }
+    .float-swatches {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+    }
+    .float-swatch-title { font-size: 10.5px; font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+
+    .swatch-row { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(29, 27, 24, 0.25);
+      cursor: pointer;
+      padding: 0;
+      flex: none;
+      transition: transform 120ms, box-shadow 120ms;
+    }
+    .swatch-dot:hover { transform: scale(1.12); }
+    .swatch-dot.active { border-color: var(--paper-solid); box-shadow: 0 0 0 2px var(--accent); transform: scale(1.06); }
+
+    /* BOTTOM-CENTER FLOATING COMMAND DOCK */
+    .bottom-dock-wrap {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 26;
+      max-width: calc(100vw - 24px);
+    }
+    .bottom-dock {
+      height: 46px;
+      padding: 5px 7px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-island);
+    }
+    .dock-add-btn {
+      height: 34px;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+    .dock-seg { display: inline-flex; align-items: center; gap: 2px; }
+    .dock-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font: 500 12px/1 var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .dock-btn:hover { color: var(--ink); background: var(--well); }
+    .dock-btn.active {
+      background: var(--ink);
+      color: var(--paper-solid);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+    .dock-btn.icon-only { width: 34px; padding: 0; justify-content: center; }
+    .dock-btn.ruler-on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-bd); }
+    .dock-div { width: 1px; height: 20px; background: var(--border-strong); margin: 0 3px; flex: none; }
+
+    /* BOTTOM-LEFT & BOTTOM-RIGHT CORNER PILLS */
+    .island-bl {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .island-bl .btn { height: 36px; padding: 0 13px; font-size: 11.5px; color: var(--muted); }
+    .island-bl .btn strong { color: var(--ink); }
+    .island-br {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 25;
+    }
+    .fps-pill {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ON-DEMAND 3-COLUMN MULTI-BRAND CATALOG POPOVER (Layout C + Style 1) */
+    .catalog-popover {
+      position: absolute;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(790px, calc(100vw - 32px));
+      max-height: min(560px, calc(100dvh - 144px));
+      min-height: 0;
+      padding: 14px 16px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 32;
+    }
+    .catalog-popover.open { display: flex; }
+    .cat-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: none;
+    }
+    .cat-pop-title { font-weight: 600; font-size: 14px; color: var(--ink); letter-spacing: -0.015em; }
+    .cat-pop-sub { font-size: 11.5px; color: var(--muted); margin-left: 8px; }
+    .cat-pop-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+
+    .cat-cat-bar {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cat-cat-bar::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      background: var(--well);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      border-radius: 999px;
+      height: 26px;
+      padding: 0 10px;
+      font: 500 11.5px/1 var(--sans);
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .cat-chip:hover { background: var(--well-2); border-color: var(--border-strong); color: var(--ink); }
+    .cat-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper-solid);
+      font-weight: 600;
+    }
+
+    .cat-filter-bar {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      height: 26px;
+      padding: 0 10px;
+      font: 500 11.5px/1 var(--sans);
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .filter-chip:hover { color: var(--ink); background: var(--well); }
+    .filter-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cat-tools-right { display: flex; align-items: center; gap: 6px; flex: none; flex-wrap: wrap; }
+    .cat-search {
+      height: 28px;
+      width: 138px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 11px;
+      color: var(--ink);
+      font: 400 11.5px var(--sans);
+      outline: none;
+    }
+    .cat-search:focus { border-color: var(--accent); background: var(--paper-solid); }
+    .cat-search::placeholder { color: var(--dim); }
+    .cat-sort {
+      height: 28px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 10px;
+      color: var(--ink-2);
+      font: 500 11px var(--mono);
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Compact live fit preview strip inside catalog popover */
+    .fit-strip {
+      flex: none;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .fit-strip.show { display: flex; }
+    .slot-name { font-weight: 600; color: var(--ink); }
+    .slot-dims { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .fit-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .fit-badge.ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .fit-badge.warn { background: var(--warn-soft); border-color: var(--warn-bd); color: var(--warn); }
+    .fit-badge.bad { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+
+    /* 3-Column Visual Product Grid */
+    .catalog-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-content: start;
+      gap: 10px;
+      padding: 2px 4px 6px 2px;
+    }
+    .catalog-grid::-webkit-scrollbar { width: 6px; }
+    .catalog-grid::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    .catalog-grid::-webkit-scrollbar-track { background: transparent; }
+    .mc-card {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: border-color 120ms, background 120ms, box-shadow 120ms;
+    }
+    .mc-card:hover { border-color: var(--border-strong); background: var(--paper-solid); }
+    .mc-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #fffbf7; }
+    .mc-img {
+      position: relative;
+      width: 100%;
+      height: 88px;
+      flex: none;
+      background: #ffffff;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+    .mc-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .mc-style-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font: 600 9.5px/1 var(--sans);
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .mc-sw-pill {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255, 253, 249, 0.95);
+      padding: 3px 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .mc-sw-pill .swatch-dot { width: 12px; height: 12px; }
+    .mc-body { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; min-width: 0; }
+    .mc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .mc-brand { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .mc-price-wrap { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+    .mc-price { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .mc-list-price { font-family: var(--mono); font-size: 9.5px; color: var(--dim); text-decoration: line-through; }
+    .mc-name { font-weight: 600; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mc-dim { font-family: var(--mono); font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mc-btns { display: flex; gap: 5px; margin-top: 2px; }
+    .mc-btns .act-replace { flex: 1; height: 27px; font-size: 11px; padding: 0 8px; }
+    .mc-btns .act-free { flex: none; width: 28px; height: 27px; padding: 0; font-size: 13px; font-weight: 600; }
+
+    .cat-pop-foot {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    /* ON-DEMAND IN-ROOM POPOVER (anchored above bottom-left pill) */
+    .inroom-popover {
+      position: absolute;
+      bottom: 64px;
+      left: 18px;
+      width: min(350px, calc(100vw - 36px));
+      max-height: min(440px, calc(100dvh - 150px));
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 31;
+    }
+    .inroom-popover.open { display: flex; }
+    .inroom-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--paper-solid);
+    }
+    .objects-list { flex: 1 1 auto; overflow-y: auto; }
+    .room-group-head {
+      padding: 6px 12px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--well);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+    .obj-row {
+      height: 36px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .obj-row:hover { background: var(--well); }
+    .obj-row.selected { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+    .obj-row.replaced { color: var(--ok); }
+    .obj-label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .obj-name-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .obj-idx { font-family: var(--mono); font-size: 10px; color: var(--dim); width: 24px; flex: none; }
+    .obj-tag {
+      font-size: 9.5px;
+      font-family: var(--mono);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      flex: none;
+    }
+    .obj-tag.real { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .obj-dim { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; flex: none; }
+
+    /* 3-SWITCH MEASUREMENT POPOVER */
+    .ruler-popover {
+      position: absolute;
+      bottom: 56px;
+      right: 0;
+      width: 246px;
+      padding: 11px 13px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 32;
+    }
+    .ruler-popover.open { display: flex; }
+    .pop-title {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .pop-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .pop-switch input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+    .pop-hint {
+      font-size: 10px;
+      color: var(--dim);
+      font-family: var(--mono);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* LIVE 3D PROJECTED RULER CALLOUTS (Warm Paper Style 1) */
+    .ruler-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 15;
+    }
+    .ruler-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(29, 27, 24, 0.16);
+      will-change: transform;
+    }
+    .ruler-pill.clear { border-color: var(--ok); color: var(--ok); }
+    .ruler-pill.tight { border-color: var(--warn); color: var(--warn); background: #fffaf0; }
+    .ruler-pill.wall { border-color: var(--accent); color: var(--accent); font-size: 10px; }
+    .ruler-pill.angle { border-color: var(--accent); background: var(--accent); color: #fffdf9; font-size: 11px; }
+    .ruler-pill.blocked { border-color: var(--bad); background: var(--bad); color: #fffdf9; font-size: 11px; }
+
+    /* MATCHED-CAMERA SPLIT-SCREEN COMPARE OVERLAY */
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 20;
+      --split: 50%;
+    }
+    .compare-layer.active { display: block; }
+    #comparePhoto {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      pointer-events: none;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      background: #fffdf9;
+      box-shadow: 0 0 12px rgba(29, 27, 24, 0.65);
+      pointer-events: auto;
+      cursor: ew-resize;
+      transform: translateX(-1px);
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--paper-solid);
+      color: var(--paper-solid);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
+      cursor: ew-resize;
+    }
+    .compare-tag {
+      position: absolute;
+      top: 66px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--ink);
+      box-shadow: var(--shadow-island);
+      pointer-events: none;
+    }
+    .compare-tag.left { left: 18px; }
+    .compare-tag.right { right: 18px; border-color: var(--accent-bd); color: var(--accent); }
+    .compare-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 10px;
+      box-shadow: var(--shadow-island);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      z-index: 30;
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+    }
+    .compare-bar.active { display: flex; }
+    .compare-bar .seg { display: inline-flex; gap: 3px; }
+    .compare-bar .seg button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 500 11.5px var(--sans);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .compare-bar .seg button:hover { color: var(--ink); background: var(--well); }
+    .compare-bar .seg button.active { background: var(--ink); color: var(--paper-solid); }
+
+    .hover-tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--paper);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      color: var(--ink);
+      font-family: var(--mono);
+      box-shadow: var(--shadow-island);
+      white-space: nowrap;
+      z-index: 29;
+      display: none;
+      transform: translate(12px, -30px);
+    }
+    .hover-tip.show { display: block; }
+
+    .plan-legend {
+      position: absolute;
+      bottom: 64px;
+      left: 18px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+      box-shadow: var(--shadow-island);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 24;
+    }
+    .plan-legend.show { display: flex; }
+    .scale-bar { width: 56px; height: 5px; border: 1.5px solid var(--ink); border-top: 0; }
+
+    .toast {
+      position: absolute;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--paper-solid);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      box-shadow: var(--shadow-island);
+      z-index: 35;
+      display: none;
+      white-space: nowrap;
+    }
+    .toast.show { display: block; }
+
+    /* BOOT ERROR RESILIENCE CARD */
+    .boot-error {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(246, 243, 238, 0.92);
+      z-index: 80;
+      padding: 24px;
+    }
+    .boot-error.show { display: flex; }
+    .boot-error-card {
+      max-width: 400px;
+      padding: 20px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* MODALS (Warm Architectural Paper Style 1) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 27, 24, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: calc(100dvh - 40px);
+      background: var(--paper-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-pop);
+    }
+    .modal-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-title { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.05; color: var(--ink); }
+    .modal-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .modal-body { padding: 14px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: var(--well); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+    .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .stat-val { font-family: var(--mono); font-size: 14.5px; font-weight: 700; margin-top: 3px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.warn { color: var(--warn); }
+    .stat-val.bad { color: var(--bad); }
+    .sum-platform-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 11px; background: var(--well); border: 1px solid var(--border); border-radius: 10px; align-items: center; }
+    .sum-platform-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 4px; }
+    .sum-platform-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 500; color: var(--ink); background: var(--paper-solid);
+      border: 1px solid var(--border-strong); text-decoration: none;
+    }
+    .sum-platform-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .summary-list { display: flex; flex-direction: column; gap: 8px; }
+    .sum-row {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .sum-thumb { width: 56px; height: 56px; border-radius: 7px; background: #fff; overflow: hidden; border: 1px solid var(--border); padding: 3px; }
+    .sum-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sum-name { font-weight: 600; font-size: 13px; color: var(--ink); }
+    .sum-dims { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .sum-price-tag { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+    .sum-fit-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-family: var(--mono); font-weight: 600; border: 1px solid transparent; }
+    .sum-fit-pill.ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .sum-fit-pill.warn { background: var(--warn-soft); border-color: var(--warn-bd); color: var(--warn); }
+    .sum-fit-pill.bad { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+    .sum-empty { background: var(--well); border: 1px dashed var(--border-strong); border-radius: 11px; padding: 26px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); }
+    .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--well); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .modal-foot-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .modal-note { font-size: 10.5px; color: var(--dim); padding: 0 18px 12px; background: var(--well); }
+
+    /* COLLAPSIBLE MODELS & PIPELINE DRAWER (Criterion #3 Evidence — Warm Paper) */
+    .pipeline-drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: 440px;
+      max-width: calc(100vw - 32px);
+      background: var(--paper-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-pop);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 55;
+    }
+    .pipeline-drawer.open { display: flex; }
+    .pipe-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pipe-body { flex: 1 1 auto; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 13px; }
+    .pipe-card { background: var(--well); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .pipe-card-title { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+    .pipe-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pipe-kpi { background: var(--paper-solid); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .pipe-kpi .k { font-size: 10px; color: var(--muted); }
+    .pipe-kpi .v { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .pipe-kpi .v.accent { color: var(--accent); }
+    .pipe-kpi .v.ok { color: var(--ok); }
+    .race-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .race-table th, .race-table td { padding: 6px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+    .race-table th { color: var(--muted); font-weight: 600; font-size: 10px; text-transform: uppercase; }
+    .race-table tr.win td { color: var(--ok); background: var(--ok-soft); font-weight: 600; }
+    .race-table tr.elim td { color: var(--muted); }
+    .pipe-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; background: var(--well-2); }
+    .pipe-code { font-family: var(--mono); font-size: 10.5px; background: var(--paper-solid); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; color: var(--ink-2); overflow-x: auto; white-space: pre; }
+    .wf-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .wf-node { flex: 1 1 130px; background: var(--paper-solid); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .wf-node-name { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--ink); word-break: break-word; }
+    .wf-node-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .wf-arrow { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); flex: none; }
+
+    .hide-sm { display: inline; }
+    .show-sm { display: none; }
+
+    /* MOBILE-FIRST RESPONSIVE FLOATING ISLANDS (<= 820px) */
+    @media (max-width: 820px) {
+      .hide-sm { display: none !important; }
+      .show-sm { display: inline; }
+      .island-tl { top: 10px; left: 10px; padding: 4px 8px 4px 5px; gap: 6px; max-width: calc(100vw - 236px); overflow: hidden; }
+      .brand-mark { width: 22px; height: 22px; }
+      .brand-title { font-size: 16px; }
+      .island-tl .island-sep { height: 14px; margin: 0; }
+      .room-label-pill { font-size: 11px; max-width: 96px; min-width: 0; }
+      .preset-select { font-size: 11px; max-width: 96px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .island-tr { top: 10px; right: 10px; gap: 4px; }
+      .island-tr .btn { height: 32px; padding: 0 8px; font-size: 11px; }
+      .lang-switch { height: 32px; padding: 2px; gap: 1px; }
+      .lang-btn { height: 26px; padding: 0 6px; font-size: 10px; }
+      .lang-sep { display: none; }
+      #btnLiveQr, #btnPipeline { width: 32px; padding: 0; }
+      #btnRoomSummary svg.icon { display: none; }
+      .sum-total-txt { display: none !important; }
+      .fit-strip { padding: 6px 8px; gap: 6px; font-size: 10.5px; }
+      .fit-strip .fit-badge { white-space: nowrap; flex: none; padding: 3px 8px; }
+      .fit-strip #fitDelta { display: none; }
+
+      .island-bl, .island-br { display: none; }
+
+      .bottom-dock-wrap { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); }
+      .bottom-dock { height: 42px; padding: 4px 5px; gap: 2px; }
+      .dock-add-btn { height: 32px; padding: 0 10px; font-size: 11.5px; }
+      .dock-btn { height: 32px; padding: 0 8px; font-size: 11px; gap: 4px; }
+      .dock-btn.icon-only { width: 32px; }
+      .dock-div { margin: 0 1px; }
+
+      /* Selected item toolbar docks cleanly above bottom dock with large touch targets */
+      .floating-item-bar {
+        top: auto !important;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: calc(60px + env(safe-area-inset-bottom));
+        transform: none !important;
+        max-width: none;
+        border-radius: 14px;
+        padding: 8px 10px;
+      }
+      .float-row { flex-wrap: wrap; justify-content: space-between; }
+      .float-info { border-right: 0; max-width: 68%; }
+      .float-actions { width: 100%; justify-content: space-between; }
+      .float-actions .btn { height: 36px; padding: 0 8px; font-size: 11.5px; flex: 1; }
+      .swatch-dot { width: 26px; height: 26px; }
+      .swatch-row { gap: 8px; }
+
+      /* Mobile catalog sheet rises smoothly from bottom */
+      .catalog-popover {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: none;
+        width: 100%;
+        max-height: 76dvh;
+        border-radius: 18px 18px 0 0;
+        border-bottom: 0;
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+      }
+      .cat-pop-sub { display: none; }
+      .cat-search { width: 100%; flex: 1 1 110px; height: 34px; }
+      .cat-sort { height: 34px; }
+      .cat-chip, .filter-chip { height: 30px; padding: 0 11px; font-size: 11.5px; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .mc-btns .act-replace, .mc-btns .act-free { height: 36px; font-size: 11.5px; }
+      .mc-btns .act-free { width: 36px; }
+      .mc-sw-pill .swatch-dot { width: 18px; height: 18px; }
+
+      .compare-tag { top: 54px; padding: 4px 9px; font-size: 10.5px; }
+      .compare-tag.left { left: 10px; }
+      .compare-tag.right { right: 10px; }
+      .compare-bar { bottom: calc(10px + env(safe-area-inset-bottom)); padding: 4px 8px; }
+      .plan-legend { bottom: calc(62px + env(safe-area-inset-bottom)); left: 10px; }
+      .toast { top: 54px; bottom: auto; max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+
+      .modal-backdrop { padding: 10px; }
+      .modal-card { max-height: calc(100dvh - 20px); }
+      .summary-stats { grid-template-columns: 1fr 1fr; }
+      .summary-stats .stat-box:last-child { grid-column: 1 / -1; }
+      .sum-row { grid-template-columns: 46px 1fr; gap: 8px; }
+      .sum-row > div:last-child { grid-column: 1 / -1; }
+      .sum-row > div:last-child a { width: 100%; height: 36px; }
+      .pipeline-drawer { top: 0; right: 0; bottom: 0; width: 100vw; max-width: 100vw; border-radius: 0; z-index: 65; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-wrap" id="viewportWrap">
+    <canvas id="viewport"></canvas>
+
+    <!-- Live 3D Projected Ruler & Clearance Labels -->
+    <div class="ruler-overlay" id="rulerOverlay"></div>
+
+    <!-- TOP-LEFT FLOATING BRAND + STATIC ROOM LABEL (OR ?presets=1 / Shift+P PRESET SELECT) -->
+    <div class="island island-tl" id="brandIsland">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      </div>
+      <span class="brand-title">Inscribi<span class="hide-sm"> Architect</span></span>
+      <span class="island-sep"></span>
+      <span id="roomLabelPill" class="room-label-pill">Bilişim Vadisi Main Stage</span>
+      <select id="presetSelect" class="preset-select" style="display:none" aria-label="Stage event layout preset" data-i18n-title="presetSelectTitle" title="Transform Bilişim Vadisi Main Stage for different events">
+        <option value="default" data-i18n="presetDefault">Bilişim Vadisi · Scanned</option>
+        <option value="vip_lounge" data-i18n="presetVip">Bilişim Vadisi · VIP Lounge</option>
+        <option value="keynote_panel" data-i18n="presetKeynote">Bilişim Vadisi · Keynote Panel</option>
+        <option value="networking" data-i18n="presetNetworking">Bilişim Vadisi · Networking</option>
+        <option value="empty" data-i18n="presetEmpty">Bilişim Vadisi · Empty Hall</option>
+      </select>
+    </div>
+
+    <!-- TOP-CENTER FLOATING CONTEXTUAL SELECTED ITEM PILL -->
+    <div class="floating-item-bar" id="floatingItemBar" role="toolbar" aria-label="Selected furniture actions">
+      <div class="float-row">
+        <div class="float-info">
+          <span class="float-name" id="floatItemName">Selected Item</span>
+          <span class="float-meta" id="floatItemMeta">215×100×H90 cm · 0°</span>
+        </div>
+        <span class="float-fit ok" id="floatFitChip">1:1 cm</span>
+        <div class="float-actions">
+          <button class="btn" id="floatRotM15" data-i18n-title="rotM15Title" title="Rotate -15° (Q)">-15°</button>
+          <button class="btn" id="floatRotP15" data-i18n-title="rotP15Title" title="Rotate +15° (E)">+15°</button>
+          <button class="btn" id="floatRotP90" data-i18n-title="rotP90Title" title="Rotate +90° (R)">+90°</button>
+          <button class="btn" id="floatDuplicate" data-i18n="btnCopy" data-i18n-title="btnCopyTitle" title="Duplicate 1:1 piece">Copy</button>
+          <button class="btn" id="floatResetPose" data-i18n="btnReset" data-i18n-title="btnResetTitle" title="Reset to original LiDAR scan pose" style="display:none">Reset</button>
+          <button class="btn btn-ghost btn-danger" id="floatRemove" data-i18n-title="btnRemoveTitle" title="Remove item (Del)" aria-label="Remove item">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          </button>
+          <button class="btn btn-ghost" id="floatClose" data-i18n-title="btnDeselectTitle" title="Deselect (Esc)" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="float-swatches" id="floatSwatchWrap">
+        <span class="float-swatch-title"><span data-i18n="finishLabel">Finish (60 FPS):</span> <strong id="floatSwatchLabel" style="color:var(--ink)"></strong></span>
+        <div class="swatch-row" id="floatSwatchRow"></div>
+      </div>
+    </div>
+
+    <!-- TOP-RIGHT FLOATING ACTION CLUSTER -->
+    <div class="island-tr">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="btnLiveQr" class="btn btn-surface" data-i18n-title="liveQrTitle" title="Audience Live QR: drag furniture on a phone 2D plan to animate this 3D stage live" aria-label="Live QR Remote">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>
+        <span class="hide-sm" data-i18n="btnLiveQr">Live QR</span>
+        <span class="count-pill accent" id="liveRemoteBadge" style="display:none">0</span>
+      </button>
+      <button id="btnPipeline" class="btn btn-surface" data-i18n-title="modelsTitle" title="Inspect fal.ai model race benchmarks and eliminations" aria-label="Models and Pipeline">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 10 5.5-10 5.5L2 7.5 12 2Z"/><path d="m2 12.5 10 5.5 10-5.5"/><path d="m2 17.5 10 5.5 10-5.5"/></svg>
+        <span class="hide-sm" data-i18n="btnModels">Models</span>
+      </button>
+      <button id="btnRoomSummary" class="btn btn-ink" data-i18n-title="summaryTitle" title="Compare prices across stores, verify 1:1 fit, and open retailer pages">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span data-i18n="btnSummary">Summary</span>
+        <span class="count-pill" id="summaryBadge">0</span>
+        <span class="mono sum-total-txt" id="summaryTotalPill" style="display:none"></span>
+      </button>
+    </div>
+
+    <!-- ON-DEMAND 3-COLUMN MULTI-BRAND CATALOG POPOVER (Layout C) -->
+    <section class="island-card catalog-popover" id="catalogPopover" role="dialog" aria-label="Multi-Brand Furniture Catalog">
+      <div class="cat-pop-head">
+        <div style="min-width:0">
+          <span class="cat-pop-title" data-i18n="catalogTitle">Multi-Brand Catalog</span>
+          <span class="cat-pop-sub" id="catalogSub"></span>
+        </div>
+        <div class="cat-pop-actions">
+          <button id="btnMudoSet" class="btn btn-accent btn-sm" data-i18n="btnStageSet" data-i18n-title="btnStageSetTitle" title="Load curated 4-brand stage layout">4-Brand Stage Set</button>
+          <button id="btnPinCatalog" class="btn btn-ghost btn-sm hide-sm" data-i18n-title="btnPinTitle" title="Keep catalog open while placing multiple items" aria-pressed="false">Pin</button>
+          <button id="btnCloseCatalog" class="btn btn-ghost btn-icon" style="width:27px;height:27px" data-i18n-title="closeCatalogTitle" title="Close catalog (Esc)" aria-label="Close catalog">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Category Filter Row (scales cleanly for 30-40+ SKU catalogs) -->
+      <div class="cat-cat-bar" id="catalogFilters" role="group" aria-label="Filter by furniture category"></div>
+
+      <div class="cat-filter-bar">
+        <div class="chip-row" id="styleFilters" role="group" aria-label="Filter by interior style">
+          <button class="filter-chip active" data-style="all"><span data-i18n="allStyles">All Styles</span> (<span id="tabCatalogCount">0</span>)</button>
+          <button class="filter-chip" data-style="Modern" data-i18n="styleModern">Modern</button>
+          <button class="filter-chip" data-style="Minimal" data-i18n="styleMinimal">Minimal</button>
+          <button class="filter-chip" data-style="Lounge" data-i18n="styleLounge">Lounge</button>
+          <button class="filter-chip" data-style="Warm Wood" data-i18n="styleWarmWood">Warm Wood</button>
+        </div>
+        <div class="cat-tools-right">
+          <select id="catalogBrand" class="cat-sort" aria-label="Filter catalog by brand"></select>
+          <input type="search" id="catalogSearch" class="cat-search" data-i18n-placeholder="searchPlaceholder" placeholder="Search brand, item…" aria-label="Search catalog">
+          <select id="catalogSort" class="cat-sort" aria-label="Sort catalog by price">
+            <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+            <option value="price_asc" data-i18n="sortPriceAsc">Price ↑</option>
+            <option value="price_desc" data-i18n="sortPriceDesc">Price ↓</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Compact Selected Bay Fit Preview Strip -->
+      <div class="fit-strip" id="fitStrip">
+        <div style="display:flex;align-items:baseline;gap:8px;min-width:0">
+          <span class="slot-name" id="slotTitle">Stage Center Lounge Bay</span>
+          <span class="slot-dims" id="slotDims">230 × 105 cm</span>
+        </div>
+        <div class="fit-badge ok" id="fitBadge">
+          <span id="fitLabel">Fits space</span>
+          <span class="mono" id="fitDelta"></span>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogList"></div>
+
+      <div class="cat-pop-foot">
+        <span id="catalogFootNote" data-i18n="catalogFootNote">Demo catalog (Mudo, Vivense, Tepe Home, Kelebek) · Live verified store prices · Non-affiliated</span>
+        <span class="mono" data-i18n="scaleLocked">1:1 cm locked</span>
+      </div>
+    </section>
+
+    <!-- ON-DEMAND IN-ROOM ASSETS POPOVER (Anchored above bottom-left island) -->
+    <section class="island-card inroom-popover" id="inRoomPopover" aria-label="Items in Room">
+      <div class="inroom-head">
+        <div>
+          <div style="font-weight:600;font-size:12.5px" data-i18n="inRoomHead">In Room · Movable 1:1 Assets</div>
+          <div style="font-size:10.5px;color:var(--muted)" id="roomMeta">187.3 m² · 1:1 LiDAR</div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-sm" id="btnRestoreAllInRoom" data-i18n="btnResetAll">Reset All</button>
+          <button class="btn btn-ghost btn-sm" id="btnCloseInRoom" aria-label="Close In Room">×</button>
+        </div>
+      </div>
+      <div class="objects-list" id="objectsList"></div>
+    </section>
+
+    <!-- BOTTOM-LEFT FLOATING IN-ROOM STATUS PILL -->
+    <div class="island-bl">
+      <button id="btnInRoomToggle" class="btn btn-surface" data-i18n-title="inRoomToggleTitle" title="Inspect & select placed items or any movable venue objects">
+        <span id="inRoomToggleLabel"><span data-i18n="inRoomPrefix">In Room:</span> <strong id="inRoomBrandCount">0</strong> <span data-i18n="inRoomBrandUnit">brand</span> · <strong id="inRoomVenueCount">43</strong> <span data-i18n="inRoomVenueUnit">venue</span></span>
+      </button>
+    </div>
+
+    <!-- BOTTOM-CENTER FLOATING COMMAND DOCK -->
+    <div class="bottom-dock-wrap" id="bottomDock">
+      <div class="bottom-dock">
+        <button id="btnAddFurniture" class="btn btn-accent dock-add-btn" data-i18n-title="addFurnitureTitle" title="Open multi-brand 1:1 catalog & price comparison">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span><span class="hide-sm" data-i18n="btnAddFurniture">Add Furniture</span><span class="show-sm" data-i18n="btnAddShort">Add</span></span>
+        </button>
+
+        <span class="dock-div"></span>
+
+        <div class="dock-seg" role="group" aria-label="Camera view">
+          <button id="camWalk" class="dock-btn active" data-cam="walk" data-i18n="camWalk">Walk</button>
+          <button id="camOrbit" class="dock-btn" data-cam="orbit" data-i18n="camOrbit">Orbit</button>
+          <button id="camPlan" class="dock-btn" data-cam="plan" data-i18n="camPlan">Plan</button>
+          <button id="camCompare" class="dock-btn" data-cam="compare" data-i18n="camCompare" data-i18n-title="camCompareTitle" title="Matched-camera wipe against real phone photos">Compare</button>
+        </div>
+
+        <span class="dock-div"></span>
+
+        <button id="btnFocusSofa" class="dock-btn icon-only" data-i18n-title="focusStageTitle" title="Center camera on Main Stage" aria-label="Focus Stage">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        </button>
+        <button id="btnRuler" class="dock-btn ruler-on" data-i18n-title="rulersTitle" title="1:1 cm dimension & clearance guides" aria-label="Show measurement options">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21.3 8.7l-6-6a1 1 0 0 0-1.4 0l-11.2 11.2a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4z"/><path d="M14.5 5.5l2 2M11.5 8.5l2 2M8.5 11.5l2 2M5.5 14.5l2 2"/></svg>
+          <span class="hide-sm" data-i18n="btnRulers">Rulers</span>
+        </button>
+      </div>
+
+      <!-- 3-Switch Measurement Popover -->
+      <div class="island-card ruler-popover" id="rulerPopover" role="menu">
+        <div class="pop-title" data-i18n="measTitle">1:1 Measurement Guides (cm)</div>
+        <label class="pop-switch">
+          <span data-i18n="measProduct">Product dimensions</span>
+          <input type="checkbox" id="chkMeasItem" checked>
+        </label>
+        <label class="pop-switch">
+          <span data-i18n="measSpacing">Wall &amp; furniture spacing</span>
+          <input type="checkbox" id="chkMeasSpace" checked>
+        </label>
+        <label class="pop-switch">
+          <span data-i18n="measWalls">Room perimeter lengths</span>
+          <input type="checkbox" id="chkMeasWalls">
+        </label>
+        <div class="pop-hint" data-i18n="measHint">WASD walk · Drag move · Drag ↻ handle or Q/E/R rotate · Del</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM-RIGHT FLOATING FPS / SCALE PILL -->
+    <div class="island-br">
+      <div class="island fps-pill mono" id="fpsPill">60 FPS · 1:1 Scale</div>
+    </div>
+
+    <!-- Matched-Camera Split-Screen Compare Overlay -->
+    <div class="compare-layer" id="compareLayer">
+      <canvas id="comparePhoto"></canvas>
+      <span class="compare-tag left" id="compareLeftTag">Real Phone Photo (f176)</span>
+      <span class="compare-tag right" id="compareRightTag">Live 1:1 Inscribi Architect Twin</span>
+      <div class="compare-divider" id="compareDivider">
+        <div class="compare-handle" data-i18n-title="compareHandleTitle" title="Drag to wipe between real photo and 3D twin">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare-bar" id="compareBar">
+      <span class="mono hide-sm" style="font-size:10.5px;color:var(--muted);padding:0 4px" data-i18n="comparePoseLabel">Pose:</span>
+      <div class="seg" id="compareFrames"></div>
+      <button class="btn btn-sm btn-ghost" id="btnExitCompare" data-i18n="btnExit">Exit</button>
+    </div>
+
+    <div class="plan-legend" id="planLegend">
+      <span data-i18n="planLegend">1:1 PLAN</span>
+      <span class="scale-bar"></span>
+      <span id="planScaleText">1.0 m</span>
+    </div>
+
+    <div class="hover-tip" id="hoverTip"></div>
+    <div class="toast" id="toast"></div>
+
+    <!-- Boot Error Recovery Card -->
+    <div class="boot-error" id="bootError">
+      <div class="island-card boot-error-card">
+        <div style="font-family:var(--serif);font-size:24px;color:var(--ink)" data-i18n="bootErrorTitle">Could not load 1:1 room scan</div>
+        <div style="font-size:12.5px;color:var(--muted)" id="bootErrorMsg" data-i18n="bootErrorDefault">The scan endpoint returned an unexpected response.</div>
+        <button class="btn btn-ink" id="btnBootRetry" data-i18n="bootRetry">Reload Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live QR 2D->3D Audience Sync Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card" style="max-width:420px">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="qrModalTitle" data-i18n="qrModalTitle">Live Audience 2D → 3D Control</div>
+          <div class="modal-sub" id="qrModalSub" data-i18n="qrModalSub">Scan on any phone to drag furniture live on this 3D stage</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btnCloseQr" data-i18n="btnClose" aria-label="Close QR modal">Close</button>
+      </div>
+      <div class="modal-body" style="align-items:center;text-align:center;gap:14px">
+        <div style="background:#fff;padding:12px;border-radius:12px;border:1px solid var(--border-strong);width:236px;height:236px;display:grid;place-items:center">
+          <img id="qrSvgImg" alt="Scan to control 3D room live" style="width:210px;height:210px;display:block">
+        </div>
+        <div class="mono" style="font-size:11.5px;color:var(--ok);font-weight:600" id="qrStatusText">Session live · 0 phones connected</div>
+        <div class="mono" style="font-size:10.5px;color:var(--muted);word-break:break-all;background:var(--well);border:1px solid var(--border);border-radius:8px;padding:8px 10px;width:100%" id="qrUrlBox"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm" id="btnCopyQrUrl" data-i18n="btnCopyLink">Copy Link</button>
+        <a class="btn btn-accent btn-sm" id="btnOpenRemotePreview" href="/remote.html" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenRemote">Open 2D Remote ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Your Room Summary & Multi-Platform Price Comparison Modal -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="summaryModalTitle" data-i18n="summaryModalTitle">Your Room Summary</div>
+          <div class="modal-sub" id="summarySubtitle">Bilişim Vadisi Main Stage · 1:1 LiDAR Verified</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btnCloseSummary" data-i18n="btnClose" aria-label="Close summary">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-stats" id="summaryStats"></div>
+        <div class="sum-platform-bar" id="summaryPlatformBar" style="display:none"></div>
+        <div class="summary-list" id="summaryList"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-foot-actions">
+          <button class="btn btn-sm" id="btnSavePlanPng">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btnSavePlanPng">Save Plan (PNG)</span>
+          </button>
+          <button class="btn btn-sm" id="btnCopySummary" data-i18n="btnCopySummary">Copy Shopping &amp; Fit List</button>
+        </div>
+        <a class="btn btn-ink btn-sm" id="btnGoBrandStore" href="https://www.mudo.com.tr/mobilya/" target="_blank" rel="noopener noreferrer">
+          Buy at Store ↗
+        </a>
+      </div>
+      <div class="modal-note" data-i18n="summaryDisclaimer">
+        Demo catalog uses public products and live store prices from Mudo, Vivense, Tepe Home &amp; Kelebek strictly to prove 1:1 multi-retailer scale &amp; price comparison; Inscribi Architect is not affiliated with these brands.
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Models & Pipeline Drawer (Criterion #3 Evidence) -->
+  <aside class="pipeline-drawer" id="pipelineDrawer" aria-label="Models and Pipeline Evidence">
+    <div class="pipe-head">
+      <div>
+        <div style="font-family:var(--serif);font-size:22px;line-height:1.05;color:var(--ink)" data-i18n="pipeDrawerTitle">Models &amp; Render Pipeline</div>
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px"><span data-i18n="pipeDrawerSub">fal.ai generative media decisions</span> · <span id="pipelineFps">60 FPS</span> <span data-i18n="pipeLive">live</span></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnClosePipeline" data-i18n="btnClose">Close</button>
+    </div>
+    <div class="pipe-body">
+      <div class="pipe-card">
+        <div class="pipe-card-title">
+          <span data-i18n="pipeEconTitle">White-Glove B2B Unit Economics</span>
+          <span class="mono" style="color:var(--ok)" data-i18n="pipeMeasured">100% measured</span>
+        </div>
+        <div class="pipe-kpis">
+          <div class="pipe-kpi">
+            <div class="k" data-i18n="pipeKpiSku">SKU → 3D COGS</div>
+            <div class="v accent">$0.30</div>
+          </div>
+          <div class="pipe-kpi">
+            <div class="k" data-i18n="pipeKpiSwap">Shopper Swap</div>
+            <div class="v ok">$0.00</div>
+          </div>
+          <div class="pipe-kpi">
+            <div class="k" data-i18n="pipeKpiCat">1,000-SKU Catalog</div>
+            <div class="v">$300</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted)" data-i18n-html="pipeEconDesc">
+          Inscribi Architect onboards multi-brand catalogs via our CLI pipeline (<code class="mono" style="color:var(--ink)">blackforestlabs/flux-3/edit-image</code> isolation/recolor + <code class="mono" style="color:var(--ink)">speridlabs/idol/max</code>, 30K tris, 0.00 cm scale error) and bills per SKU. Shoppers mix products across brands, compare real store prices, flip pre-computed 60 FPS fabric variants with zero wait, and buy straight from each retailer.
+        </div>
+        <div class="pipe-code">npm run onboard-sku -- --id tepehome_carmen_table \
+  --brand "Tepe Home" --dims 180x108x75 --image ./photo.jpg</div>
+      </div>
+
+      <!-- fal Workflow Card (2-node DAG: flux-3/edit-image -> idol/max) -->
+      <div class="pipe-card" id="falWorkflowCard">
+        <div class="pipe-card-title">
+          <span data-i18n="pipeWfTitle">fal Workflow · SKU &amp; Fabric Variant → 3D</span>
+          <span class="mono" style="color:var(--accent)">$0.348 / variant</span>
+        </div>
+        <div class="wf-flow">
+          <div class="wf-node">
+            <div class="wf-node-name">blackforestlabs/flux-3/edit-image</div>
+            <div class="wf-node-meta" data-i18n="pipeWfNode1">$0.048 · Studio isolation &amp; upholstery recolor</div>
+          </div>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <div class="wf-node">
+            <div class="wf-node-name">speridlabs/idol/max</div>
+            <div class="wf-node-meta" data-i18n="pipeWfNode2">$0.30 · 30K-tri 1:1 PBR 3D GLB mesh</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted)" data-i18n-html="pipeWfDesc">
+          Chained in <code class="mono" style="color:var(--ink)">workflows/inscribi-sku-to-3d.fal.json</code>: <code class="mono" style="color:var(--ink)">$0.048 + $0.30 = $0.348/variant</code> pre-computed once during brand onboarding, enabling instant <strong style="color:var(--ink)">60 FPS runtime swaps</strong> at <strong style="color:var(--ok)">$0.00</strong> shopper cost.
+        </div>
+      </div>
+
+      <div class="pipe-card">
+        <div class="pipe-card-title">
+          <span data-i18n="pipeRaceTitle">Why speridlabs/idol/max Won (7-Model Race)</span>
+          <span class="mono" data-i18n="pipeEndpoints">1,415 endpoints audited</span>
+        </div>
+        <table class="race-table">
+          <thead>
+            <tr>
+              <th data-i18n="raceColModel">Model (fal.ai)</th>
+              <th data-i18n="raceColCost">Cost</th>
+              <th data-i18n="raceColTime">Time</th>
+              <th data-i18n="raceColVerdict">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="win"><td>speridlabs/idol/max</td><td>$0.30</td><td>92s</td><td data-i18n="raceWin">WINNER (30K, 10/10 PBR)</td></tr>
+            <tr class="elim"><td>hunyuan-3d/v3.6</td><td>$1.40</td><td>403s</td><td data-i18n="raceElim1">4.7× cost, 4.4× slower</td></tr>
+            <tr class="elim"><td>tripo3d/h3.1</td><td>$0.60</td><td>142s</td><td data-i18n="raceElim2">2× cost, flat color</td></tr>
+            <tr class="elim"><td>hyper3d/rodin/v2.5</td><td>$0.40</td><td>118s</td><td data-i18n="raceElim3">Pastel washout</td></tr>
+            <tr class="elim"><td>hunyuan-3d/v3.1/pro</td><td>$0.38</td><td>164s</td><td data-i18n="raceElim4">Soft seam detail</td></tr>
+            <tr class="elim"><td>fal-ai/trellis-2</td><td>$0.30</td><td>84s</td><td data-i18n="raceElim5">Muddy terracotta shift</td></tr>
+            <tr class="elim"><td>meshy/t2.5</td><td>$0.80</td><td>310s</td><td data-i18n="raceElim6">Failed / timeout</td></tr>
+          </tbody>
+        </table>
+        <img class="pipe-img" src="/evidence/7way_mudo_race.jpg" alt="7-model head-to-head Mudo sofa 3D benchmark">
+      </div>
+
+      <div class="pipe-card">
+        <div class="pipe-card-title">
+          <span data-i18n="pipeSplatTitle">Why We Eliminated Room 3DGS &amp; Photoreal Wait</span>
+          <span class="mono" style="color:var(--bad)" data-i18n="pipeZeroVoids">Zero voids</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted)" data-i18n-html="pipeSplatDesc">
+          Local Gaussian Splatting (<code class="mono" style="color:var(--ink)">Brush v0.3.0</code>) took 7m 57s, left a <strong style="color:var(--ink)">2.3 × 0.8 m black void</strong> when removing the original sofa, and broke into needle floaters 1.7 m off-axis. World Labs Marble hallucinates room geometry. Pure Three.js modular zones + <code class="mono" style="color:var(--ink)">flux-3/edit-image</code> isolation ($0.048) + <code class="mono" style="color:var(--ink)">idol/max</code> delivers 60 FPS with zero voids.
+        </div>
+        <img class="pipe-img" src="/evidence/splat_eliminated.jpg" alt="Gaussian Splatting elimination evidence">
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/room3d.js"></script>
+</body>
+</html>

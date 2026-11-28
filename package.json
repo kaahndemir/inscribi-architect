@@ -1,0 +1,25 @@
+{
+  "name": "inscribi-architect",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Inscribi Architect — 1:1 LiDAR Smartphone Digital Twin & Furniture Studio powered by fal.ai speridlabs/idol/max",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/index.mjs",
+    "build": "vite build --config client/vite.config.js",
+    "start": "NODE_ENV=production node server/index.mjs",
+    "onboard-sku": "node tools/onboard_sku.mjs",
+    "build-room": "node tools/auto_room_pipeline.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

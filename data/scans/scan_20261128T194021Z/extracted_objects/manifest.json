@@ -1,0 +1,866 @@
+{
+  "scanId": "scan_20261128T194021Z",
+  "generator": "speridlabs/idol/max",
+  "isolationModel": "blackforestlabs/flux-3/edit-image",
+  "freestandingSlotCount": 31,
+  "excludedBuiltInSlots": [
+    2,
+    22,
+    28,
+    33
+  ],
+  "archetypes": [
+    {
+      "id": "stage_audience_chair",
+      "label": "Light-Gray Fabric Shell Audience Chair",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "slotIndices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34
+      ],
+      "canonicalMeta": {
+        "bytes": 7604752,
+        "yawDeg": -90.0,
+        "vertices": 21815,
+        "triangles": 30000,
+        "scale": [
+          0.81311,
+          0.83752,
+          0.92566
+        ],
+        "dims_m": {
+          "w": 0.5,
+          "h": 0.84,
+          "d": 0.56
+        },
+        "minY": -0.0,
+        "centerXZ": [
+          0.0,
+          -0.0
+        ],
+        "valid": true,
+        "isolateSeconds": 39.9,
+        "isolateUsd": 0.048,
+        "isolateRequestId": "01a223c8-4297-7083-921a-707a8117e613",
+        "isolateImageUrl": "https://v3b.fal.media/files/b/0ab45225/w0EF4--xLeTqrPrcx3Bfh_ZR2Hyg9i.png",
+        "idolSeconds": 168.7,
+        "idolUsd": 0.3,
+        "idolRequestId": "01a223c9-7d13-78d3-ae07-c4c705b3ef62",
+        "idolGlbUrl": "https://v3b.fal.media/files/b/0ab4523a/IP5_CMm6euK5zUW9Uqy-D_game.glb"
+      }
+    },
+    {
+      "id": "stage_potted_palm",
+      "label": "Matte White Tapered Planter Areca Palm",
+      "category": "planter",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_potted_palm.glb",
+      "slotIndices": [],
+      "canonicalMeta": {
+        "bytes": 9866700,
+        "yawDeg": -90.0,
+        "vertices": 27602,
+        "triangles": 29992,
+        "scale": [
+          1.40922,
+          1.45919,
+          1.22826
+        ],
+        "dims_m": {
+          "w": 0.65,
+          "h": 1.45,
+          "d": 0.65
+        },
+        "minY": -0.0,
+        "centerXZ": [
+          0.0,
+          -0.0
+        ],
+        "valid": true,
+        "isolateSeconds": 36.8,
+        "isolateUsd": 0.048,
+        "isolateRequestId": "01a223c8-420b-7923-a426-816cb22901f7",
+        "isolateImageUrl": "https://v3b.fal.media/files/b/0ab45225/b_SVbo_1VrFUvsYsXzPkB_UQ6HPLDg.png",
+        "idolSeconds": 106.5,
+        "idolUsd": 0.3,
+        "idolRequestId": "01a223c9-7d06-7891-a237-861e6404a849",
+        "idolGlbUrl": "https://v3b.fal.media/files/b/0ab45234/MNs6bihKiJSUMS4471Y8Z_game.glb"
+      }
+    }
+  ],
+  "items": [
+    {
+      "slotIndex": 0,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #00",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.473,
+        "d": 0.553,
+        "h": 0.839
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 1,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #01",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.472,
+        "d": 0.534,
+        "h": 0.834
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 3,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #03",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.522,
+        "d": 0.575,
+        "h": 0.832
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 4,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #04",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.481,
+        "d": 0.522,
+        "h": 0.849
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 5,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #05",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.537,
+        "d": 0.608,
+        "h": 0.842
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 6,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #06",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.554,
+        "d": 0.616,
+        "h": 0.827
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 7,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #07",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.488,
+        "d": 0.547,
+        "h": 0.83
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 8,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #08",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.506,
+        "d": 0.581,
+        "h": 0.845
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 9,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #09",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.497,
+        "d": 0.566,
+        "h": 0.838
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 10,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #10",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.502,
+        "d": 0.581,
+        "h": 0.861
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 11,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #11",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.514,
+        "d": 0.591,
+        "h": 0.829
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 12,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #12",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.485,
+        "d": 0.492,
+        "h": 0.834
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 13,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #13",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.497,
+        "d": 0.534,
+        "h": 0.836
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 14,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #14",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.487,
+        "d": 0.56,
+        "h": 0.833
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 15,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #15",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.509,
+        "d": 0.604,
+        "h": 0.822
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 16,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #16",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.517,
+        "d": 0.601,
+        "h": 0.833
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 17,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #17",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.518,
+        "d": 0.564,
+        "h": 0.837
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 18,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #18",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.516,
+        "d": 0.56,
+        "h": 0.859
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 19,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #19",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.501,
+        "d": 0.564,
+        "h": 0.807
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 20,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #20",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.44,
+        "d": 0.499,
+        "h": 0.849
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 21,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #21",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.482,
+        "d": 0.539,
+        "h": 0.844
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 23,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #23",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.49,
+        "d": 0.592,
+        "h": 0.86
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 24,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #24",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.51,
+        "d": 0.533,
+        "h": 0.838
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 25,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #25",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.504,
+        "d": 0.541,
+        "h": 0.852
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 26,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #26",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.51,
+        "d": 0.583,
+        "h": 0.843
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 27,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #27",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.473,
+        "d": 0.547,
+        "h": 0.851
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 29,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #29",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.51,
+        "d": 0.569,
+        "h": 0.995
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 30,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #30",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.502,
+        "d": 0.591,
+        "h": 0.843
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 31,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #31",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.516,
+        "d": 0.553,
+        "h": 0.833
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 32,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #32",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.537,
+        "d": 0.604,
+        "h": 0.851
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    },
+    {
+      "slotIndex": 34,
+      "archetypeId": "stage_audience_chair",
+      "label": "Audience Chair #34",
+      "category": "chair",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_audience_chair.glb",
+      "dimensions_m": {
+        "w": 0.521,
+        "d": 0.551,
+        "h": 0.847
+      },
+      "targetH": 0.84,
+      "yawOffsetRad": 0.0,
+      "replaceable": true,
+      "generatorModel": "speridlabs/idol/max",
+      "canonicalDims_m": {
+        "w": 0.5,
+        "h": 0.84,
+        "d": 0.56
+      }
+    }
+  ],
+  "extraProps": [
+    {
+      "id": "planter_hackathon_banner",
+      "archetypeId": "stage_potted_palm",
+      "label": "White Planter Palm (Hackathon Banner Pillar)",
+      "category": "planter",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_potted_palm.glb",
+      "x": 2.45,
+      "y": -1.5892,
+      "z": 0.06,
+      "w": 0.65,
+      "d": 0.65,
+      "h": 1.45,
+      "yawRad": 0.4,
+      "sourceFrames": [
+        "frames/f000.jpg",
+        "frames/f006.jpg",
+        "frames/f208.jpg"
+      ]
+    },
+    {
+      "id": "planter_bleacher_pillar",
+      "archetypeId": "stage_potted_palm",
+      "label": "White Planter Palm (Wooden Bleacher Pillar)",
+      "category": "planter",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_potted_palm.glb",
+      "x": -6.59,
+      "y": -1.5892,
+      "z": 4.03,
+      "w": 0.65,
+      "d": 0.65,
+      "h": 1.45,
+      "yawRad": 1.65,
+      "sourceFrames": [
+        "frames/f099.jpg",
+        "frames/f102.jpg",
+        "frames/f135.jpg"
+      ]
+    },
+    {
+      "id": "planter_audio_mixer_corner",
+      "archetypeId": "stage_potted_palm",
+      "label": "White Planter Palm (Audio Mixer Corner)",
+      "category": "planter",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_potted_palm.glb",
+      "x": -8.75,
+      "y": -1.5892,
+      "z": 7.57,
+      "w": 0.65,
+      "d": 0.65,
+      "h": 1.45,
+      "yawRad": 2.85,
+      "sourceFrames": [
+        "frames/f111.jpg"
+      ]
+    },
+    {
+      "id": "planter_lobby_pillar",
+      "archetypeId": "stage_potted_palm",
+      "label": "White Planter Palm (Lobby Entrance Pillar)",
+      "category": "planter",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_potted_palm.glb",
+      "x": 10.12,
+      "y": -1.5892,
+      "z": 2.72,
+      "w": 0.65,
+      "d": 0.65,
+      "h": 1.45,
+      "yawRad": -1.2,
+      "sourceFrames": [
+        "frames/f236.jpg",
+        "frames/f239.jpg"
+      ]
+    },
+    {
+      "id": "planter_lobby_reception",
+      "archetypeId": "stage_potted_palm",
+      "label": "White Planter Palm (Lobby Reception Corner)",
+      "category": "planter",
+      "glbUrl": "/scans/scan_20261128T194021Z/extracted_objects/stage_potted_palm.glb",
+      "x": 10.7,
+      "y": -1.5892,
+      "z": 3.8,
+      "w": 0.65,
+      "d": 0.65,
+      "h": 1.45,
+      "yawRad": -2.55,
+      "sourceFrames": [
+        "frames/f236.jpg",
+        "frames/f239.jpg"
+      ]
+    }
+  ]
+}

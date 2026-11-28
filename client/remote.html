@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5532c' stroke-width='2'><path d='M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Inscribi Architect — Live 2D Stage Remote</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #fffdf9;
+      --well: #efeae2;
+      --border: #e3ddd3;
+      --border-strong: #d3cabd;
+      --ink: #1d1b18;
+      --muted: #6c665e;
+      --accent: #b5532c;
+      --accent-soft: #f5e5dc;
+      --ok: #21663f;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hdr {
+      flex: none;
+      height: 50px;
+      padding: 0 12px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 19px; line-height: 1; color: var(--ink); min-width: 0; white-space: nowrap; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex: none; }
+    .mark {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: var(--ink); color: var(--bg);
+      display: grid; place-items: center; flex: none;
+    }
+    .lang-switch {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 2px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border-strong);
+      height: 28px;
+    }
+    .lang-btn {
+      background: transparent; border: 0; border-radius: 999px;
+      height: 22px; padding: 0 6px;
+      font: 600 10px/1 var(--mono); color: var(--muted); cursor: pointer;
+    }
+    .lang-btn.active { background: var(--ink); color: var(--paper); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      background: var(--bg); border: 1px solid var(--border-strong); color: var(--muted);
+      white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .dot.wait { background: #c78b36; }
+
+    .stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    #planCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      user-select: none;
+    }
+    .tip-bar {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 11px;
+      color: var(--muted);
+      box-shadow: 0 6px 18px -6px rgba(29, 27, 24, 0.16);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .controls {
+      flex: none;
+      background: var(--paper);
+      border-top: 1px solid var(--border);
+      padding: 11px 14px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sel-meta { display: flex; flex-direction: column; min-width: 0; }
+    .sel-name { font-weight: 600; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sel-dim { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .btn {
+      background: var(--bg); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      height: 36px; padding: 0 12px;
+      font: 500 11.5px var(--sans);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn:active { background: var(--well); border-color: var(--accent); }
+    .btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .btn.active { border-color: var(--ink); color: var(--paper); background: var(--ink); font-weight: 600; }
+    .swatches { display: flex; align-items: center; gap: 8px; }
+    .sw {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid rgba(29, 27, 24, 0.25); padding: 0; cursor: pointer;
+    }
+    .sw.active { border-color: var(--paper); box-shadow: 0 0 0 2px var(--accent); }
+    .preset-row { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .preset-row.host-visible { display: grid; }
+    .preset-row .btn { height: 34px; font-size: 11.5px; padding: 0 8px; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <div class="mark">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+      </div>
+      <span id="brandTitle">Inscribi Live Remote</span>
+    </div>
+    <div class="hdr-right">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="pill"><span class="dot wait" id="connDot"></span><span id="connText">Connecting…</span></span>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <canvas id="planCanvas"></canvas>
+    <div class="tip-bar" id="tipBar">Drag any piece on the plan — updates the 3D Stage live</div>
+  </div>
+
+  <footer class="controls">
+    <div class="row" id="selRow">
+      <div class="sel-meta">
+        <span class="sel-name" id="selName">Tap a piece on the 2D floor plan</span>
+        <span class="sel-dim" id="selDim">1:1 Bilişim Vadisi Main Stage</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div class="swatches" id="swatchRow"></div>
+        <button class="btn" id="btnRotL">-45°</button>
+        <button class="btn" id="btnRotR">+45°</button>
+      </div>
+    </div>
+    <div class="preset-row" id="presetRow">
+      <button class="btn" data-preset="vip_lounge" id="btnPresetVip">VIP Lounge</button>
+      <button class="btn" data-preset="keynote_panel" id="btnPresetKeynote">Keynote Panel</button>
+      <button class="btn" data-preset="networking" id="btnPresetNet">Networking</button>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const ROOM_ID = (params.get("room") || "stage").replace(/[^\w.-]/g, "_").slice(0, 32);
+    const IS_HOST = params.get("host") === "1";
+    const cv = document.getElementById("planCanvas");
+    const ctx = cv.getContext("2d");
+
+    // Audience Safety: preset-reset buttons are strictly hidden unless ?host=1
+    if (IS_HOST) {
+      document.getElementById("presetRow")?.classList.add("host-visible");
+    }
+
+    // Locale-aware TR/EN auto-detection (?lang -> localStorage("inscribi-lang") -> navigator.languages -> fallback "tr")
+    function detectLang() {
+      const q = (params.get("lang") || "").trim().toLowerCase();
+      if (q === "en" || q === "tr") return q;
+      try {
+        const saved = (localStorage.getItem("inscribi-lang") || "").trim().toLowerCase();
+        if (saved === "en" || saved === "tr") return saved;
+      } catch {}
+      const navs = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages : [navigator.language || ""];
+      for (const code of navs) {
+        const c = String(code || "").trim().toLowerCase();
+        if (c.startsWith("tr")) return "tr";
+        if (c.startsWith("en")) return "en";
+      }
+      return "tr";
+    }
+
+    const I18N = {
+      en: {
+        pageTitle: "Inscribi Architect — Live 2D Stage Remote",
+        brandTitle: "Inscribi Remote",
+        connecting: "Connecting…",
+        liveSynced: "Live · 3D Synced",
+        livePhonesOne: "Live · 1 phone",
+        livePhonesMany: "Live · {n} phones",
+        waitingHost: "Waiting for 3D host…",
+        reconnecting: "Reconnecting…",
+        tipBar: "Drag any piece on the plan — updates the 3D Stage live",
+        tapPiece: "Tap a piece on the 2D floor plan",
+        stageSub: "1:1 Bilişim Vadisi Main Stage",
+        waitingCanvas: "Waiting for 3D Stage Host to sync…",
+        bleachers: "AMPHITHEATER BLEACHERS",
+        col: "COL",
+        presetVip: "VIP Lounge",
+        presetKeynote: "Keynote Panel",
+        presetNet: "Networking",
+      },
+      tr: {
+        pageTitle: "Inscribi Architect — Canlı 2B Sahne Kumandası",
+        brandTitle: "Inscribi Kumanda",
+        connecting: "Bağlanıyor…",
+        liveSynced: "Canlı · 3B Eşlendi",
+        livePhonesOne: "Canlı · 1 telefon",
+        livePhonesMany: "Canlı · {n} telefon",
+        waitingHost: "3B sahne bekleniyor…",
+        reconnecting: "Yeniden bağlanıyor…",
+        tipBar: "Plandaki mobilyayı sürükleyin — 3B sahne canlı güncellenir",
+        tapPiece: "2B kat planında bir mobilyaya dokunun",
+        stageSub: "1:1 Bilişim Vadisi Ana Sahne",
+        waitingCanvas: "3B sahne bağlantısı bekleniyor…",
+        bleachers: "AMFİ TRİBÜN",
+        col: "KOLON",
+        presetVip: "VIP Oturma",
+        presetKeynote: "Panel Sahnesi",
+        presetNet: "Networking",
+      },
+    };
+
+    let lang = detectLang();
+    let connState = "connecting"; // "connecting" | "synced" | "peers" | "waitingHost" | "reconnecting"
+    let peerRemotes = 0;
+
+    function tr(key, vars) {
+      let s = (I18N[lang] || I18N.en)[key] || I18N.en[key] || key;
+      if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+      return s;
+    }
+
+    function updateConnLabel() {
+      const el = document.getElementById("connText");
+      if (!el) return;
+      if (connState === "synced") el.textContent = tr("liveSynced");
+      else if (connState === "peers") el.textContent = peerRemotes === 1 ? tr("livePhonesOne") : tr("livePhonesMany", { n: peerRemotes });
+      else if (connState === "waitingHost") el.textContent = tr("waitingHost");
+      else if (connState === "reconnecting") el.textContent = tr("reconnecting");
+      else el.textContent = tr("connecting");
+    }
+
+    function applyRemoteLang(nextLang, persist = false) {
+      lang = nextLang === "tr" ? "tr" : "en";
+      if (persist) { try { localStorage.setItem("inscribi-lang", lang); } catch {} }
+      document.documentElement.lang = lang;
+      document.title = tr("pageTitle");
+      document.getElementById("brandTitle").textContent = tr("brandTitle");
+      document.getElementById("tipBar").textContent = tr("tipBar");
+      document.getElementById("btnPresetVip").textContent = tr("presetVip");
+      document.getElementById("btnPresetKeynote").textContent = tr("presetKeynote");
+      document.getElementById("btnPresetNet").textContent = tr("presetNet");
+      for (const b of document.querySelectorAll("#langSwitch .lang-btn")) {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      }
+      updateConnLabel();
+      updateSelectedUi();
+      draw();
+    }
+
+    document.getElementById("langSwitch")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".lang-btn");
+      if (b?.dataset.lang) applyRemoteLang(b.dataset.lang, true);
+    });
+
+    let snap = null;
+    let selectedUid = null;
+    let draggingItem = null;
+    let dragOffWorld = { x: 0, z: 0 };
+    let lastSend = 0;
+    let view = { scale: 40, cx: 0, cz: 0, cosU: 1, sinU: 0, w: 360, h: 520 };
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = cv.parentElement.getBoundingClientRect();
+      cv.width = Math.max(1, Math.round(r.width * dpr));
+      cv.height = Math.max(1, Math.round(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      view.w = r.width;
+      view.h = r.height;
+      computeView();
+      draw();
+    }
+    window.addEventListener("resize", resize);
+
+    function worldToPlan(wx, wz) {
+      const dx = wx - view.cx;
+      const dz = wz - view.cz;
+      const rx = dx * view.cosU - dz * view.sinU;
+      const ry = dx * view.sinU + dz * view.cosU;
+      return { x: view.w * 0.5 + rx * view.scale, y: view.h * 0.5 + ry * view.scale };
+    }
+    function planToWorld(sx, sy) {
+      const rx = (sx - view.w * 0.5) / view.scale;
+      const ry = (sy - view.h * 0.5) / view.scale;
+      return {
+        x: view.cx + rx * view.cosU + ry * view.sinU,
+        z: view.cz - rx * view.sinU + ry * view.cosU,
+      };
+    }
+
+    function computeView() {
+      if (!snap?.floorPoly?.length) return;
+      const up = snap.planUp || { x: 0, z: -1 };
+      const ang = -Math.atan2(up.x, -up.z);
+      view.cosU = Math.cos(ang);
+      view.sinU = Math.sin(ang);
+
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (const p of snap.floorPoly) {
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+        minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+      }
+      view.cx = (minX + maxX) * 0.5;
+      view.cz = (minZ + maxZ) * 0.5;
+
+      let rMinX = Infinity, rMaxX = -Infinity, rMinY = Infinity, rMaxY = -Infinity;
+      for (const p of snap.floorPoly) {
+        const dx = p.x - view.cx, dz = p.z - view.cz;
+        const rx = dx * view.cosU - dz * view.sinU;
+        const ry = dx * view.sinU + dz * view.cosU;
+        rMinX = Math.min(rMinX, rx); rMaxX = Math.max(rMaxX, rx);
+        rMinY = Math.min(rMinY, ry); rMaxY = Math.max(rMaxY, ry);
+      }
+      const spanX = Math.max(4, rMaxX - rMinX);
+      const spanY = Math.max(4, rMaxY - rMinY);
+      view.scale = Math.min((view.w - 36) / spanX, (view.h - 80) / spanY);
+    }
+
+    function drawObb(cx, cz, w, d, yaw, fill, stroke, label, sub, isSelected, textCol = "#1d1b18") {
+      const c = Math.cos(yaw || 0), s = Math.sin(yaw || 0);
+      const hw = w * 0.5, hd = d * 0.5;
+      const pts = [
+        { x: cx - c * hw - s * hd, z: cz + s * hw - c * hd },
+        { x: cx + c * hw - s * hd, z: cz - s * hw - c * hd },
+        { x: cx + c * hw + s * hd, z: cz - s * hw + c * hd },
+        { x: cx - c * hw + s * hd, z: cz + s * hw + c * hd },
+      ].map((p) => worldToPlan(p.x, p.z));
+
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = isSelected ? 2.4 : 1.3;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+
+      if (label) {
+        const ctr = worldToPlan(cx, cz);
+        ctx.fillStyle = textCol;
+        ctx.font = "600 10px Inter, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, ctr.x, ctr.y - (sub ? 6 : 0));
+        if (sub) {
+          ctx.fillStyle = isSelected ? "#fff5ee" : "#5e5850";
+          ctx.font = "600 9px ui-monospace, monospace";
+          ctx.fillText(sub, ctr.x, ctr.y + 6);
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, view.w, view.h);
+      ctx.fillStyle = "#f6f3ee";
+      ctx.fillRect(0, 0, view.w, view.h);
+
+      if (!snap?.floorPoly?.length) {
+        ctx.fillStyle = "#6c665e";
+        ctx.font = "500 13px Inter, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(tr("waitingCanvas"), view.w * 0.5, view.h * 0.5);
+        return;
+      }
+
+      // 1. Warm Architectural Paper Floor Plan Polygon
+      ctx.beginPath();
+      snap.floorPoly.forEach((p, i) => {
+        const s = worldToPlan(p.x, p.z);
+        if (i === 0) ctx.moveTo(s.x, s.y);
+        else ctx.lineTo(s.x, s.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "#fffdf9";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#1d1b18";
+      ctx.stroke();
+
+      // 2. Static obstacles (Oak Bleachers + Stage Column)
+      for (const obs of snap.staticObstacles || []) {
+        const isBleacher = String(obs.id).includes("bleacher");
+        drawObb(
+          obs.cx, obs.cz, obs.hw * 2, obs.hd * 2, obs.yaw,
+          isBleacher ? "rgba(182, 130, 73, 0.28)" : "rgba(182, 130, 73, 0.48)",
+          isBleacher ? "#a8743a" : "#8a5e2d",
+          isBleacher ? tr("bleachers") : tr("col"),
+          null, false, "#61411d",
+        );
+      }
+
+      // 3. Interactive Multi-Brand Furniture Pieces
+      const brandColors = {
+        Mudo: "rgba(181, 83, 44, 0.24)",
+        Vivense: "rgba(44, 108, 168, 0.20)",
+        "Tepe Home": "rgba(33, 102, 63, 0.22)",
+        Kelebek: "rgba(168, 112, 24, 0.24)",
+      };
+      for (const it of snap.items || []) {
+        const sel = it.uid === selectedUid;
+        const fill = sel ? "#b5532c" : (brandColors[it.brand] || "rgba(181, 83, 44, 0.24)");
+        const stroke = sel ? "#1d1b18" : "#8c4a2e";
+        const shortName = sel ? it.brand : it.brand;
+        drawObb(
+          it.x, it.z, it.w, it.d, it.yaw,
+          fill, stroke,
+          shortName,
+          sel ? `${Math.round(it.w * 100)}×${Math.round(it.d * 100)}` : null,
+          sel,
+          sel ? "#fffdf9" : "#1d1b18",
+        );
+      }
+    }
+
+    function sendCmd(payload) {
+      fetch(`/api/live/${encodeURIComponent(ROOM_ID)}/cmd`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    }
+
+    function hitItemAt(sx, sy) {
+      if (!snap?.items?.length) return null;
+      const wp = planToWorld(sx, sy);
+      for (let i = snap.items.length - 1; i >= 0; i--) {
+        const it = snap.items[i];
+        const dx = wp.x - it.x, dz = wp.z - it.z;
+        const c = Math.cos(-(it.yaw || 0)), s = Math.sin(-(it.yaw || 0));
+        const lx = dx * c - dz * s;
+        const lz = dx * s + dz * c;
+        if (Math.abs(lx) <= Math.max(0.45, it.w * 0.55) && Math.abs(lz) <= Math.max(0.45, it.d * 0.55)) {
+          return it;
+        }
+      }
+      return null;
+    }
+
+    function updateSelectedUi() {
+      const it = (snap?.items || []).find((x) => x.uid === selectedUid) || null;
+      const swRow = document.getElementById("swatchRow");
+      swRow.innerHTML = "";
+      if (!it) {
+        document.getElementById("selName").textContent = tr("tapPiece");
+        document.getElementById("selDim").textContent = tr("stageSub");
+        return;
+      }
+      const priceStr = it.priceTry ? ` · ₺${Number(it.priceTry).toLocaleString(lang === "tr" ? "tr-TR" : "en-US")}` : "";
+      document.getElementById("selName").textContent = `${it.brand} · ${it.name}`;
+      document.getElementById("selDim").textContent = `${Math.round(it.w * 100)} × ${Math.round(it.d * 100)} cm${priceStr}${it.variantLabel ? ` · ${it.variantLabel}` : ""}`;
+      for (const v of it.variants || []) {
+        const b = document.createElement("button");
+        b.className = "sw" + (v.id === it.variantId ? " active" : "");
+        b.style.background = v.hex || "#888";
+        b.title = v.label;
+        b.addEventListener("click", () => {
+          it.variantId = v.id;
+          it.variantLabel = v.label;
+          sendCmd({ type: "variant", uid: it.uid, variantId: v.id });
+          updateSelectedUi();
+        });
+        swRow.appendChild(b);
+      }
+    }
+
+    cv.addEventListener("pointerdown", (e) => {
+      const r = cv.getBoundingClientRect();
+      const sx = e.clientX - r.left, sy = e.clientY - r.top;
+      const hit = hitItemAt(sx, sy);
+      if (hit) {
+        selectedUid = hit.uid;
+        draggingItem = hit;
+        const wp = planToWorld(sx, sy);
+        dragOffWorld = { x: hit.x - wp.x, z: hit.z - wp.z };
+        try { cv.setPointerCapture(e.pointerId); } catch {}
+        try { navigator.vibrate?.(12); } catch {}
+        updateSelectedUi();
+        draw();
+      }
+    });
+
+    cv.addEventListener("pointermove", (e) => {
+      if (!draggingItem) return;
+      const r = cv.getBoundingClientRect();
+      const wp = planToWorld(e.clientX - r.left, e.clientY - r.top);
+      draggingItem.x = wp.x + dragOffWorld.x;
+      draggingItem.z = wp.z + dragOffWorld.z;
+      draw();
+      const now = performance.now();
+      if (now - lastSend >= 45) {
+        lastSend = now;
+        sendCmd({ type: "move", uid: draggingItem.uid, x: draggingItem.x, z: draggingItem.z });
+      }
+    });
+
+    function endDrag() {
+      if (!draggingItem) return;
+      sendCmd({ type: "move", uid: draggingItem.uid, x: draggingItem.x, z: draggingItem.z, final: true });
+      draggingItem = null;
+    }
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+
+    document.getElementById("btnRotL").addEventListener("click", () => {
+      if (!selectedUid) return;
+      sendCmd({ type: "rotate", uid: selectedUid, deg: -45 });
+    });
+    document.getElementById("btnRotR").addEventListener("click", () => {
+      if (!selectedUid) return;
+      sendCmd({ type: "rotate", uid: selectedUid, deg: 45 });
+    });
+    for (const b of document.querySelectorAll("[data-preset]")) {
+      b.addEventListener("click", () => {
+        if (!IS_HOST) return;
+        sendCmd({ type: "preset", presetId: b.dataset.preset });
+      });
+    }
+
+    const es = new EventSource(`/api/live/${encodeURIComponent(ROOM_ID)}/stream?role=remote`);
+    es.addEventListener("open", () => {
+      document.getElementById("connDot").className = "dot";
+      connState = "synced";
+      updateConnLabel();
+    });
+    es.addEventListener("snapshot", (ev) => {
+      try {
+        const next = JSON.parse(ev.data);
+        snap = next;
+        if (!selectedUid && snap.items?.length) selectedUid = snap.items[0].uid;
+        else if (selectedUid && !(snap.items || []).some((x) => x.uid === selectedUid)) {
+          selectedUid = snap.items?.[0]?.uid || null;
+        }
+        for (const b of document.querySelectorAll("[data-preset]")) {
+          b.classList.toggle("active", b.dataset.preset === snap.activePresetId);
+        }
+        computeView();
+        updateSelectedUi();
+        draw();
+      } catch {}
+    });
+    es.addEventListener("peers", (ev) => {
+      try {
+        const p = JSON.parse(ev.data);
+        peerRemotes = p.remotes || 0;
+        connState = p.hosts > 0 ? "peers" : "waitingHost";
+        updateConnLabel();
+      } catch {}
+    });
+    es.addEventListener("error", () => {
+      document.getElementById("connDot").className = "dot wait";
+      connState = "reconnecting";
+      updateConnLabel();
+    });
+
+    applyRemoteLang(lang, false);
+    resize();
+  </script>
+</body>
+</html>

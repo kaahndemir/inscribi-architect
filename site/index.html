@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inscribi Architect — Her markayı kendi odanda dene.</title>
+  <meta name="description" content="Odanı LiDAR sensörlü akıllı telefonla tara, farklı mobilya markalarının gerçek boyutlu ürünlerini 60 FPS canlı 3B ikizde yan yana dene, canlı mağaza fiyatlarını karşılaştır ve her parçayı doğrudan kendi mağazasından al." />
+  <meta name="theme-color" content="#f6f3ee" />
+  <meta property="og:title" content="Inscribi Architect — Her markayı kendi odanda dene." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:description" content="Tek gerçek oda, her marka, birebir ölçek, 60 FPS. Mobilyaları kendi odanda dene, fiyatları karşılaştır ve her parçayı kendi mağazasından al." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/v4_vip_lounge.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1b18'/%3E%3Cpath d='M7 25V7h18v18H7zM7 16.5h8.5V25M15.5 7v5.5' fill='none' stroke='%23f6f3ee' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top" aria-label="Inscribi Architect"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 15.5V2.5h13v13h-13zM2.5 9.5h6v6M8.5 2.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Inscribi Architect</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#buy"><span class="en">Shop every brand</span><span class="tr">Her markadan al</span></a>
+        <a href="#how"><span class="en">How it works</span><span class="tr">Nasıl çalışır</span></a>
+        <a href="#catalog"><span class="en">3D catalog</span><span class="tr">3B katalog</span></a>
+        <a href="#business"><span class="en">For brands</span><span class="tr">Markalar için</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language / Dil">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn small accent nav-cta" data-open-try><span class="en">Try Free</span><span class="tr">Ücretsiz Dene</span></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü"><span></span><span></span></button>
+    </div>
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav class="wrap" aria-label="Sections">
+        <a href="#buy"><span class="en">Shop every brand</span><span class="tr">Her markadan al</span></a>
+        <a href="#how"><span class="en">How it works</span><span class="tr">Nasıl çalışır</span></a>
+        <a href="#catalog"><span class="en">3D catalog</span><span class="tr">3B katalog</span></a>
+        <a href="#business"><span class="en">For brands</span><span class="tr">Markalar için</span></a>
+        <button type="button" class="btn accent" data-open-try><span class="en">Try Free</span><span class="tr">Ücretsiz Dene</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero-band">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="en">Spatial commerce for furniture</span><span class="tr">Mobilya için mekânsal ticaret</span></p>
+          <h1><span class="en">Try every brand<br /><em>in your own room.</em></span><span class="tr">Her markayı<br /><em>kendi odanda</em> dene.</span></h1>
+          <p class="lede"><span class="en">Scan your room once with a LiDAR smartphone. Place real-size sofas, tables, and lamps from multiple brands side by side at 60 FPS, compare live store prices, and buy each piece straight from its own store.</span><span class="tr">Odanı LiDAR sensörlü akıllı telefonla bir kez tara. Farklı markaların gerçek boyutlu koltuk, masa ve lambalarını 60 FPS’de yan yana yerleştir, canlı mağaza fiyatlarını karşılaştır ve her parçayı doğrudan kendi mağazasından al.</span></p>
+          <div class="hero-cta">
+            <button type="button" class="btn accent" data-open-try><span class="en">Try Free</span><span class="tr">Ücretsiz Dene</span><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <a class="btn ghost" href="#catalog"><span class="en">Explore 3D catalog</span><span class="tr">3B kataloğu incele</span></a>
+          </div>
+          <div class="brand-strip" aria-label="Brands in the demo catalog">
+            <span class="brand-strip-label"><span class="en">Demo catalog</span><span class="tr">Demo katalog</span></span>
+            <img class="lg lg-mudo" src="assets/logos/mudo.svg" alt="Mudo" /><img class="lg lg-vivense" src="assets/logos/vivense.svg" alt="Vivense" /><img class="lg lg-tepe" src="assets/logos/tepehome.svg" alt="Tepe Home" /><img class="lg lg-kelebek" src="assets/logos/kelebek.png" alt="Kelebek" />
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/v4_vip_lounge.jpg" width="1440" height="900" alt="Inscribi Architect 3D Studio showing the Bilişim Vadisi Main Stage digital twin with a Mudo March Velvet Sofa, ceramic coffee table, Kelebek armchair, Vivense floor lamp, Tepe Home dining table, live centimeter rulers and store total" data-alt-tr="Inscribi Architect 3B Stüdyo: Bilişim Vadisi Ana Sahne dijital ikizinde Mudo March Kadife Koltuk, seramik sehpa, Kelebek berjer, Vivense lambader, Tepe Home yemek masası, canlı santimetre cetvelleri ve toplam bütçe" />
+          <span class="hero-chip live"><i class="live-dot" aria-hidden="true"></i><span class="en">Live 3D twin · 60 FPS</span><span class="tr">Canlı 3B ikiz · 60 FPS</span></span>
+          <span class="hero-chip swatchchip"><span class="sw on" style="--c:#a94d38"></span><span class="sw" style="--c:#284a3c"></span><span class="sw" style="--c:#d4c5b0"></span><span class="fit-text"><span class="en">Fits +15 cm · Live store prices</span><span class="tr">Sığıyor +15 cm · Canlı mağaza fiyatları</span></span></span>
+        </figure>
+      </section>
+
+      <!-- TWO SIDES: shoppers & brands -->
+      <section class="wrap sides" aria-label="For shoppers and brands">
+        <article class="side shopper">
+          <p class="side-tag"><span class="en">For shoppers · free</span><span class="tr">Müşteri için · ücretsiz</span></p>
+          <h2 class="side-title"><span class="en">One room. Every brand.</span><span class="tr">Tek oda. Her marka.</span></h2>
+          <ol class="flow">
+            <li><b>1</b><span><span class="en">Scan your room once with a LiDAR smartphone</span><span class="tr">Odanı LiDAR sensörlü telefonla bir kez tara</span></span></li>
+            <li><b>2</b><span><span class="en">Compare real-size pieces, styles, fabrics, and live ₺ prices side by side</span><span class="tr">Gerçek boyutlu ürünleri, stilleri, kumaşları ve canlı ₺ fiyatlarını yan yana kıyasla</span></span></li>
+            <li><b>3</b><span><span class="en">Catch oversized items before buying, then order on each brand’s own store</span><span class="tr">Sığmayan parçaları önceden yakala, her ürünü kendi mağazasından satın al</span></span></li>
+          </ol>
+          <div class="buy-chips"><span><img class="lg lg-mudo" src="assets/logos/mudo.svg" alt="Mudo" /><i aria-hidden="true">↗</i></span><span><img class="lg lg-vivense" src="assets/logos/vivense.svg" alt="Vivense" /><i aria-hidden="true">↗</i></span><span><img class="lg lg-tepe" src="assets/logos/tepehome.svg" alt="Tepe Home" /><i aria-hidden="true">↗</i></span><span><img class="lg lg-kelebek" src="assets/logos/kelebek.png" alt="Kelebek" /><i aria-hidden="true">↗</i></span></div>
+        </article>
+        <article class="side brand">
+          <p class="side-tag"><span class="en">For furniture brands</span><span class="tr">Mobilya markaları için</span></p>
+          <h2 class="side-title"><span class="en">From photos to 1:1 3D.</span><span class="tr">Fotoğraftan 1:1 3B’ye.</span></h2>
+          <ol class="flow">
+            <li><b>1</b><span><span class="en">White-glove catalog onboarding directly from your existing product photos</span><span class="tr">Mevcut ürün fotoğraflarından anahtar teslim 3B katalog kurulumu</span></span></li>
+            <li><b>2</b><span><span class="en">Every product ships at exact factory centimeters and true-to-life fabrics</span><span class="tr">Her ürün üreticinin santimetre ölçüsü ve gerçek kumaş dokusuyla yayına girer</span></span></li>
+            <li><b>3</b><span><span class="en">Shoppers confirm the fit in their own room and click straight to your checkout</span><span class="tr">Müşteriler kendi odasında sığdığını görür ve doğrudan senin ürün sayfana geçer</span></span></li>
+          </ol>
+          <p class="payback"><span class="en"><b>Higher buyer confidence, fewer “didn’t fit” returns.</b> Every order happens directly on your brand’s store.</span><span class="tr"><b>Daha yüksek satın alma güveni, daha az “sığmadı” iadesi.</b> Her sipariş doğrudan markanın kendi mağazasında tamamlanır.</span></p>
+        </article>
+      </section>
+
+      <section class="wrap metrics" aria-label="Product highlights">
+        <div><b>1:1</b><span><span class="en">True LiDAR scale, checked to the cm</span><span class="tr">Gerçek LiDAR ölçeği, santimetre hassasiyetinde</span></span></div>
+        <div><b>60 FPS</b><span><span class="en">Instant 3D room &amp; fabric swaps in any browser</span><span class="tr">Her tarayıcıda anında 3B oda ve kumaş değişimi</span></span></div>
+        <div><b data-sku-metric>35</b><span><span class="en">Real Turkish store products across <span data-brand-count>4</span> brands</span><span class="tr"><span data-brand-count>4</span> Türk markasından canlı mağaza fiyatlı gerçek ürün</span></span></div>
+        <div><b>0</b><span><span class="en">App installs needed to launch the live 3D studio</span><span class="tr">Canlı 3B stüdyoyu açmak için gereken kurulum</span></span></div>
+      </section>
+    </div>
+
+    <!-- SHOP EVERY BRAND -->
+    <section id="buy" class="section wrap">
+      <div class="buy-grid">
+        <figure class="buy-media">
+          <img src="assets/v4_summary_akakce.jpg" width="1440" height="900" alt="Your Room Summary showing 5 pieces across 4 stores with an estimated room total of ₺263,048, Compare by Store subtotals, 1:1 fit status badges, and Buy at links for Mudo, Kelebek, Vivense, and Tepe Home" data-alt-tr="Oda Özeti: 4 mağazadan 5 parça, ₺263.048 tahmini oda toplamı, Mağazaya Göre Karşılaştır alt toplamları, 1:1 sığma durumları ve Mudo, Kelebek, Vivense ile Tepe Home satın alma bağlantıları" loading="lazy" />
+        </figure>
+        <div class="buy-copy">
+          <p class="eyebrow"><span class="en">Your Room Summary</span><span class="tr">Oda özeti</span></p>
+          <h2><span class="en">Compare store totals. Buy straight from each brand.</span><span class="tr">Mağaza toplamlarını karşılaştır. Doğrudan markasından al.</span></h2>
+          <p class="sub"><span class="en">When your layout looks right, Your Room Summary totals your real budget, breaks down subtotals by store with live TRY prices, verifies centimeter clearance, and sends you directly to each brand’s own product page.</span><span class="tr">Yerleşim içine sindiğinde Oda Özeti, gerçek bütçe toplamını çıkarır, canlı ₺ fiyatlarıyla mağaza alt toplamlarını gösterir, santimetre sığma kontrolünü doğrular ve seni doğrudan her markanın kendi ürün sayfasına yönlendirir.</span></p>
+          <ul class="buy-list">
+            <li><span class="pill ok"><span class="en">Fits +15 cm</span><span class="tr">Sığıyor +15 cm</span></span><span class="buy-name"><img class="lg lg-mudo" src="assets/logos/mudo.svg" alt="Mudo" /><b>March Velvet Sofa</b><span class="buy-price"><span class="en">₺99,990</span><span class="tr">₺99.990</span></span></span><a href="https://www.mudo.com.tr/march-koltuk-casino-terracotta-renksiz/" target="_blank" rel="noopener" aria-label="Buy at Mudo"><span class="en">Buy ↗</span><span class="tr">Satın al ↗</span></a></li>
+            <li><span class="pill ok">1:1</span><span class="buy-name"><img class="lg lg-kelebek" src="assets/logos/kelebek.png" alt="Kelebek" /><b>Tune Lounge Armchair</b><span class="buy-price"><span class="en">₺27,569</span><span class="tr">₺27.569</span></span></span><a href="https://www.kelebek.com/tune-berjer-pamuk-dokulu-turuncu-3120017376" target="_blank" rel="noopener" aria-label="Buy at Kelebek"><span class="en">Buy ↗</span><span class="tr">Satın al ↗</span></a></li>
+            <li><span class="pill ok">1:1</span><span class="buy-name"><img class="lg lg-tepe" src="assets/logos/tepehome.svg" alt="Tepe Home" /><b>Carmen Dining Table</b><span class="buy-price"><span class="en">₺33,100</span><span class="tr">₺33.100</span></span></span><a href="https://www.tepehome.com.tr/carmen-sabit-yemek-masasi-p-1009324" target="_blank" rel="noopener" aria-label="Buy at Tepe Home"><span class="en">Buy ↗</span><span class="tr">Satın al ↗</span></a></li>
+            <li><span class="pill ok">1:1</span><span class="buy-name"><img class="lg lg-vivense" src="assets/logos/vivense.svg" alt="Vivense" /><b>Vesta Floor Lamp</b><span class="buy-price"><span class="en">₺2,399</span><span class="tr">₺2.399</span></span></span><a href="https://www.vivense.com/vesta-lambader-modeli.html" target="_blank" rel="noopener" aria-label="Buy at Vivense"><span class="en">Buy ↗</span><span class="tr">Satın al ↗</span></a></li>
+          </ul>
+          <p class="buy-note"><span class="en">Includes <b>Compare by Store</b> subtotals, <b>Save Plan (PNG)</b> to share at home, and one-click <b>Copy Shopping &amp; Fit List</b>.</span><span class="tr"><b>Mağazaya Göre Karşılaştır</b> alt toplamları, evde paylaşmak için <b>Planı Kaydet (PNG)</b> ve tek tıkla <b>Alışveriş ve Sığma Listesini Kopyala</b> dahil.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section wrap section-tight">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">How it works</span><span class="tr">Nasıl çalışır</span></p>
+        <h2><span class="en">From a real room to a live 3D showroom, in three steps.</span><span class="tr">Gerçek bir odadan canlı 3B showroom’a, üç adımda.</span></h2>
+      </div>
+
+      <article class="step">
+        <div class="step-media">
+          <img src="assets/v4_keynote_panel.jpg" width="1440" height="900" alt="1:1 3D twin of the Bilişim Vadisi Main Stage showing the glass facade, live centimeter wall clearance rulers, and arranged multi-brand furniture" data-alt-tr="Cam cephesi, canlı santimetre duvar boşluk cetvelleri ve yerleşmiş çok markalı mobilyalarıyla Bilişim Vadisi Ana Sahne birebir 3B ikizi" loading="lazy" />
+        </div>
+        <div class="step-copy">
+          <span class="num">01</span>
+          <h3><span class="en">Scan the room once with a LiDAR smartphone</span><span class="tr">Odayı LiDAR sensörlü telefonla bir kez tara</span></h3>
+          <p><span class="en">Walk your room for ~3 minutes with RoomScan. Every wall, window, door, and existing piece is captured to the centimeter, then rebuilt into a 1:1 3D twin that opens cleanly in any browser.</span><span class="tr">RoomScan ile odanda yaklaşık 3 dakika dolaş. Her duvar, pencere, kapı ve mevcut eşya santimetre hassasiyetinde yakalanır; her tarayıcıda akıcı çalışan birebir 3B ikize dönüşür.</span></p>
+          <dl class="facts">
+            <div><dt><span class="en">Live demo venue</span><span class="tr">Canlı demo mekânı</span></dt><dd class="dd-logo"><img class="lg lg-bv on-light" src="assets/logos/bilisimvadisi.svg" alt="Bilişim Vadisi" /><span class="en">Main Stage</span><span class="tr">Ana Sahnesi</span></dd></div>
+            <div><dt><span class="en">Measured size</span><span class="tr">Ölçülen boyut</span></dt><dd><span class="en">21.1 × 15.6 m · 187.3 m² · 4.92 m ceiling</span><span class="tr">21,1 × 15,6 m · 187,3 m² · 4,92 m tavan</span></dd></div>
+            <div><dt><span class="en">Captured</span><span class="tr">Yakalanan</span></dt><dd><span class="en">13 walls · 2 doors · 35 objects · 250 posed photos</span><span class="tr">13 duvar · 2 kapı · 35 nesne · 250 pozlu fotoğraf</span></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="step flip">
+        <div class="step-media">
+          <img src="assets/v4_catalog_prices.jpg" width="1440" height="900" alt="Floating Multi-Brand Catalog overlay inside the 3D studio showing cross-brand style filters, price sort, live TRY prices for Mudo, Vivense, Kelebek, and Tepe Home, and Fits +15 cm verification" data-alt-tr="3B stüdyo içinde açılan Çok Markalı Katalog: markalar arası stil filtreleri, fiyat sıralaması, Mudo, Vivense, Kelebek ve Tepe Home canlı ₺ fiyatları ve Sığıyor +15 cm doğrulaması" loading="lazy" />
+        </div>
+        <div class="step-copy">
+          <span class="num">02</span>
+          <h3><span class="en">Mix brands, compare prices, and check every centimeter</span><span class="tr">Markaları karıştır, fiyatları kıyasla, her santimetreyi doğrula</span></h3>
+          <p><span class="en">Filter across brands by style or price, swap upholstery fabrics instantly at 60 FPS, and move pieces with live centimeter clearance rulers. Oversized sofas are flagged before anyone clicks checkout.</span><span class="tr">Markalar arasında stile veya fiyata göre filtrele, kumaş seçeneklerini 60 FPS’de anında değiştir ve canlı santimetre cetvelleriyle yerleşimi gör. Sığmayan koltuklar satın alma adımından önce uyarır.</span></p>
+          <ul class="fit">
+            <li><span class="pill ok"><span class="en">Fits +15 cm</span><span class="tr">Sığıyor +15 cm</span></span><span class="fit-line"><img class="lg lg-mudo" src="assets/logos/mudo.svg" alt="Mudo" /><span class="en">March Velvet Sofa (215 cm) inside a 230 cm bay</span><span class="tr">March Kadife Koltuk (215 cm), 230 cm alanda</span></span></li>
+            <li><span class="pill ok">1:1</span><span class="fit-line"><img class="lg lg-tepe" src="assets/logos/tepehome.svg" alt="Tepe Home" /><span class="en">Carmen Dining Table (180 × 108 cm) placed freely</span><span class="tr">Carmen Yemek Masası (180 × 108 cm) serbest yerleşim</span></span></li>
+            <li><span class="pill bad"><span class="en">Too wide +55 cm</span><span class="tr">Çok geniş +55 cm</span></span><span class="fit-line"><img class="lg lg-vivense" src="assets/logos/vivense.svg" alt="Vivense" /><span class="en">Masse Corner Sofa (285 cm) — caught before buying</span><span class="tr">Masse Köşe Koltuk (285 cm) — almadan önce yakalandı</span></span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-media">
+          <div class="phone-duo">
+            <figure class="phone-card">
+              <div class="phone-screen">
+                <img src="assets/v4_mobile_stage.jpg" width="390" height="844" alt="Inscribi Architect 3D Studio running inside a mobile phone browser with floating fabric swatches, fit check badge, and navigation controls" data-alt-tr="Mobil telefon tarayıcısında çalışan Inscribi Architect 3B Stüdyo: kumaş seçenekleri, sığma rozeti ve gezinti kontrolleri" loading="lazy" />
+              </div>
+              <figcaption><span class="en">Mobile 3D Studio</span><span class="tr">Mobil 3B Stüdyo</span></figcaption>
+            </figure>
+            <figure class="phone-card">
+              <div class="phone-screen">
+                <img src="assets/v4_phone_remote.jpg" width="390" height="745" alt="Inscribi Live Remote 2D floorplan controller on a smartphone, syncing furniture placement live to the 3D stage" data-alt-tr="Akıllı telefonda Inscribi Canlı 2B Plan Kumandası: mobilya hareketlerini 3B sahneye anında yansıtır" loading="lazy" />
+              </div>
+              <figcaption><span class="en">Live QR 2D Remote</span><span class="tr">Canlı QR 2B Kumanda</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="step-copy">
+          <span class="num">03</span>
+          <h3><span class="en">Try on any phone — or arrange the room together live</span><span class="tr">Her telefonda dene — ya da QR ile birlikte yerleştir</span></h3>
+          <p><span class="en">Walk the 3D room, inspect the 1:1 top-down plan, or slide between the real phone photo and live twin on any device with zero install. Or scan a Live QR code so partners, family, or designers can drag furniture on a 2D plan and watch the 3D room update live.</span><span class="tr">Kurulum yapmadan herhangi bir cihazda 3B odada gez, birebir kuş bakışı plana geç veya gerçek fotoğraf karşılaştırma çubuğunu kaydır. İstersen Canlı QR kodu okutarak ailenle ya da mimarla 2B plan üzerinden mobilyaları sürükleyip 3B odayı canlı güncelle.</span></p>
+          <dl class="facts">
+            <div><dt><span class="en">Devices</span><span class="tr">Cihazlar</span></dt><dd><span class="en">Desktop &amp; mobile browsers, no app install</span><span class="tr">Masaüstü ve mobil tarayıcı, uygulama kurulumu yok</span></dd></div>
+            <div><dt><span class="en">Live QR sync</span><span class="tr">Canlı QR eşleme</span></dt><dd><span class="en">Drag pieces on a 2D phone plan, update 3D live</span><span class="tr">Telefonda 2B planda sürükle, 3B sahneyi anında güncelle</span></dd></div>
+            <div><dt><span class="en">Real check</span><span class="tr">Gerçek kontrol</span></dt><dd><span class="en">Split-screen slider against the real room photo</span><span class="tr">Gerçek oda fotoğrafıyla bölünmüş ekran karşılaştırması</span></dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- INTERACTIVE 3D CATALOG -->
+    <section id="catalog" class="section band">
+      <div class="wrap">
+        <div class="sec-head catalog-head">
+          <div>
+            <p class="eyebrow"><span class="en">Interactive 3D catalog</span><span class="tr">Etkileşimli 3B katalog</span></p>
+            <h2><span class="en"><span data-sku-heading-en>35 real products</span>. <span data-brand-count>4</span> brands. True size.</span><span class="tr"><span data-sku-heading-tr>35 gerçek ürün</span>. <span data-brand-count>4</span> marka. Gerçek boyut.</span></h2>
+            <p class="sub"><span class="en">Drag any piece to inspect it in 360°, filter by brand or category, compare live Turkish store prices, and tap swatches on the March Velvet Sofa to switch fabric instantly.</span><span class="tr">Her parçayı 360° incelemek için sürükle, marka veya kategoriye göre filtrele, canlı mağaza fiyatlarını karşılaştır ve March Kadife Koltuk üzerindeki renklere dokunarak kumaşı anında değiştir.</span></p>
+          </div>
+          <div class="catalog-head-cta">
+            <button type="button" class="btn accent" data-open-try><span class="en">Try all in 3D room</span><span class="tr">Tümünü 3B odada dene</span><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+
+        <div class="catalog-controls" aria-label="Catalog filters">
+          <div class="filter-group" id="brand-filters" role="group" aria-label="Filter by brand"></div>
+          <div class="filter-row-bottom">
+            <div class="filter-group subtle" id="category-filters" role="group" aria-label="Filter by category"></div>
+            <label class="sort-wrap">
+              <span class="sr-only"><span class="en">Sort catalog</span><span class="tr">Kataloğu sırala</span></span>
+              <select id="catalog-sort" class="sort-select" aria-label="Sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid4" id="models"></div>
+
+        <div class="catalog-pager" id="catalog-pager" hidden></div>
+
+        <div class="catalog-foot">
+          <p class="total" id="catalog-summary"></p>
+          <button type="button" class="btn small ghost" data-open-try><span class="en">Open live 3D studio →</span><span class="tr">Canlı 3B stüdyoyu aç →</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR FURNITURE BRANDS + ROADMAP -->
+    <section id="business" class="section wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">For furniture brands</span><span class="tr">Mobilya markaları için</span></p>
+        <h2><span class="en">Turn product photos into a live 1:1 showroom.</span><span class="tr">Ürün fotoğraflarını birebir canlı showroom’a dönüştür.</span></h2>
+        <p class="sub"><span class="en">No forms to fill, no 3D team to hire, and no studio reshoots. Our white-glove onboarding converts your existing catalog into true-scale 3D models so shoppers try your furniture at home and buy straight on your store.</span><span class="tr">Doldurulacak form, kurulacak 3B ekibi veya yeniden stüdyo çekimi yok. Anahtar teslim kurulumumuz mevcut kataloğunu birebir ölçekli 3B modellere dönüştürür; müşteriler mobilyalarını kendi evinde dener ve doğrudan senin mağazandan alır.</span></p>
+      </div>
+      <div class="econ">
+        <div>
+          <b class="money"><span class="en">White-glove</span><span class="tr">Anahtar teslim</span></b>
+          <span><span class="en">We onboard your catalog directly from the product photos, fabrics, and dimensions already live on your website.</span><span class="tr">Web sitende zaten yayında olan ürün fotoğrafları, kumaş seçenekleri ve ölçülerden tüm kataloğunu biz kurarız.</span></span>
+        </div>
+        <div>
+          <b class="money"><span class="en">Your store</span><span class="tr">Kendi mağazan</span></b>
+          <span><span class="en">Zero marketplace lock-in. High-intent shoppers who confirmed the fit click directly to your own product page to purchase.</span><span class="tr">Pazar yeri bağımlılığı yok. Odasına sığdığını doğrulayan yüksek niyetli müşteriler doğrudan senin ürün sayfana geçer.</span></span>
+        </div>
+        <div>
+          <b class="money"><span class="en">Fewer returns</span><span class="tr">Daha az iade</span></b>
+          <span><span class="en">Centimeter-accurate fit checks catch oversized sofas and tight clearances before delivery trucks ever leave the warehouse.</span><span class="tr">Santimetre hassasiyetindeki sığma kontrolü, sığmayacak koltuk ve dar geçişleri teslimat aracı yola çıkmadan yakalar.</span></span>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <p class="eyebrow"><span class="en">Roadmap</span><span class="tr">Yol haritası</span></p>
+        <div class="road-grid">
+          <article class="road now">
+            <span class="road-tag"><span class="en">Today</span><span class="tr">Bugün</span></span>
+            <h3><span class="en">LiDAR scan + web-first 3D studio</span><span class="tr">LiDAR tarama + web öncelikli 3B stüdyo</span></h3>
+            <p><span class="en">RoomScan captures the room; the 1:1 3D try-on, price comparison, and multi-brand buying run in any phone or desktop browser.</span><span class="tr">RoomScan odayı yakalar; 1:1 3B deneme, fiyat karşılaştırması ve çok markalı satın alma her telefon ve masaüstü tarayıcıda çalışır.</span></p>
+          </article>
+          <article class="road next">
+            <span class="road-tag"><span class="en">Next</span><span class="tr">Sırada</span></span>
+            <h3><span class="en">Step-by-step AI design advisor</span><span class="tr">Adım adım yapay zekâ tasarım danışmanı</span></h3>
+            <p><span class="en">After the scan, it asks about style, lifestyle, and budget step by step, then proposes and places real pieces across brands in your room.</span><span class="tr">Taramadan sonra stil, ihtiyaç ve bütçe sorularını adım adım sorar; ardından farklı markalardan gerçek ürünleri önerip odana yerleştirir.</span></p>
+          </article>
+          <article class="road later">
+            <span class="road-tag"><span class="en">Then</span><span class="tr">Sonra</span></span>
+            <h3><span class="en">Unified iOS app &amp; the whole home</span><span class="tr">Tek iOS uygulaması, evin tamamı</span></h3>
+            <p><span class="en">Scan and try-on in a single app, expanding the same room scan to whole-home categories:</span><span class="tr">Tarama ve deneme tek uygulamada; aynı oda taramasından evin tamamına uzanan yeni kategoriler:</span></p>
+            <ul class="chips">
+              <li><span class="en">Rugs</span><span class="tr">Halı</span></li><li><span class="en">Curtains</span><span class="tr">Perde</span></li><li><span class="en">Flooring</span><span class="tr">Parke</span></li><li><span class="en">Kitchens</span><span class="tr">Mutfak</span></li><li><span class="en">Tiles</span><span class="tr">Fayans</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+      <div class="wrap">
+        <h2><span class="en">Real room. Real size. Real time.</span><span class="tr">Gerçek oda. Gerçek ölçü. Gerçek zaman.</span></h2>
+        <p><span class="en">Built at the Generative Media Hackathon, November 28, 2026.</span><span class="tr">Üretken Medya Hackathon’unda geliştirildi, 28 Kasım 2026.</span></p>
+        <div class="org-row"><img class="lg lg-falw" src="assets/logos/fal-white.png" alt="fal" /><span class="x">×</span><img class="lg lg-e2w" src="assets/logos/e2vc-white.png" alt="e2vc" /><span class="x">×</span><img class="lg lg-tiw" src="assets/logos/terminal-istanbul-white.png" alt="Terminal Istanbul" /><span class="at"><span class="en">held at</span><span class="tr">ev sahibi</span></span><img class="lg lg-bv on-dark" src="assets/logos/bilisimvadisi.svg" alt="Bilişim Vadisi" /></div>
+        <div class="close-cta">
+          <button type="button" class="btn light" data-open-try><span class="en">Try Free</span><span class="tr">Ücretsiz Dene</span><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a class="btn outline-light" href="https://github.com/kaahndemir/inscribi-architect" target="_blank" rel="noopener"><span class="en">Source code on GitHub</span><span class="tr">Kaynak kod GitHub’da</span> ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 15.5V2.5h13v13h-13zM2.5 9.5h6v6M8.5 2.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Inscribi Architect</a>
+        <p><span class="en">Real room. Real size. Real time. Built at the Generative Media Hackathon.</span><span class="tr">Gerçek oda. Gerçek ölçü. Gerçek zaman. Üretken Medya Hackathon’unda geliştirildi.</span></p>
+        <div class="org-row"><img class="lg lg-falk" src="assets/logos/fal-ink.png" alt="fal" /><span class="x">×</span><img class="lg lg-e2k" src="assets/logos/e2vc-ink.png" alt="e2vc" /><span class="x">×</span><img class="lg lg-tik" src="assets/logos/terminal-istanbul-ink.png" alt="Terminal Istanbul" /><span class="at"><span class="en">held at</span><span class="tr">ev sahibi</span></span><img class="lg lg-bv on-light" src="assets/logos/bilisimvadisi.svg" alt="Bilişim Vadisi" /></div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#buy"><span class="en">Shop every brand</span><span class="tr">Her markadan al</span></a>
+        <a href="#how"><span class="en">How it works</span><span class="tr">Nasıl çalışır</span></a>
+        <a href="#catalog"><span class="en">3D catalog</span><span class="tr">3B katalog</span></a>
+        <a href="#business"><span class="en">For brands</span><span class="tr">Markalar için</span></a>
+        <button type="button" class="foot-link-btn" data-open-try><span class="en">Try Free</span><span class="tr">Ücretsiz Dene</span></button>
+        <a href="https://github.com/kaahndemir/inscribi-architect" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Inscribi Architect · Kaan &amp; Yakup</span>
+      <span><span class="en">Products from the brands shown are a demo catalog made from public product photos and live store prices. Not affiliated with these brands; logos belong to their owners.</span><span class="tr">Gösterilen markaların ürünleri, herkese açık ürün fotoğrafları ve canlı mağaza fiyatlarıyla hazırlanmış demo katalogdur. Bu markalarla bağlantımız yoktur; logolar sahiplerine aittir.</span></span>
+    </div>
+  </footer>
+
+  <!-- TRY FREE -> PRE-SCANNED ROOM STUDIO BRIDGE MODAL -->
+  <div id="try-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="try-modal-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-try aria-label="Kapat">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <p class="eyebrow"><span class="en">Launch 3D Studio</span><span class="tr">3B Stüdyoyu Başlat</span></p>
+      <h2 id="try-modal-title"><span class="en">Try it in a real scanned room.</span><span class="tr">Gerçek taranmış mekânda hemen dene.</span></h2>
+
+      <div class="modal-preview">
+        <img src="assets/v4_vip_lounge.jpg" width="1440" height="900" alt="Pre-scanned Bilişim Vadisi Main Stage 1:1 3D twin preview" data-alt-tr="Önceden taranmış Bilişim Vadisi Ana Sahne 1:1 3B ikizi önizlemesi" />
+        <span class="modal-preview-badge"><i class="live-dot" aria-hidden="true"></i><span class="en">Bilişim Vadisi Main Stage · 187.3 m² · 1:1</span><span class="tr">Bilişim Vadisi Ana Sahne · 187,3 m² · 1:1</span></span>
+      </div>
+
+      <ol class="modal-steps">
+        <li>
+          <b>1</b>
+          <div>
+            <h3><span class="en">Normally, scan your room in ~3 minutes</span><span class="tr">Normalde odanı yaklaşık 3 dakikada tara</span></h3>
+            <p><span class="en">Walk your space once with a LiDAR smartphone (RoomScan) to capture walls, doorways, and real floor clearance to the centimeter.</span><span class="tr">LiDAR sensörlü bir akıllı telefonla (RoomScan) odanda bir kez dolaşarak duvarları, kapıları ve boşlukları santimetre hassasiyetinde yakalarsın.</span></p>
+          </div>
+        </li>
+        <li class="highlight">
+          <b>2</b>
+          <div>
+            <h3><span class="en">Instant live demo — continue with our pre-scanned room</span><span class="tr">Anında canlı demo — önceden taranmış ortamla devam et</span></h3>
+            <p><span class="en">Jump straight into the pre-scanned <strong>Bilişim Vadisi Main Stage (187.3 m² · 1:1)</strong> digital twin. Mix <span data-sku-inline-en>35 real products</span> across 4 brands, compare live store prices, switch fabrics at 60 FPS, and test centimeter fit checks.</span><span class="tr">Önceden taradığımız <strong>Bilişim Vadisi Ana Sahne (187,3 m² · 1:1)</strong> dijital ikizine hemen geç. 4 markadan <span data-sku-inline-tr>35 gerçek ürünü</span> karıştır, canlı fiyatları karşılaştır, 60 FPS’de kumaş değiştir ve santimetre sığma kontrolünü dene.</span></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="modal-actions">
+        <a id="studio-launch-link" class="btn accent modal-primary" href="https://studio.116.203.199.145.sslip.io/?lang=tr">
+          <span class="en">Continue with pre-scanned room</span><span class="tr">Önceden taranmış ortam ile devam et</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button type="button" class="btn ghost" data-close-try><span class="en">Stay on page</span><span class="tr">Sayfada kal</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js" type="module"></script>
+</body>
+</html>
