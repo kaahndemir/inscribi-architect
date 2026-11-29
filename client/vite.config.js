@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         main: path.join(here, "index.html"),
         remote: path.join(here, "remote.html"),
+        apartment: path.join(here, "apartment.html"),
       },
     },
   },

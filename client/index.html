@@ -155,16 +155,39 @@
     }
     .count-pill.accent { background: var(--accent-soft); color: var(--accent); }
 
-    /* TOP-LEFT FLOATING BRAND + STAGE PRESET ISLAND */
+    /* TOP-LEFT FLOATING BRAND + SHOP BACK + ROOM SWITCHER ISLAND */
     .island-tl {
       position: absolute;
       top: 16px;
       left: 18px;
-      padding: 5px 12px 5px 7px;
-      gap: 9px;
+      padding: 5px 12px 5px 6px;
+      gap: 8px;
       z-index: 26;
-      max-width: calc(50vw - 24px);
+      max-width: calc(56vw - 24px);
     }
+    .btn-back-shop {
+      height: 26px;
+      padding: 0 9px 0 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--ink-2);
+      font: 600 11.5px/1 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      flex: none;
+      white-space: nowrap;
+      transition: background 120ms, border-color 120ms, color 120ms;
+    }
+    .btn-back-shop:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+    }
+    .btn-back-shop svg.icon { width: 13px; height: 13px; }
     .brand-mark {
       width: 24px;
       height: 24px;
@@ -184,15 +207,6 @@
       color: var(--ink);
       white-space: nowrap;
     }
-    .room-label-pill {
-      color: var(--muted);
-      font: 500 12px var(--sans);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 220px;
-      padding: 2px 2px 2px 0;
-    }
     .preset-select {
       background: transparent;
       border: 0;
@@ -201,7 +215,7 @@
       outline: none;
       cursor: pointer;
       padding: 2px 4px 2px 0;
-      max-width: 210px;
+      max-width: 230px;
     }
     .preset-select:hover, .preset-select:focus { color: var(--ink); }
     .preset-select option { background: var(--paper-solid); color: var(--ink); }
@@ -773,7 +787,7 @@
       padding: 0 6px 0 4px;
       font: 500 12px/1 var(--sans);
       color: var(--muted);
-      max-width: 215px;
+      max-width: 235px;
     }
     .csel.csel-preset .csel-trigger:hover,
     .csel.csel-preset.open .csel-trigger {
@@ -785,7 +799,7 @@
       position: fixed;
       z-index: 120;
       min-width: 168px;
-      max-width: min(260px, calc(100vw - 20px));
+      max-width: min(310px, calc(100vw - 20px));
       max-height: 260px;
       overflow-y: auto;
       padding: 4px;
@@ -820,39 +834,6 @@
     .csel-opt-main { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .csel-check { width: 13px; height: 13px; flex: none; stroke: var(--accent); stroke-width: 2; fill: none; opacity: 0; }
     .csel-opt.selected .csel-check { opacity: 1; }
-
-    /* FIRST-VISIT PLATFORM CLARITY BANNER (Compact, non-blocking, auto-dismiss) */
-    .welcome-banner {
-      position: absolute;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(620px, calc(100vw - 24px));
-      padding: 10px 13px;
-      border-radius: 14px;
-      background: rgba(255, 253, 249, 0.96);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-float);
-      z-index: 28;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .welcome-banner.show { display: flex; }
-    .welcome-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .welcome-title { font-weight: 650; font-size: 13px; color: var(--ink); line-height: 1.25; }
-    .welcome-sub { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
-    .welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .welcome-logos {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--well);
-      border: 1px solid var(--border);
-    }
-    .welcome-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     /* MOBILE MINECRAFT-STYLE WALK JOYSTICK */
     .mobile-joystick {
@@ -1743,18 +1724,21 @@
     @media (max-width: 820px) {
       .hide-sm { display: none !important; }
       .show-sm { display: inline; }
-      .island-tl { top: 10px; left: 10px; padding: 4px 8px 4px 5px; gap: 5px; max-width: calc(100vw - 262px); overflow: hidden; }
-      .brand-mark { width: 22px; height: 22px; }
-      .brand-title { font-size: 15.5px; }
+      .island-tl { top: 10px; left: 8px; padding: 3px 6px 3px 4px; gap: 4px; max-width: calc(100vw - 242px); overflow: hidden; }
+      .btn-back-shop { width: 24px; height: 24px; padding: 0; }
+      .island-tl .island-sep:first-of-type { display: none; }
+      .brand-mark { width: 20px; height: 20px; }
+      .brand-title { font-size: 14px; }
       .island-tl .island-sep { height: 14px; margin: 0; }
-      .room-label-pill { font-size: 10.5px; max-width: 72px; min-width: 0; }
-      .preset-select { font-size: 10.5px; max-width: 72px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-      .island-tr { top: 10px; right: 10px; gap: 4px; }
-      .island-tr .btn { height: 32px; padding: 0 8px; font-size: 11px; }
-      .lang-switch { height: 32px; padding: 2px; gap: 1px; }
-      .lang-btn { height: 26px; padding: 0 6px; font-size: 10px; }
+      .preset-select { font-size: 10px; max-width: 72px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .island-tl .csel.csel-preset { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+      .island-tl .csel.csel-preset .csel-trigger { height: 24px; font-size: 10px; max-width: 100%; min-width: 0; padding: 0 4px 0 3px; gap: 2px; }
+      .island-tr { top: 10px; right: 8px; gap: 3px; }
+      .island-tr .btn { height: 30px; padding: 0 7px; font-size: 10.5px; gap: 4px; }
+      .lang-switch { height: 30px; padding: 2px; gap: 1px; }
+      .lang-btn { height: 24px; padding: 0 5px; font-size: 9.5px; }
       .lang-sep { display: none; }
-      #btnLiveQr, #btnRoomLight, #btnPipeline { width: 32px; padding: 0; }
+      #btnLiveQr, #btnRoomLight, #btnPipeline { width: 30px; padding: 0; }
       #btnRoomSummary svg.icon { display: none; }
       .sum-total-txt { display: none !important; }
       .fit-strip { padding: 6px 8px; gap: 6px; font-size: 10.5px; }
@@ -1764,11 +1748,12 @@
       .island-bl, .island-br { display: none; }
 
       .bottom-dock-wrap { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: calc(100vw - 12px); }
-      .bottom-dock { height: 40px; padding: 4px 5px; gap: 2px; }
-      .dock-add-btn { height: 30px; padding: 0 8px; font-size: 11px; gap: 4px; }
-      .dock-ai-btn { height: 30px; padding: 0 7px; font-size: 11px; gap: 4px; }
-      .dock-btn { height: 30px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
-      .dock-btn.icon-only { width: 30px; }
+      .bottom-dock { height: 40px; padding: 4px 5px; gap: 2px; max-width: 100%; }
+      .dock-add-btn { height: 30px; padding: 0 7px; font-size: 10.5px; gap: 3px; }
+      .dock-ai-btn { height: 30px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
+      .dock-seg { gap: 1px; }
+      .dock-btn { height: 30px; padding: 0 5px; font-size: 10px; gap: 3px; }
+      .dock-btn.icon-only, #btnPriceTags, #btnRuler { width: 28px; padding: 0; justify-content: center; }
       .dock-div { margin: 0 1px; }
 
       .roomlight-popover, .ai-popover {
@@ -1820,12 +1805,6 @@
       .cat-tools-right .csel-trigger { width: 100%; max-width: none; height: 34px; font-size: 11.5px; }
       .cat-search { width: 100%; flex: 1 1 100%; height: 34px; order: -1; }
       .cat-sort { height: 34px; font-size: 11.5px; }
-      .csel.csel-preset .csel-trigger { height: 24px; font-size: 10.5px; max-width: 82px; }
-      .welcome-banner { top: 52px; left: 10px; right: 10px; width: auto; transform: none; padding: 9px 11px; gap: 7px; }
-      .welcome-title { font-size: 12px; }
-      .welcome-sub { font-size: 10.5px; }
-      .welcome-logos { gap: 8px; padding: 3px 8px; }
-      .welcome-actions .btn { height: 30px; font-size: 11px; padding: 0 10px; }
       .float-buy-btn { flex: 0 0 auto !important; padding: 0 9px !important; }
       .cat-chip, .filter-chip { height: 30px; padding: 0 11px; font-size: 11.5px; }
       .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1849,6 +1828,9 @@
       .sum-row > div:last-child a { width: 100%; height: 36px; }
       .pipeline-drawer { top: 0; right: 0; bottom: 0; width: 100vw; max-width: 100vw; border-radius: 0; z-index: 65; }
     }
+    @media (max-width: 560px) {
+      .island-tl .brand-mark { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1858,14 +1840,26 @@
     <!-- Live 3D Projected Ruler & Clearance Labels -->
     <div class="ruler-overlay" id="rulerOverlay"></div>
 
-    <!-- TOP-LEFT FLOATING BRAND + STATIC ROOM LABEL (OR ?presets=1 / Shift+P PRESET SELECT) -->
+    <!-- Clickable 3D Showroom Price Tags (IKEA-style multi-brand overlay) -->
+    <div class="price-tag-overlay" id="priceTagOverlay"></div>
+
+    <!-- TOP-LEFT FLOATING BACK-TO-SHOP + BRAND + MY ROOMS SWITCHER (OR ?presets=1 / Shift+P PRESET SELECT) -->
     <div class="island island-tl" id="brandIsland">
+      <button type="button" class="btn-back-shop" id="btnBackToShop" data-i18n-title="btnBackToShopTitle" title="Back to multi-brand storefront & rooms" aria-label="Back to Shop">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span class="hide-sm" data-i18n="btnBackToShop">Shop</span>
+      </button>
+      <span class="island-sep"></span>
       <div class="brand-mark" aria-hidden="true">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
       </div>
       <span class="brand-title">Inscribi<span class="hide-sm"> Architect</span></span>
       <span class="island-sep"></span>
-      <span id="roomLabelPill" class="room-label-pill">Bilişim Vadisi Main Stage</span>
+      <select id="roomSwitcherSelect" class="preset-select" aria-label="My Rooms" data-i18n-title="roomSwitcherTitle" title="My Rooms: switch between 3D rooms or scan your own">
+        <option value="main_stage" data-i18n="roomOptMainStage">Bilişim Vadisi Main Stage (1:1 LiDAR)</option>
+        <option value="apartment_32" data-i18n="roomOptApartment">32 m² Home Living Room (Preview)</option>
+        <option value="scan_own" data-i18n="roomOptScanOwn">Scan Your Own Room (iOS LiDAR)</option>
+      </select>
       <select id="presetSelect" class="preset-select" style="display:none" aria-label="Stage event layout preset" data-i18n-title="presetSelectTitle" title="Transform Bilişim Vadisi Main Stage for different events">
         <option value="default" data-i18n="presetDefault">Bilişim Vadisi · Scanned</option>
         <option value="vip_lounge" data-i18n="presetVip">Bilişim Vadisi · VIP Lounge</option>
@@ -1905,31 +1899,6 @@
       </div>
     </div>
 
-    <!-- FIRST-VISIT PLATFORM CLARITY STRIP (Akakçe/Epey-style multi-brand try & buy framing) -->
-    <aside class="welcome-banner" id="welcomeBanner" aria-label="Platform overview">
-      <div class="welcome-top">
-        <div style="min-width:0">
-          <div class="welcome-title" data-i18n="welcomeTitle">Compare &amp; place real furniture in your 1:1 room</div>
-          <div class="welcome-sub" data-i18n="welcomeSub">35 live-priced pieces across 4 stores · Verified cm fit &amp; 80 cm door check · Direct retailer links</div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;flex:none" id="btnDismissWelcome" data-i18n-title="welcomeDismiss" title="Dismiss intro" aria-label="Dismiss intro">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="welcome-row">
-        <div class="welcome-logos" aria-label="Supported furniture stores">
-          <img class="brand-lg lg-mudo" src="/logos/mudo.svg" alt="Mudo">
-          <img class="brand-lg lg-vivense" src="/logos/vivense.svg" alt="Vivense">
-          <img class="brand-lg lg-tepe" src="/logos/tepehome.svg" alt="Tepe Home">
-          <img class="brand-lg lg-kelebek" src="/logos/kelebek.png" alt="Kelebek">
-        </div>
-        <div class="welcome-actions">
-          <button type="button" class="btn btn-accent btn-sm" id="btnWelcomeBrowse" data-i18n="welcomeBrowse">Browse 35 Products</button>
-          <button type="button" class="btn btn-sm" id="btnWelcomeAi" data-i18n="welcomeAi">AI Room Plan</button>
-        </div>
-      </div>
-    </aside>
-
     <!-- MOBILE MINECRAFT-STYLE WALK JOYSTICK (Portrait-safe, visible in Walk mode on mobile) -->
     <div class="mobile-joystick" id="mobileJoystick" role="application" aria-label="Walk movement joystick">
       <div class="joy-ring" id="joyRing">
@@ -1964,7 +1933,7 @@
       </button>
       <button id="btnRoomSummary" class="btn btn-ink" data-i18n-title="summaryTitle" title="Compare prices across stores, verify 1:1 fit, and open retailer pages">
         <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span data-i18n="btnSummary">Summary</span>
+        <span data-i18n="btnSummary">Shop Room</span>
         <span class="count-pill" id="summaryBadge">0</span>
         <span class="mono sum-total-txt" id="summaryTotalPill" style="display:none"></span>
       </button>
@@ -2267,6 +2236,10 @@
         <button id="btnFocusSofa" class="dock-btn icon-only" data-i18n-title="focusStageTitle" title="Center camera on Main Stage" aria-label="Focus Stage">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
         </button>
+        <button id="btnPriceTags" class="dock-btn ruler-on" data-i18n-title="priceTagsTitle" title="Toggle clickable 3D showroom price tags" aria-label="Toggle 3D price tags" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+          <span class="hide-sm" data-i18n="btnPriceTags">Tags</span>
+        </button>
         <button id="btnRuler" class="dock-btn ruler-on" data-i18n-title="rulersTitle" title="1:1 cm dimension & clearance guides" aria-label="Show measurement options">
           <svg class="icon" viewBox="0 0 24 24"><path d="M21.3 8.7l-6-6a1 1 0 0 0-1.4 0l-11.2 11.2a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4z"/><path d="M14.5 5.5l2 2M11.5 8.5l2 2M8.5 11.5l2 2M5.5 14.5l2 2"/></svg>
           <span class="hide-sm" data-i18n="btnRulers">Rulers</span>
@@ -2334,6 +2307,9 @@
     </div>
   </div>
 
+  <!-- Full-Screen Akakçe/Epey Multi-Brand Storefront & Room Hub -->
+  <div id="shopHomeRoot"></div>
+
   <!-- Live QR 2D->3D Audience Sync Modal -->
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-card" style="max-width:420px">
@@ -2363,7 +2339,7 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="modal-title" id="summaryModalTitle" data-i18n="summaryModalTitle">Your Room Summary</div>
+          <div class="modal-title" id="summaryModalTitle" data-i18n="summaryModalTitle">Room Cart &amp; Store Links</div>
           <div class="modal-sub" id="summarySubtitle">Bilişim Vadisi Main Stage · 1:1 LiDAR Verified</div>
         </div>
         <button class="btn btn-ghost btn-sm" id="btnCloseSummary" data-i18n="btnClose" aria-label="Close summary">Close</button>

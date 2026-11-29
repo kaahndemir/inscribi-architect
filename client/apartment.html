@@ -1,0 +1,2859 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b54d2b' stroke-width='2'><path d='M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <title>Inscribi Architect — 32 m² Ev Salonu (1:1 Ölçek)</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: rgba(255, 253, 249, 0.95);
+      --paper-solid: #fffdf9;
+      --well: #f6f3ee;
+      --well-2: #ece6dc;
+      --border: #e3ddd3;
+      --border-strong: #d3cabd;
+      --ink: #1b1a18;
+      --ink-2: #3a3631;
+      --muted: #5e5952;
+      --dim: #8a8379;
+      --accent: #b54d2b;
+      --accent-hover: #9a3f21;
+      --accent-soft: #f5e5dc;
+      --accent-bd: #dfbaa6;
+      --ok: #21663f;
+      --ok-soft: #e3f2e8;
+      --ok-bd: #b7dec5;
+      --bad: #b23b2a;
+      --bad-soft: #f9e2de;
+      --bad-bd: #e8b3ab;
+      --shadow-island: 0 2px 6px rgba(27, 26, 24, 0.08), 0 14px 32px -10px rgba(27, 26, 24, 0.22);
+      --shadow-pop: 0 4px 12px rgba(27, 26, 24, 0.09), 0 24px 52px -14px rgba(27, 26, 24, 0.28);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #eae3d7;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    svg.icon {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    /* Full-bleed 3D Stage */
+    #viewportWrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #viewport {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #viewport.dragging { cursor: grabbing; }
+    #viewport canvas { display: block; width: 100%; height: 100%; }
+
+    /* Shared Warm Architectural Paper Floating Islands */
+    .island {
+      background: var(--paper);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-island);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      color: var(--ink);
+    }
+    .island-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 2px;
+      flex: none;
+    }
+
+    .btn {
+      background: var(--well);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 31px;
+      padding: 0 12px;
+      font: 500 12px/1 var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 120ms, border-color 120ms, color 120ms;
+    }
+    .btn:hover:not(:disabled) { background: var(--well-2); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ink { background: var(--ink); border-color: var(--ink); color: var(--paper-solid); font-weight: 600; }
+    .btn-ink:hover:not(:disabled) { background: #000; border-color: #000; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fffdf9; font-weight: 600; }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-surface {
+      background: var(--paper);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-island);
+    }
+    .btn-surface:hover:not(:disabled) { background: var(--paper-solid); border-color: var(--ink); }
+    .btn-surface.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--well); border-color: var(--border); }
+    .btn-sm { height: 27px; padding: 0 10px; font-size: 11.5px; }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.22);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Brand Logos (exact parity with studio.inscribi.com) */
+    .brand-lg { display: inline-block; width: auto; height: 12px; vertical-align: middle; flex: none; object-fit: contain; }
+    .brand-lg.lg-mudo { height: 11px; }
+    .brand-lg.lg-vivense { height: 9.5px; }
+    .brand-lg.lg-tepe { height: 12.5px; }
+    .brand-lg.lg-kelebek { height: 12.5px; }
+
+    /* Top-Left Floating Brand + Room Switcher Island */
+    .island-tl {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      padding: 5px 10px 5px 6px;
+      gap: 8px;
+      z-index: 26;
+      max-width: calc(54vw - 24px);
+    }
+    .back-shop-btn {
+      height: 27px;
+      padding: 0 10px 0 8px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--well);
+      border-color: var(--border);
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Unified Custom Room Switcher Dropdown (.csel — ZERO native OS <select>) */
+    .csel {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      min-width: 0;
+    }
+    .csel-trigger {
+      height: 28px;
+      padding: 0 8px 0 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font: 600 12px/1 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 225px;
+      transition: border-color 120ms, background 120ms, color 120ms;
+    }
+    .csel-trigger:hover,
+    .csel.open .csel-trigger {
+      color: var(--ink);
+      background: var(--well);
+      border-color: var(--border-strong);
+    }
+    .csel.open .csel-trigger { border-color: var(--accent); background: var(--paper-solid); }
+    .csel-trigger-lbl {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex: none;
+    }
+    .csel-chev {
+      width: 12px;
+      height: 12px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+      transition: transform 140ms ease;
+      opacity: 0.72;
+    }
+    .csel.open .csel-chev { transform: rotate(180deg); opacity: 1; color: var(--accent); }
+    .csel-menu {
+      position: fixed;
+      z-index: 120;
+      min-width: 256px;
+      max-width: min(300px, calc(100vw - 20px));
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--paper-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-pop);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .csel-menu.open { display: flex; }
+    .csel-menu-hdr {
+      padding: 5px 9px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .csel-opt {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font: 500 12px/1.25 var(--sans);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 100ms, color 100ms;
+      text-decoration: none;
+    }
+    .csel-opt:hover, .csel-opt:focus-visible { background: var(--well); color: var(--ink); outline: none; }
+    .csel-opt.selected { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .csel-opt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .csel-opt-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .csel-opt-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 500; }
+    .csel-opt.selected .csel-opt-sub { color: var(--accent); opacity: 0.85; }
+    .csel-check {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Top-Right Floating Action Cluster */
+    .island-tr {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 26;
+    }
+    .island-tr .btn { height: 36px; padding: 0 13px; }
+    .sum-total-txt { opacity: 0.88; font-weight: 500; font-size: 11px; }
+
+    /* Compact TR | EN Switcher */
+    .lang-switch {
+      background: var(--paper);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-island);
+      height: 36px;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex: none;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      height: 28px;
+      padding: 0 9px;
+      font: 600 11px/1 var(--mono);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 120ms, color 120ms;
+    }
+    .lang-btn:hover { color: var(--ink); background: var(--well); }
+    .lang-btn.active { background: var(--ink); color: var(--paper-solid); }
+    .lang-sep { color: var(--border-strong); font-size: 10px; user-select: none; }
+
+    /* Contextual Floating Selected Item Card (opens on piece/tag click) */
+    .sel-card {
+      position: fixed;
+      z-index: 24;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, calc(100vw - 24px));
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-pop);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 0s;
+    }
+    .sel-card.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -8px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+    }
+    .sel-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sel-head-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .sel-brand-line { display: inline-flex; align-items: center; gap: 7px; }
+    .sel-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .sel-meta { font-size: 11.5px; color: var(--muted); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .sel-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .fit-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .fit-ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .fit-bad { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+    .sel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .swatch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .swatches { display: inline-flex; align-items: center; gap: 7px; }
+    .sw {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fffdf9;
+      box-shadow: 0 0 0 1px rgba(27, 26, 24, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 140ms;
+    }
+    .sw:hover { transform: scale(1.12); }
+    .sw.active { transform: scale(1.14); box-shadow: 0 0 0 2px var(--accent); }
+    .sel-ctas { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+
+    /* Surface & Daylight Floating Popover */
+    .surface-card {
+      position: fixed;
+      z-index: 25;
+      top: 64px;
+      right: 18px;
+      width: min(296px, calc(100vw - 24px));
+      max-height: calc(100dvh - 148px);
+      overflow-y: auto;
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-pop);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 0s;
+    }
+    .surface-card.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sc-title { font-family: var(--serif); font-size: 20px; line-height: 1; color: var(--ink); }
+    .sc-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .sc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sc-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 500 11.5px/1.1 var(--sans);
+      background: var(--well);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .sc-chip:hover { background: var(--well-2); color: var(--ink); border-color: var(--border-strong); }
+    .sc-chip.active { background: var(--accent); color: #fffdf9; border-color: var(--accent); font-weight: 600; }
+    .sc-foot {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Bottom Floating Dock */
+    .bottom-dock {
+      position: fixed;
+      z-index: 26;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 7px;
+      gap: 4px;
+      max-width: calc(100vw - 16px);
+    }
+    .dock-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-2);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font: 600 12px/1 var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .dock-btn:hover { background: var(--well); color: var(--ink); }
+    .dock-btn.active { background: var(--ink); color: var(--paper-solid); }
+    .dock-btn.toggle-on {
+      background: var(--accent-soft);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+    }
+
+    .bottom-left {
+      position: fixed;
+      z-index: 20;
+      bottom: 20px;
+      left: 18px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      gap: 7px;
+    }
+    .bottom-right {
+      position: fixed;
+      z-index: 20;
+      bottom: 20px;
+      right: 18px;
+      padding: 7px 13px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    /* Interactive 3D Showroom Price Tags */
+    .price-tag-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+      overflow: hidden;
+    }
+    .price-tag-pill {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(27, 26, 24, 0.14), 0 1px 2px rgba(27, 26, 24, 0.08);
+      padding: 4px 5px 4px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 130ms, box-shadow 130ms, background 130ms;
+      user-select: none;
+    }
+    .price-tag-pill:hover {
+      border-color: var(--ink);
+      background: #fffdf9;
+      box-shadow: 0 6px 18px rgba(27, 26, 24, 0.2);
+      z-index: 4;
+    }
+    .price-tag-pill.active {
+      border-color: var(--accent);
+      background: var(--paper-solid);
+      box-shadow: 0 0 0 2px rgba(181, 77, 43, 0.22), 0 8px 20px rgba(27, 26, 24, 0.2);
+      z-index: 5;
+    }
+    .price-tag-pill::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 8px;
+      height: 8px;
+      background: inherit;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      border-color: inherit;
+      transform: translateX(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+    .pt-price {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .price-tag-buy {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fffdf9;
+      font: 700 11px/1 var(--sans);
+      display: inline-grid;
+      place-items: center;
+      text-decoration: none;
+      flex: none;
+      transition: background 120ms, transform 120ms;
+    }
+    .price-tag-buy:hover { background: var(--accent); transform: scale(1.06); }
+
+    /* Projected 3D Centimeter Ruler Overlay */
+    #rulerLayer { position: fixed; inset: 0; pointer-events: none; z-index: 15; }
+    #rulerTags { position: fixed; inset: 0; pointer-events: none; z-index: 16; }
+    .r-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(181, 77, 43, 0.45);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(27, 26, 24, 0.14);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .r-tag.bad {
+      background: var(--bad);
+      color: #fffdf9;
+      border-color: #7c1f15;
+      font-size: 12px;
+      padding: 4px 11px;
+    }
+
+    /* Toast / Loading Banner */
+    #toast {
+      position: fixed;
+      z-index: 28;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(27, 26, 24, 0.92);
+      color: #faf6f0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      max-width: calc(100vw - 24px);
+      text-align: center;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+    #toast.hidden { opacity: 0; }
+    #toast.bad { background: rgba(178, 59, 42, 0.96); }
+
+    /* Multi-Brand Shopping Summary Modal (Oda Sepeti / Shop Room) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(27, 26, 24, 0.48);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: calc(100dvh - 36px);
+      background: var(--paper-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex: none;
+    }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .modal-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1 1 auto;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .stat-k { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+    .stat-v {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-v.ok { color: var(--ok); font-size: 13px; }
+    .stat-v.bad { color: var(--bad); font-size: 13px; }
+    .stat-sub { font-size: 10.5px; color: var(--dim); margin-top: 1px; }
+
+    .brand-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--paper-solid);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-list { display: flex; flex-direction: column; gap: 8px; }
+    .sum-row {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .sum-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      padding: 3px;
+    }
+    .sum-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sum-info { min-width: 0; }
+    .sum-brand-row { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 2px; }
+    .sum-zone { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+    .sum-name { font-weight: 600; font-size: 13px; color: var(--ink); line-height: 1.25; }
+    .sum-dims {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sum-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+    .sum-fit-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-family: var(--mono);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .sum-fit-pill.ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .sum-fit-pill.bad { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+    .sum-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex: none;
+    }
+    .sum-price-wrap { text-align: right; }
+    .sum-list-price {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+      text-decoration: line-through;
+      margin-right: 5px;
+    }
+    .sum-price {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--well);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: none;
+    }
+    .modal-foot-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .hide-sm { display: inline; }
+    .hide-md { display: inline; }
+
+    /* Tablet & Mobile Responsive (Zero horizontal overflow at 390x844) */
+    @media (max-width: 960px) {
+      .hide-md { display: none !important; }
+      .bottom-left, .bottom-right { display: none; }
+    }
+    @media (max-width: 820px) {
+      .hide-sm { display: none !important; }
+      .island-tl {
+        top: 10px;
+        left: 8px;
+        padding: 3px 5px 3px 4px;
+        gap: 3px;
+        max-width: calc(100vw - 204px);
+      }
+      .back-shop-btn { width: 26px; height: 26px; padding: 0; }
+      .island-tl .island-sep { height: 13px; margin: 0; }
+      .brand-mark { display: none; }
+      .csel-trigger {
+        height: 26px;
+        padding: 0 4px 0 5px;
+        font-size: 10.5px;
+        max-width: 122px;
+        gap: 3px;
+      }
+      .csel-trigger-lbl { gap: 4px; }
+      .live-dot { width: 5px; height: 5px; }
+      .island-tr {
+        top: 10px;
+        right: 8px;
+        gap: 4px;
+      }
+      .island-tr .btn { height: 30px; padding: 0 8px; font-size: 10.5px; gap: 4px; }
+      #btnRoomLight { width: 30px; padding: 0; }
+      .lang-switch { height: 30px; padding: 2px; gap: 1px; }
+      .lang-btn { height: 24px; padding: 0 5px; font-size: 9.5px; }
+      .lang-sep { display: none; }
+      #btnRoomSummary svg.icon { display: none; }
+      .count-pill { min-width: 16px; height: 16px; font-size: 9.5px; padding: 0 4px; }
+      .sel-card { top: 52px; padding: 10px 12px; }
+      .surface-card { top: 52px; right: 8px; }
+      .bottom-dock {
+        bottom: max(12px, env(safe-area-inset-bottom, 12px));
+        padding: 4px 5px;
+        gap: 2px;
+      }
+      .dock-btn { height: 30px; padding: 0 9px; font-size: 11px; gap: 4px; }
+      .price-tag-pill { padding: 3px 4px 3px 7px; gap: 4px; }
+      .pt-price { font-size: 10px; }
+      .brand-lg { height: 10px; }
+      .brand-lg.lg-vivense { height: 8.5px; }
+      .price-tag-buy { width: 18px; height: 18px; font-size: 10px; }
+      .modal-backdrop { padding: 10px; }
+      .modal-card { max-height: calc(100dvh - 20px); }
+      .summary-stats { grid-template-columns: 1fr 1fr; }
+      .summary-stats .stat-box:last-child { grid-column: 1 / -1; }
+      .sum-row {
+        grid-template-columns: 48px 1fr;
+        gap: 9px;
+      }
+      .sum-thumb { width: 48px; height: 48px; }
+      .sum-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewportWrap">
+    <div id="viewport" aria-label="32 m² 3D Living Room Viewport"></div>
+    <svg id="rulerLayer"></svg>
+    <div id="rulerTags"></div>
+    <div class="price-tag-overlay" id="priceTagOverlay"></div>
+  </div>
+
+  <!-- Top-Left Floating Navigation & Room Switcher -->
+  <header class="island island-tl" id="brandIsland">
+    <a id="btnBackToShop" class="btn btn-sm back-shop-btn" href="/?lang=tr" title="Mağazaya dön">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 4.5L7 9l4.5 4.5" /></svg>
+      <span class="hide-sm" data-i18n="btnBackToShop">Mağaza</span>
+    </a>
+    <span class="island-sep"></span>
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 18 18" width="14" height="14">
+        <path d="M2.5 15.5V2.5h13v13h-13zM2.5 9.5h6v6M8.5 2.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <span class="brand-title hide-md">Inscribi Architect</span>
+    <span class="island-sep hide-md"></span>
+
+    <div class="csel" id="roomSwitcher">
+      <button type="button" class="csel-trigger" id="roomSwitcherBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="csel-trigger-lbl">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="roomSwitcherLabel">32 m² Ev Salonu</span>
+        </span>
+        <svg class="csel-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2L8 10l3.8-3.8" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Custom Dropdown Portal Menu -->
+  <div class="csel-menu" id="roomSwitcherMenu" role="listbox" aria-label="Odalarım">
+    <div class="csel-menu-hdr" data-i18n="roomsMenuTitle">Odalarım</div>
+    <button type="button" class="csel-opt selected" role="option" aria-selected="true" data-room="apartment_32">
+      <span class="csel-opt-text">
+        <span class="csel-opt-title" data-i18n="roomOptAptTitle">32 m² Ev Salonu (Önizleme)</span>
+        <span class="csel-opt-sub" data-i18n="roomOptAptSub">6,6 × 4,85 m · 4 Marka · 1:1 Ölçek</span>
+      </span>
+      <svg class="csel-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.8" /></svg>
+    </button>
+    <a class="csel-opt" role="option" aria-selected="false" data-room="main_stage" id="optMainStage" href="/?room=1&lang=tr">
+      <span class="csel-opt-text">
+        <span class="csel-opt-title" data-i18n="roomOptMainTitle">Bilişim Vadisi Ana Sahne (1:1 LiDAR)</span>
+        <span class="csel-opt-sub" data-i18n="roomOptMainSub">187,3 m² · Gerçek LiDAR Taraması</span>
+      </span>
+      <svg class="icon" viewBox="0 0 16 16" style="opacity:0.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" /></svg>
+    </a>
+    <a class="csel-opt" role="option" aria-selected="false" data-room="scan_own" id="optScanOwn" href="/?scan=1&lang=tr">
+      <span class="csel-opt-text">
+        <span class="csel-opt-title" data-i18n="roomOptScanTitle">Kendi Odanı Tara (iOS LiDAR)</span>
+        <span class="csel-opt-sub" data-i18n="roomOptScanSub">RoomScan 0.2 · 60 sn Kurulum</span>
+      </span>
+      <svg class="icon" viewBox="0 0 16 16" style="opacity:0.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" /></svg>
+    </a>
+  </div>
+
+  <!-- Top-Right Action Cluster -->
+  <div class="island-tr" id="topRightCluster">
+    <button type="button" class="btn btn-surface" id="btnRoomLight" title="Zemin, halı, duvar ve güneş ışığını değiştir">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true">
+        <circle cx="9" cy="9" r="3.2" />
+        <path d="M9 2.2v1.6M9 14.2v1.6M2.2 9h1.6M14.2 9h1.6M4.2 4.2l1.1 1.1M12.7 12.7l1.1 1.1M13.8 4.2l-1.1 1.1M5.3 12.7l-1.1 1.1" />
+      </svg>
+      <span class="hide-sm" data-i18n="btnRoomLight">Oda &amp; Işık</span>
+    </button>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnLangTr" data-lang="tr">TR</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" id="btnLangEn" data-lang="en">EN</button>
+    </div>
+
+    <button type="button" class="btn btn-ink" id="btnRoomSummary" title="Odadaki ürünleri, fiyatları ve mağaza linklerini gör">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M4.5 6.5h9l.9 8.5H3.6l.9-8.5zM6.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" />
+      </svg>
+      <span data-i18n="btnShopRoom">Oda Sepeti</span>
+      <span class="count-pill" id="summaryBadge">8</span>
+      <span class="mono sum-total-txt hide-sm" id="summaryTotalPill">₺403.014</span>
+    </button>
+  </div>
+
+  <!-- Contextual Selected Furniture Card (hidden initially until piece/tag clicked) -->
+  <section class="sel-card hidden" id="selCard" aria-live="polite" aria-hidden="true">
+    <div class="sel-row">
+      <div class="sel-head-left">
+        <div class="sel-brand-line">
+          <span id="selBrandLogo"></span>
+          <span class="fit-badge fit-ok" id="selFitBadge"></span>
+        </div>
+        <div class="sel-title" id="selTitle"></div>
+        <div class="sel-meta" id="selMeta"></div>
+      </div>
+      <div class="sel-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCloseSel" aria-label="Close">
+          <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sel-foot">
+      <div class="swatch-wrap" id="swatchRow" style="display:none">
+        <span id="swatchLabel"></span>
+        <div class="swatches" id="swatchDots"></div>
+      </div>
+      <div class="sel-ctas">
+        <button type="button" class="btn btn-sm" id="btnFitDemo" style="display:none"></button>
+        <a class="btn btn-accent btn-sm" id="selBuyLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room & Light Popover -->
+  <aside class="surface-card hidden" id="surfaceCard" aria-label="Oda ve Işık Ayarları">
+    <div class="sc-head">
+      <span class="sc-title" data-i18n="surfacePanelTitle">Oda &amp; Işık</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseSurface" aria-label="Kapat">
+        <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" /></svg>
+      </button>
+    </div>
+    <div>
+      <div class="sc-lbl" data-i18n="lblFloor">Zemin Kaplaması · 60 FPS PBR</div>
+      <div class="sc-chips" id="floorChips">
+        <button type="button" class="sc-chip active" data-f="oak" data-i18n="floorOak">Meşe Balıksırtı</button>
+        <button type="button" class="sc-chip" data-f="travertine" data-i18n="floorTravertine">Traverten</button>
+        <button type="button" class="sc-chip" data-f="cement" data-i18n="floorCement">Mikro Çimento</button>
+        <button type="button" class="sc-chip" data-f="ceramic" data-i18n="floorCeramic">Seramik Karo</button>
+      </div>
+    </div>
+    <div>
+      <div class="sc-lbl" data-i18n="lblWall">Vurgu Duvarı (Koltuk Arkası)</div>
+      <div class="sc-chips" id="wallChips">
+        <button type="button" class="sc-chip active" data-w="slat" data-i18n="wallSlat">Ceviz Çıta</button>
+        <button type="button" class="sc-chip" data-w="limestone" data-i18n="wallLimestone">Kireçtaşı</button>
+        <button type="button" class="sc-chip" data-w="terracotta" data-i18n="wallTerracotta">Terrakota Sıva</button>
+      </div>
+    </div>
+    <div>
+      <div class="sc-lbl" data-i18n="lblRug">1:1 Ölçek Halı (340 × 240 cm)</div>
+      <div class="sc-chips" id="rugChips">
+        <button type="button" class="sc-chip active" data-r="berber" data-i18n="rugBerber">Krem Berberi</button>
+        <button type="button" class="sc-chip" data-r="kilim" data-i18n="rugKilim">Anadolu Kilim</button>
+        <button type="button" class="sc-chip" data-r="charcoal" data-i18n="rugCharcoal">Antrasit Dokuma</button>
+        <button type="button" class="sc-chip" data-r="none" data-i18n="rugNone">Yok</button>
+      </div>
+    </div>
+    <div>
+      <div class="sc-lbl" data-i18n="lblSun">Gün Işığı · İstanbul Balkonu</div>
+      <div class="sc-chips" id="sunChips">
+        <button type="button" class="sc-chip" data-s="morning" data-i18n="sunMorning">09:30 Sabah</button>
+        <button type="button" class="sc-chip active" data-s="golden" data-i18n="sunGolden">16:00 Altın Saat</button>
+        <button type="button" class="sc-chip" data-s="evening" data-i18n="sunEvening">19:30 Akşam</button>
+      </div>
+    </div>
+    <div class="sc-foot" data-i18n="surfacePanelFoot">Anlık 60 FPS PBR · 41,01° K İstanbul Güneşi</div>
+  </aside>
+
+  <!-- Bottom Floating Camera & Overlay Dock -->
+  <nav class="island bottom-dock" id="bottomDock" aria-label="Kamera ve Görünüm Kontrolleri">
+    <button type="button" class="dock-btn" id="dockWalk">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="4.2" r="1.6" /><path d="M6.8 15.5l1.6-4.7 2.2 1.8.8 2.9M6 9.6l2.4-2.1 2.2 1.2 1.8-1.1" /></svg>
+      <span data-i18n="dockWalk">Gez</span>
+    </button>
+    <button type="button" class="dock-btn active" id="dockOrbit">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="9" cy="9" rx="6.5" ry="3.2" /><path d="M9 2.5a6.5 6.5 0 0 1 0 13" /></svg>
+      <span data-i18n="dockOrbit">Döndür</span>
+    </button>
+    <button type="button" class="dock-btn" id="dockPlan">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="1.5" /><path d="M3 9h7M10 3v6M10 12v3" /></svg>
+      <span data-i18n="dockPlan">Plan</span>
+    </button>
+    <span class="island-sep"></span>
+    <button type="button" class="dock-btn toggle-on" id="dockTags">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5V3h6.5l5.5 5.5-6.5 6.5L3 9.5z" /><circle cx="6.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+      <span class="hide-sm" data-i18n="dockTags">Etiketler</span>
+    </button>
+    <button type="button" class="dock-btn" id="dockRulers">
+      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 12.5L12.5 3 15 5.5 5.5 15 3 12.5zM7.5 8l1.2 1.2M9.8 5.7L11 6.9M5.2 10.3l1.2 1.2" /></svg>
+      <span class="hide-sm" data-i18n="dockRulers">Cetvel</span>
+    </button>
+  </nav>
+
+  <!-- Subtle Desktop Architectural Footnotes -->
+  <div class="island bottom-left" id="roomCountPill">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span id="roomCountText">Odada 8 parça · 4 marka · 32,0 m²</span>
+  </div>
+  <div class="island bottom-right" id="scaleBadge">60 FPS · 1:1 cm · 6,6 × 4,85 m</div>
+
+  <!-- Toast / Status Pill -->
+  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+  <!-- Multi-Brand Room Cart & Store Links Modal -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="summaryModalTitle" data-i18n="summaryModalTitle">Oda Sepeti ve Mağazalar</div>
+          <div class="modal-sub" id="summarySubtitle">32 m² Ev Salonu · 6,6 × 4,85 m · 1:1 Ölçek Doğrulandı</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCloseSummary" data-i18n="btnClose">Kapat</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-stats" id="summaryStats"></div>
+        <div class="brand-breakdown" id="brandBreakdown"></div>
+        <div class="summary-list" id="summaryList"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-foot-actions">
+          <a class="btn btn-sm" id="modalBackShopLink" href="/?lang=tr" data-i18n="modalBackShop">← Mağazaya Dön (35 Ürün)</a>
+          <a class="btn btn-sm" id="modalMainStageLink" href="/?room=1&lang=tr" data-i18n="modalOpenMain">Bilişim Vadisi Ana Sahne</a>
+        </div>
+        <button type="button" class="btn btn-ink btn-sm" id="btnCloseSummaryFoot" data-i18n="btnClose">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+    import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+
+    // ---- 1. Locale Detection & Bilingual Dictionary (100% TR / 100% EN parity with i18n.js) ----
+    function detectInitialLang() {
+      try {
+        const q = (new URLSearchParams(location.search).get("lang") || "").trim().toLowerCase();
+        if (q === "en" || q === "tr") return q;
+      } catch {}
+      try {
+        const saved = (localStorage.getItem("inscribi-lang") || "").trim().toLowerCase();
+        if (saved === "en" || saved === "tr") return saved;
+      } catch {}
+      try {
+        const navs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ""];
+        for (const code of navs) {
+          const c = String(code || "").trim().toLowerCase();
+          if (c.startsWith("tr")) return "tr";
+          if (c.startsWith("en")) return "en";
+        }
+      } catch {}
+      return "tr";
+    }
+
+    const DICT = {
+      tr: {
+        pageTitle: "Inscribi Architect — 32 m² Ev Salonu (1:1 Ölçek)",
+        btnBackToShop: "Mağaza",
+        btnBackToShopTitle: "35 ürünlü mağazaya dön",
+        roomsMenuTitle: "Odalarım",
+        roomSwitcherLabel: "32 m² Ev Salonu",
+        roomOptAptTitle: "32 m² Ev Salonu (Önizleme)",
+        roomOptAptSub: "6,6 × 4,85 m · 4 Marka · 1:1 Ölçek",
+        roomOptMainTitle: "Bilişim Vadisi Ana Sahne (1:1 LiDAR)",
+        roomOptMainSub: "187,3 m² · Gerçek LiDAR Taraması",
+        roomOptScanTitle: "Kendi Odanı Tara (iOS LiDAR)",
+        roomOptScanSub: "RoomScan 0.2 · 60 sn Kurulum",
+        btnRoomLight: "Oda & Işık",
+        btnRoomLightTitle: "Zemin, duvar, halı ve İstanbul gün ışığını değiştir",
+        btnShopRoom: "Oda Sepeti",
+        btnShopRoomTitle: "Odadaki ürünleri, fiyatları ve mağaza linklerini gör",
+        surfacePanelTitle: "Oda & Işık",
+        lblFloor: "Zemin Kaplaması · 60 FPS PBR",
+        floorOak: "Meşe Balıksırtı",
+        floorTravertine: "Traverten",
+        floorCement: "Mikro Çimento",
+        floorCeramic: "Seramik Karo",
+        lblWall: "Vurgu Duvarı (Koltuk Arkası)",
+        wallSlat: "Ceviz Çıta",
+        wallLimestone: "Kireçtaşı",
+        wallTerracotta: "Terrakota Sıva",
+        lblRug: "1:1 Ölçek Halı (340 × 240 cm)",
+        rugBerber: "Krem Berberi",
+        rugKilim: "Anadolu Kilim",
+        rugCharcoal: "Antrasit Dokuma",
+        rugNone: "Yok",
+        lblSun: "Gün Işığı · İstanbul Balkonu",
+        sunMorning: "09:30 Sabah",
+        sunGolden: "16:00 Altın Saat",
+        sunEvening: "19:30 Akşam",
+        surfacePanelFoot: "Anlık 60 FPS PBR · 41,01° K İstanbul Güneşi",
+        dockWalk: "Gez",
+        dockOrbit: "Döndür",
+        dockPlan: "Plan",
+        dockTags: "Etiketler",
+        dockRulers: "Cetvel",
+        summaryModalTitle: "Oda Sepeti ve Mağazalar",
+        summarySubtitle: "32 m² Ev Salonu · 6,6 × 4,85 m · 1:1 Ölçek Doğrulandı",
+        btnClose: "Kapat",
+        statPieces: "Odadaki Parçalar",
+        statBrands: "{n} farklı marka",
+        statTotal: "Toplam Bütçe",
+        statTotalSub: "Canlı mağaza fiyatları",
+        statDoor: "Kapı & Ölçek",
+        statDoorOk: "88 cm Kapı · Uygun",
+        statDoorOkSub: "Tüm parçalar 1:1 sığar",
+        statDoorBad: "Niş #1 (+35 cm Taşma)",
+        statDoorBadSub: "285 cm köşe koltuk sığmıyor",
+        modalBackShop: "← Mağazaya Dön (35 Ürün)",
+        modalOpenMain: "Bilişim Vadisi Ana Sahne",
+        buyAtStore: "Mağazada Al ↗",
+        openStoreAria: "{brand} ürün sayfasını aç",
+        finishPrefix: "Kumaş (60 FPS):",
+        fitVerified: "1:1 Ölçek Doğrulandı",
+        fitBayOk: "Sığar (+35 cm pay)",
+        fitTooWide: "Sığmıyor (+35 cm taşma)",
+        fitDoorOk: "88 cm kapıdan geçer",
+        fitDoorBad: "Niş #1'e sığmıyor (+35 cm)",
+        btnTestCorner: "285 cm Köşe Dene",
+        btnRestoreSofa: "March Koltuğa Dön",
+        roomCountFmt: "Odada {count} parça · {brands} marka · 32,0 m²",
+        scaleBadge: "60 FPS · 1:1 cm · 6,6 × 4,85 m",
+        loadingModels: "32 m² Ev Salonu 3B modelleri yükleniyor…",
+        toastWalkHint: "Gezinti modu: sürükleyerek etrafa bak, WASD / ok tuşları veya kaydırmayla yürü",
+        toastTagsOn: "3B fiyat etiketleri açıldı",
+        toastTagsOff: "3B fiyat etiketleri gizlendi",
+        toastRulersOn: "1:1 santimetre cetvelleri açıldı",
+        toastRulersOff: "Santimetre cetvelleri gizlendi",
+        toastTooWide: "Ölçek uyarısı: Vivense Masse (285 cm) Niş #1 alanını 35 cm aşıyor",
+        toastVariantLoading: "Kumaş varyantı yükleniyor…",
+        rulerWidth: "{cm} cm genişlik",
+        rulerToWindow: "Pencereye {cm} cm",
+        rulerGap: "{cm} cm geçiş",
+        rulerWalkway: "{cm} cm koridor",
+        rulerTooWide: "285 cm · Sığmıyor (+35 cm)",
+        rulerBlocked: "92 cm geçiş daraldı",
+        zones: {
+          sofa: "Salon · Niş #1 (250 cm)",
+          table: "Salon · Orta Sehpa",
+          armchair: "Salon · Okuma Köşesi",
+          lamp: "Salon · Balkon Köşesi",
+          dining: "Yemek Alanı · Masa",
+          chair1: "Yemek Alanı · Sandalye 1",
+          chair2: "Yemek Alanı · Sandalye 2",
+          bookcase: "Çalışma & Kitaplık Duvarı",
+        },
+      },
+      en: {
+        pageTitle: "Inscribi Architect — 32 m² Home Living Room (1:1 Scale)",
+        btnBackToShop: "Shop",
+        btnBackToShopTitle: "Return to 35-product marketplace",
+        roomsMenuTitle: "My Rooms",
+        roomSwitcherLabel: "32 m² Living Room",
+        roomOptAptTitle: "32 m² Home Living Room (Preview)",
+        roomOptAptSub: "6.6 × 4.85 m · 4 Brands · 1:1 Scale",
+        roomOptMainTitle: "Bilişim Vadisi Main Stage (1:1 LiDAR)",
+        roomOptMainSub: "187.3 m² · Real LiDAR Scan",
+        roomOptScanTitle: "Scan Your Own Room (iOS LiDAR)",
+        roomOptScanSub: "RoomScan 0.2 · 60s Setup",
+        btnRoomLight: "Room & Light",
+        btnRoomLightTitle: "Swap floor, accent wall, 1:1 rug & Istanbul daylight",
+        btnShopRoom: "Shop Room",
+        btnShopRoomTitle: "Review placed pieces, live prices & retailer links",
+        surfacePanelTitle: "Room & Light",
+        lblFloor: "Floor Finish · 60 FPS PBR",
+        floorOak: "Oak Herringbone",
+        floorTravertine: "Travertine",
+        floorCement: "Micro-Cement",
+        floorCeramic: "Ceramic Tile",
+        lblWall: "Feature Wall (Behind Sofa)",
+        wallSlat: "Walnut Slats",
+        wallLimestone: "Limestone Tile",
+        wallTerracotta: "Terracotta Mineral",
+        lblRug: "1:1 Scale Rug (340 × 240 cm)",
+        rugBerber: "Cream Berber",
+        rugKilim: "Anatolian Kilim",
+        rugCharcoal: "Charcoal Weave",
+        rugNone: "None",
+        lblSun: "Daylight · Istanbul Balcony",
+        sunMorning: "09:30 Morning",
+        sunGolden: "16:00 Golden",
+        sunEvening: "19:30 Evening",
+        surfacePanelFoot: "Instant 60 FPS PBR · 41.01° N Istanbul Sun",
+        dockWalk: "Walk",
+        dockOrbit: "Orbit",
+        dockPlan: "Plan",
+        dockTags: "Price Tags",
+        dockRulers: "Rulers",
+        summaryModalTitle: "Room Cart & Store Links",
+        summarySubtitle: "32 m² Home Living Room · 6.6 × 4.85 m · 1:1 Scale Verified",
+        btnClose: "Close",
+        statPieces: "Pieces in Room",
+        statBrands: "{n} distinct brands",
+        statTotal: "Room Total",
+        statTotalSub: "Live verified store prices",
+        statDoor: "Doorway & Scale",
+        statDoorOk: "88 cm Door · Clear",
+        statDoorOkSub: "All pieces verified 1:1",
+        statDoorBad: "Bay #1 (+35 cm Over)",
+        statDoorBadSub: "285 cm corner sofa exceeds bay",
+        modalBackShop: "← Back to Shop (35 Products)",
+        modalOpenMain: "Bilişim Vadisi Main Stage",
+        buyAtStore: "Buy at {brand} ↗",
+        openStoreAria: "Open {brand} product page",
+        finishPrefix: "Finish (60 FPS):",
+        fitVerified: "1:1 Fit Verified",
+        fitBayOk: "Fits (+35 cm margin)",
+        fitTooWide: "Too wide (+35 cm)",
+        fitDoorOk: "Clears 88 cm entry door",
+        fitDoorBad: "Exceeds Bay #1 (+35 cm)",
+        btnTestCorner: "Test 285 cm Corner",
+        btnRestoreSofa: "Restore March Sofa",
+        roomCountFmt: "{count} pieces in room · {brands} brands · 32.0 m²",
+        scaleBadge: "60 FPS · 1:1 cm · 6.6 × 4.85 m",
+        loadingModels: "Loading 32 m² living room 3D models…",
+        toastWalkHint: "Walk mode: drag to look around, WASD / arrow keys or scroll to walk",
+        toastTagsOn: "3D showroom price tags shown",
+        toastTagsOff: "3D showroom price tags hidden",
+        toastRulersOn: "1:1 metric rulers shown",
+        toastRulersOff: "Metric rulers hidden",
+        toastTooWide: "Fit alert: Vivense Masse (285 cm) exceeds Bay #1 by 35 cm",
+        toastVariantLoading: "Loading fabric variant…",
+        rulerWidth: "{cm} cm width",
+        rulerToWindow: "{cm} cm to window",
+        rulerGap: "{cm} cm gap",
+        rulerWalkway: "{cm} cm walkway",
+        rulerTooWide: "285 cm · Too wide (+35 cm)",
+        rulerBlocked: "92 cm clearance blocked",
+        zones: {
+          sofa: "Living · Bay #1 (250 cm)",
+          table: "Living · Center Coffee Table",
+          armchair: "Living · Reading Corner",
+          lamp: "Living · Balcony Corner",
+          dining: "Dining Area · Table",
+          chair1: "Dining Area · Chair 1",
+          chair2: "Dining Area · Chair 2",
+          bookcase: "Study & Shelving Wall",
+        },
+      },
+    };
+
+    let currentLang = detectInitialLang();
+    function tr(key, vars = null) {
+      const pack = DICT[currentLang] || DICT.tr;
+      let s = pack[key] ?? DICT.en[key] ?? key;
+      if (vars) {
+        for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+      }
+      return s;
+    }
+
+    function formatTry(val) {
+      const n = Math.round(Number(val) || 0);
+      return `₺${n.toLocaleString(currentLang === "tr" ? "tr-TR" : "en-US")}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const BRAND_LOGOS = {
+      Mudo: { src: "/logos/mudo.svg", cls: "lg-mudo" },
+      Vivense: { src: "/logos/vivense.svg", cls: "lg-vivense" },
+      "Tepe Home": { src: "/logos/tepehome.svg", cls: "lg-tepe" },
+      Kelebek: { src: "/logos/kelebek.png", cls: "lg-kelebek" },
+    };
+
+    function brandLogoHtml(brand) {
+      const info = BRAND_LOGOS[brand];
+      if (!info) return `<span>${escapeHtml(brand || "")}</span>`;
+      return `<img class="brand-lg ${info.cls}" src="${info.src}" alt="${escapeHtml(brand)}" decoding="async" />`;
+    }
+
+    // ---- 2. Verified Catalog Records (hydrated live from /catalog/catalog.json) ----
+    const FALLBACK_CATALOG = {
+      mudo_march_sofa: {
+        id: "mudo_march_sofa",
+        name: "March Velvet 3-Seater Sofa",
+        nameTr: "March 3'lü Kadife Koltuk",
+        brand: "Mudo",
+        priceTry: 99990,
+        dimensions_m: { w: 2.15, d: 1.0, h: 0.9 },
+        thumbnailUrl: "/catalog/images/mudo_march_sofa.jpg",
+        glbUrl: "/catalog/models/mudo_march_sofa.glb",
+        sourceUrl: "https://www.mudo.com.tr/march-koltuk-casino-terracotta-renksiz/",
+        variants: [
+          { id: "terracotta", label: "Terracotta Velvet", labelTr: "Terrakota kadife", hex: "#a94d38", glbUrl: "/catalog/models/mudo_march_sofa.glb", thumbnailUrl: "/catalog/images/mudo_march_sofa.jpg", default: true },
+          { id: "forest_green", label: "Forest Green Velvet", labelTr: "Orman yeşili kadife", hex: "#284a3c", glbUrl: "/catalog/models/mudo_march_sofa_forest_green.glb", thumbnailUrl: "/catalog/images/mudo_march_sofa_forest_green.jpg" },
+          { id: "linen_beige", label: "Warm Linen Beige", labelTr: "Sıcak keten bej", hex: "#d4c5b0", glbUrl: "/catalog/models/mudo_march_sofa_linen_beige.glb", thumbnailUrl: "/catalog/images/mudo_march_sofa_linen_beige.jpg" },
+        ],
+      },
+      mudo_rachel_table: {
+        id: "mudo_rachel_table",
+        name: "Rachel Ceramic Coffee Table (120×80)",
+        nameTr: "Rachel Seramik Orta Sehpa (120×80)",
+        brand: "Mudo",
+        priceTry: 99990,
+        dimensions_m: { w: 1.2, d: 0.8, h: 0.4 },
+        thumbnailUrl: "/catalog/images/mudo_rachel_table.jpg",
+        glbUrl: "/catalog/models/mudo_rachel_table.glb",
+        sourceUrl: "https://www.mudo.com.tr/rachel-kahve-sehpasi-120x80x40-cm-renksiz/",
+      },
+      kelebek_tune_armchair: {
+        id: "kelebek_tune_armchair",
+        name: "Tune Cantilever Lounge Armchair (Burnt Orange)",
+        nameTr: "Tune Berjer (Yanık Turuncu)",
+        brand: "Kelebek",
+        priceTry: 27569,
+        dimensions_m: { w: 0.75, d: 0.85, h: 0.95 },
+        thumbnailUrl: "/catalog/images/kelebek_tune_armchair.jpg",
+        glbUrl: "/catalog/models/kelebek_tune_armchair.glb",
+        sourceUrl: "https://www.kelebek.com/tune-berjer-pamuk-dokulu-turuncu-3120017376",
+        variants: [
+          { id: "burnt_orange", label: "Burnt Orange Weave", labelTr: "Yanık turuncu dokuma", hex: "#c85d24", glbUrl: "/catalog/models/kelebek_tune_armchair.glb", thumbnailUrl: "/catalog/images/kelebek_tune_armchair.jpg", default: true },
+          { id: "sage_olive", label: "Sage Olive Boucle", labelTr: "Adaçayı bukle", hex: "#7a8a66", glbUrl: "/catalog/models/kelebek_tune_armchair_sage_olive.glb", thumbnailUrl: "/catalog/images/kelebek_tune_armchair_sage_olive.jpg" },
+          { id: "cognac_velvet", label: "Warm Cognac Velvet", labelTr: "Sıcak konyak kadife", hex: "#8c5628", glbUrl: "/catalog/models/kelebek_tune_armchair_cognac_velvet.glb", thumbnailUrl: "/catalog/images/kelebek_tune_armchair_cognac_velvet.jpg" },
+        ],
+      },
+      vivense_vesta_lamp: {
+        id: "vivense_vesta_lamp",
+        name: "Vesta Arched Floor Lamp (Burgundy & Cream)",
+        nameTr: "Vesta Yaylı Lambader (Bordo & Krem)",
+        brand: "Vivense",
+        priceTry: 2399,
+        dimensions_m: { w: 0.3, d: 0.35, h: 1.5 },
+        thumbnailUrl: "/catalog/images/vivense_vesta_lamp.jpg",
+        glbUrl: "/catalog/models/vivense_vesta_lamp.glb",
+        sourceUrl: "https://www.vivense.com/vesta-lambader-modeli.html",
+      },
+      tepehome_carmen_table: {
+        id: "tepehome_carmen_table",
+        name: "Carmen Stone-Top Dining Table (180×108)",
+        nameTr: "Carmen Taş Tablalı Yemek Masası (180×108)",
+        brand: "Tepe Home",
+        priceTry: 33100,
+        listPriceTry: 55167,
+        dimensions_m: { w: 1.8, d: 1.08, h: 0.75 },
+        thumbnailUrl: "/catalog/images/tepehome_carmen_table.jpg",
+        glbUrl: "/catalog/models/tepehome_carmen_table.glb",
+        sourceUrl: "https://www.tepehome.com.tr/carmen-sabit-yemek-masasi-p-1009324",
+      },
+      vivense_calen_chair: {
+        id: "vivense_calen_chair",
+        name: "Calen Terracotta Upholstered Dining Chair",
+        nameTr: "Calen Terrakota Kumaş Yemek Sandalyesi",
+        brand: "Vivense",
+        priceTry: 4988,
+        dimensions_m: { w: 0.49, d: 0.66, h: 0.89 },
+        thumbnailUrl: "/catalog/images/vivense_calen_chair.jpg",
+        glbUrl: "/catalog/models/vivense_calen_chair.glb",
+        sourceUrl: "https://www.vivense.com/calen-sandalye-kiremit-modeli.html",
+      },
+      mudo_gala_bookcase: {
+        id: "mudo_gala_bookcase",
+        name: "Gala Asymmetric Brushed Brass Bookcase",
+        nameTr: "Gala Asimetrik Pirinç Kitaplık",
+        brand: "Mudo",
+        priceTry: 129990,
+        dimensions_m: { w: 0.9, d: 0.4, h: 2.02 },
+        thumbnailUrl: "/catalog/images/mudo_gala_bookcase.jpg",
+        glbUrl: "/catalog/models/mudo_gala_bookcase.glb",
+        sourceUrl: "https://www.mudo.com.tr/gala-kitaplik-renksiz/",
+      },
+      vivense_masse_corner_sofa: {
+        id: "vivense_masse_corner_sofa",
+        name: "Masse L-Shaped Corner Sofa (Cream)",
+        nameTr: "Masse L Köşe Koltuk (Krem)",
+        brand: "Vivense",
+        priceTry: 27899,
+        dimensions_m: { w: 2.85, d: 2.3, h: 0.76 },
+        thumbnailUrl: "/catalog/images/vivense_masse_corner_sofa.jpg",
+        glbUrl: "/catalog/models/vivense_masse_corner_sofa.glb",
+        sourceUrl: "https://www.vivense.com/masse-kose-koltuk-krem-sol-kose-modeli.html",
+      },
+    };
+
+    const catalogById = new Map(Object.entries(FALLBACK_CATALOG));
+
+    // Exact 1:1 room layout placements inside the 6.60 x 4.85 m apartment
+    const ROOM_SLOTS = [
+      { uid: "sofa", skuId: "mudo_march_sofa", pos: [-0.95, 0.012, -1.52], rotY: 0, priority: 10, tagY: 1.04, ringRadius: 1.24, activeVariant: "terracotta" },
+      { uid: "table", skuId: "mudo_rachel_table", pos: [-0.95, 0.012, -0.26], rotY: 0, priority: 8, tagY: 0.56, ringRadius: 0.78 },
+      { uid: "armchair", skuId: "kelebek_tune_armchair", pos: [0.68, 0.012, -0.58], rotY: -0.68, priority: 9, tagY: 1.08, ringRadius: 0.66, activeVariant: "burnt_orange" },
+      { uid: "lamp", skuId: "vivense_vesta_lamp", pos: [-2.38, 0.004, -1.68], rotY: 0.65, priority: 6, tagY: 1.62, ringRadius: 0.36 },
+      { uid: "dining", skuId: "tepehome_carmen_table", pos: [2.05, 0.0, 0.65], rotY: Math.PI / 2, priority: 9, tagY: 0.92, ringRadius: 1.12 },
+      { uid: "chair1", skuId: "vivense_calen_chair", pos: [1.36, 0.0, 0.25], rotY: Math.PI / 2, priority: 4, tagY: 1.02, ringRadius: 0.44 },
+      { uid: "chair2", skuId: "vivense_calen_chair", pos: [1.36, 0.0, 1.05], rotY: Math.PI / 2, priority: 3, tagY: 1.02, ringRadius: 0.44 },
+      { uid: "bookcase", skuId: "mudo_gala_bookcase", pos: [2.1, 0.0, -2.14], rotY: 0, priority: 7, tagY: 2.12, ringRadius: 0.62 },
+    ];
+
+    function getActiveItemForSlot(slot) {
+      const id = (slot.uid === "sofa" && showTooWide) ? "vivense_masse_corner_sofa" : slot.skuId;
+      return catalogById.get(id) || FALLBACK_CATALOG[id];
+    }
+
+    function getItemName(item) {
+      if (!item) return "";
+      return (currentLang === "tr" && item.nameTr) ? item.nameTr : (item.name || item.id);
+    }
+
+    function getVariantLabel(v) {
+      if (!v) return "";
+      return (currentLang === "tr" && v.labelTr) ? v.labelTr : (v.label || v.id);
+    }
+
+    function getRoomItemsSnapshot() {
+      return ROOM_SLOTS.map((slot) => {
+        const item = getActiveItemForSlot(slot);
+        const variant = item.variants?.find((v) => v.id === slot.activeVariant) || item.variants?.[0] || null;
+        return { slot, item, variant };
+      });
+    }
+
+    function computeRoomTotals() {
+      const rows = getRoomItemsSnapshot();
+      const totalTry = rows.reduce((acc, r) => acc + (Number(r.item.priceTry) || 0), 0);
+      const brands = new Set(rows.map((r) => r.item.brand));
+      return { itemCount: rows.length, totalTry, brandCount: brands.size, rows };
+    }
+
+    // ---- 3. Three.js 32 m² Sunlit Istanbul Living Room Scene ----
+    const TEX_BASE = "/surfaces/";
+    const viewportEl = document.getElementById("viewport");
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    viewportEl.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#eae3d7");
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.58;
+
+    const isPortraitViewport = () => window.innerWidth < window.innerHeight;
+    const camera = new THREE.PerspectiveCamera(isPortraitViewport() ? 58 : 44, window.innerWidth / window.innerHeight, 0.1, 60);
+    const getDefaultOrbitPos = () => isPortraitViewport() ? new THREE.Vector3(1.95, 2.65, 5.15) : new THREE.Vector3(1.35, 2.35, 4.15);
+    const DEFAULT_ORBIT_TARGET = new THREE.Vector3(-0.35, 0.72, -0.55);
+    camera.position.copy(getDefaultOrbitPos());
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_ORBIT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 12.5;
+    controls.update();
+
+    // Lighting — Warm Istanbul Balcony Sun
+    const hemi = new THREE.HemisphereLight("#fffbf3", "#cbbca7", 0.82);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight("#fff1d6", 2.25);
+    sun.position.set(-7.5, 4.8, 1.4);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 22;
+    sun.shadow.camera.left = -5.5;
+    sun.shadow.camera.right = 5.5;
+    sun.shadow.camera.top = 5.5;
+    sun.shadow.camera.bottom = -5.5;
+    sun.shadow.bias = -0.0005;
+    sun.shadow.normalBias = 0.025;
+    scene.add(sun);
+
+    const fillLight = new THREE.PointLight("#fff4e4", 1.2, 12, 1.6);
+    fillLight.position.set(1.6, 2.55, 0.2);
+    scene.add(fillLight);
+
+    const lampGlow = new THREE.PointLight("#ffe2b8", 0.45, 6.5, 1.8);
+    lampGlow.position.set(-2.22, 1.38, -1.55);
+    scene.add(lampGlow);
+
+    // Local PBR Texture Loader (/surfaces/*)
+    const texLoader = new THREE.TextureLoader();
+    function loadPBR(prefix, repX, repY, roughScale = 1.0) {
+      const alb = texLoader.load(`${TEX_BASE}${prefix}_albedo.jpg`);
+      const nrm = texLoader.load(`${TEX_BASE}${prefix}_normal.jpg`);
+      const rgh = texLoader.load(`${TEX_BASE}${prefix}_roughness.jpg`);
+      alb.colorSpace = THREE.SRGBColorSpace;
+      for (const t of [alb, nrm, rgh]) {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(repX, repY);
+        t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      }
+      return new THREE.MeshStandardMaterial({
+        map: alb,
+        normalMap: nrm,
+        roughnessMap: rgh,
+        roughness: roughScale,
+        metalness: 0.02,
+      });
+    }
+
+    // Room geometry: 6.60 m (X: -3.30..+3.30) x 4.85 m (Z: -2.425..+2.425) = 32.01 m², H = 2.90 m
+    const W = 6.6, D = 4.85, H = 2.9;
+    const xL = -W / 2, xR = W / 2, zN = -D / 2, zS = D / 2;
+
+    const floorMats = {
+      oak: loadPBR("floor_oak_herringbone", 5.2, 3.8, 0.72),
+      travertine: loadPBR("floor_travertine", 4.4, 3.2, 0.62),
+      cement: loadPBR("floor_micro_cement", 3.2, 2.4, 0.78),
+      ceramic: loadPBR("floor_ceramic_tile", 4.6, 3.4, 0.68),
+    };
+    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(W, D), floorMats.oak);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
+
+    const plinth = new THREE.Mesh(
+      new THREE.BoxGeometry(W + 0.36, 0.16, D + 0.36),
+      new THREE.MeshStandardMaterial({ color: "#dcd5c9", roughness: 0.9 })
+    );
+    plinth.position.set(0, -0.085, 0);
+    scene.add(plinth);
+
+    const plasterMat = new THREE.MeshStandardMaterial({ color: "#f3eee6", roughness: 0.92, metalness: 0.0 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: "#faf7f2", roughness: 0.55 });
+    const bronzeMat = new THREE.MeshStandardMaterial({ color: "#272421", roughness: 0.38, metalness: 0.65 });
+    const wallMats = {
+      slat: loadPBR("wall_wood_slat", 2.6, 1.35, 0.75),
+      limestone: loadPBR("wall_limestone_tile", 2.8, 1.6, 0.8),
+      terracotta: loadPBR("wall_terracotta_mineral", 2.4, 1.4, 0.85),
+    };
+
+    // North Wall
+    const northWall = new THREE.Mesh(new THREE.BoxGeometry(W + 0.24, H, 0.18), plasterMat);
+    northWall.position.set(0, H / 2, zN - 0.09);
+    northWall.receiveShadow = true;
+    northWall.castShadow = true;
+    scene.add(northWall);
+
+    const slatPanel = new THREE.Mesh(new THREE.BoxGeometry(3.05, H - 0.28, 0.035), wallMats.slat);
+    slatPanel.position.set(-0.95, H / 2 + 0.04, zN + 0.018);
+    slatPanel.receiveShadow = true;
+    slatPanel.castShadow = true;
+    scene.add(slatPanel);
+
+    // Minimalist framed artwork above sofa
+    const artCanvas = document.createElement("canvas");
+    artCanvas.width = 512;
+    artCanvas.height = 384;
+    const actx = artCanvas.getContext("2d");
+    actx.fillStyle = "#f6f1e7";
+    actx.fillRect(0, 0, 512, 384);
+    actx.fillStyle = "#c4633e";
+    actx.beginPath();
+    actx.arc(178, 200, 96, 0, Math.PI * 2);
+    actx.fill();
+    actx.fillStyle = "#24211e";
+    actx.fillRect(220, 95, 175, 195);
+    actx.fillStyle = "#e7dac6";
+    actx.beginPath();
+    actx.arc(308, 192, 54, 0, Math.PI * 2);
+    actx.fill();
+    const artTex = new THREE.CanvasTexture(artCanvas);
+    artTex.colorSpace = THREE.SRGBColorSpace;
+    const artFrame = new THREE.Group();
+    const artOuter = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.86, 0.035), bronzeMat);
+    const artInner = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.76), new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.78 }));
+    artInner.position.z = 0.019;
+    artFrame.add(artOuter, artInner);
+    artFrame.position.set(-0.95, 1.78, zN + 0.055);
+    scene.add(artFrame);
+
+    const baseN = new THREE.Mesh(new THREE.BoxGeometry(W, 0.11, 0.025), trimMat);
+    baseN.position.set(0, 0.055, zN + 0.012);
+    scene.add(baseN);
+
+    // East Wall with 88 cm Oak Entry Door
+    const eastWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, H, D + 0.24), plasterMat);
+    eastWall.position.set(xR + 0.09, H / 2, 0);
+    eastWall.receiveShadow = true;
+    scene.add(eastWall);
+
+    const baseE = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.11, D), trimMat);
+    baseE.position.set(xR - 0.012, 0.055, 0);
+    scene.add(baseE);
+
+    const doorGrp = new THREE.Group();
+    const oakDoorMat = new THREE.MeshStandardMaterial({ color: "#9c734d", roughness: 0.62 });
+    const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.2, 0.96), trimMat);
+    const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.045, 2.14, 0.88), oakDoorMat);
+    doorLeaf.position.x = -0.01;
+    const doorHandle = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.025, 0.13), bronzeMat);
+    doorHandle.position.set(-0.045, -0.05, -0.34);
+    doorGrp.add(doorFrame, doorLeaf, doorHandle);
+    doorGrp.position.set(xR - 0.01, 1.1, 1.55);
+    scene.add(doorGrp);
+
+    // West Balcony Window Wall
+    const westTop = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.26, D + 0.24), plasterMat);
+    westTop.position.set(xL - 0.09, H - 0.13, 0);
+    scene.add(westTop);
+    const westPierN = new THREE.Mesh(new THREE.BoxGeometry(0.18, H, 0.52), plasterMat);
+    westPierN.position.set(xL - 0.09, H / 2, zN + 0.26);
+    scene.add(westPierN);
+    const westPierS = new THREE.Mesh(new THREE.BoxGeometry(0.18, H, 0.56), plasterMat);
+    westPierS.position.set(xL - 0.09, H / 2, zS - 0.28);
+    scene.add(westPierS);
+
+    for (const mz of [-1.9, -0.64, 0.62, 1.86]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, H - 0.26, 0.055), bronzeMat);
+      m.position.set(xL - 0.03, (H - 0.26) / 2, mz);
+      m.castShadow = true;
+      scene.add(m);
+    }
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 3.82), bronzeMat);
+    sill.position.set(xL - 0.03, 0.03, -0.02);
+    scene.add(sill);
+
+    // Soft daylight sky backdrop outside West balcony
+    const skyC = document.createElement("canvas");
+    skyC.width = 1024;
+    skyC.height = 512;
+    const sctx = skyC.getContext("2d");
+    const skyTex = new THREE.CanvasTexture(skyC);
+    skyTex.colorSpace = THREE.SRGBColorSpace;
+    function paintSky(mode) {
+      const grd = sctx.createLinearGradient(0, 0, 0, 512);
+      if (mode === "morning") {
+        grd.addColorStop(0.0, "#b8d9f4");
+        grd.addColorStop(0.45, "#e6f2fa");
+        grd.addColorStop(0.75, "#faf5ec");
+        grd.addColorStop(1.0, "#e2d9cb");
+      } else if (mode === "evening") {
+        grd.addColorStop(0.0, "#2f3c56");
+        grd.addColorStop(0.45, "#5c5362");
+        grd.addColorStop(0.78, "#b97a58");
+        grd.addColorStop(1.0, "#5e493e");
+      } else {
+        grd.addColorStop(0.0, "#c8dff2");
+        grd.addColorStop(0.38, "#e8f0f6");
+        grd.addColorStop(0.66, "#fbf3e6");
+        grd.addColorStop(0.84, "#f1dfc6");
+        grd.addColorStop(1.0, "#dfd4c3");
+      }
+      sctx.fillStyle = grd;
+      sctx.fillRect(0, 0, 1024, 512);
+      if (mode !== "evening") {
+        const sx = mode === "morning" ? 660 : 340;
+        const sunG = sctx.createRadialGradient(sx, 170, 18, sx, 170, 280);
+        sunG.addColorStop(0.0, "rgba(255,250,238,0.85)");
+        sunG.addColorStop(0.45, "rgba(255,241,214,0.35)");
+        sunG.addColorStop(1.0, "rgba(255,241,214,0.0)");
+        sctx.fillStyle = sunG;
+        sctx.fillRect(0, 0, 1024, 512);
+      }
+      skyTex.needsUpdate = true;
+    }
+    paintSky("golden");
+
+    const outsideBackdrop = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.4, 2.95),
+      new THREE.MeshBasicMaterial({ map: skyTex })
+    );
+    outsideBackdrop.rotation.y = Math.PI / 2;
+    outsideBackdrop.position.set(xL - 0.42, 1.44, -0.02);
+    scene.add(outsideBackdrop);
+
+    // Sheer pleated linen curtains
+    function makeCurtain(zCenter, width) {
+      const geo = new THREE.PlaneGeometry(width, 2.66, 28, 6);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        pos.setZ(i, Math.sin(pos.getX(i) * 26.0) * 0.045);
+      }
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({
+        color: "#f8f2e8",
+        roughness: 0.92,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.84,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.y = Math.PI / 2;
+      mesh.position.set(xL + 0.1, 1.35, zCenter);
+      mesh.castShadow = true;
+      return mesh;
+    }
+    scene.add(makeCurtain(-1.66, 0.62));
+    scene.add(makeCurtain(1.62, 0.68));
+
+    const ceilingBar = new THREE.Mesh(new THREE.BoxGeometry(W + 0.24, 0.06, 0.26), plasterMat);
+    ceilingBar.position.set(0, H - 0.03, zN + 0.13);
+    scene.add(ceilingBar);
+
+    // 1:1 Metric Woven Rug (340 x 240 cm)
+    const rugMats = {
+      berber: loadPBR("rug_berber_cream", 1.6, 1.15, 0.94),
+      kilim: loadPBR("rug_anatolian_kilim", 1.0, 1.0, 0.92),
+      charcoal: loadPBR("rug_charcoal_weave", 1.8, 1.3, 0.95),
+    };
+    const rugMesh = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.012, 2.4), rugMats.berber);
+    rugMesh.position.set(-0.92, 0.006, -0.68);
+    rugMesh.receiveShadow = true;
+    scene.add(rugMesh);
+
+    // Subtle 1:1 Bay #1 floor outline (250 x 115 cm)
+    const bayPts = [
+      new THREE.Vector3(-2.2, 0.016, -2.08),
+      new THREE.Vector3(0.3, 0.016, -2.08),
+      new THREE.Vector3(0.3, 0.016, -0.93),
+      new THREE.Vector3(-2.2, 0.016, -0.93),
+      new THREE.Vector3(-2.2, 0.016, -2.08),
+    ];
+    const bayLineMat = new THREE.LineBasicMaterial({ color: "#b54d2b", transparent: true, opacity: 0.36 });
+    const bayLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(bayPts), bayLineMat);
+    scene.add(bayLine);
+
+    // 3D Active Selection Ring (hidden until user selects a piece)
+    const rotRingGrp = new THREE.Group();
+    const ringGeo = new THREE.RingGeometry(0.96, 1.02, 64, 1, -Math.PI * 0.72, Math.PI * 1.44);
+    const ringMat = new THREE.MeshBasicMaterial({ color: "#b54d2b", side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = -Math.PI / 2;
+    ringMesh.position.y = 0.025;
+    rotRingGrp.add(ringMesh);
+    const knob = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.068, 0.068, 0.032, 24),
+      new THREE.MeshStandardMaterial({ color: "#b54d2b", roughness: 0.35 })
+    );
+    knob.position.set(0.99, 0.032, 0);
+    rotRingGrp.add(knob);
+    rotRingGrp.visible = false;
+    scene.add(rotRingGrp);
+
+    // Red Too-Wide Fit Alert Box (hidden initially)
+    const badBox = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(2.85, 0.8, 2.3)),
+      new THREE.LineBasicMaterial({ color: "#d43525" })
+    );
+    badBox.position.set(-0.95, 0.4, -1.05);
+    badBox.visible = false;
+    scene.add(badBox);
+
+    // ---- 4. Canonical 1:1 GLB Loader + Caching ----
+    const gltfLoader = new GLTFLoader();
+    const glbCache = new Map();
+
+    function normalizeGLB(rawScene, dims, uid) {
+      const root = new THREE.Group();
+      const model = rawScene.clone(true);
+      model.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+          o.userData.slotUid = uid;
+          if (o.material) {
+            if (Array.isArray(o.material)) {
+              o.material = o.material.map((m) => {
+                const c = m.clone();
+                c.envMapIntensity = 0.85;
+                return c;
+              });
+            } else {
+              o.material = o.material.clone();
+              o.material.envMapIntensity = 0.85;
+            }
+          }
+        }
+      });
+      const box = new THREE.Box3().setFromObject(model);
+      const sz = new THREE.Vector3();
+      box.getSize(sz);
+      model.scale.set(
+        dims.w / Math.max(sz.x, 0.01),
+        dims.h / Math.max(sz.y, 0.01),
+        dims.d / Math.max(sz.z, 0.01)
+      );
+      model.updateMatrixWorld(true);
+      const b2 = new THREE.Box3().setFromObject(model);
+      const c2 = new THREE.Vector3();
+      b2.getCenter(c2);
+      model.position.set(-c2.x, -b2.min.y, -c2.z);
+      root.add(model);
+      root.userData.slotUid = uid;
+      return root;
+    }
+
+    function fetchRawGLB(url) {
+      if (glbCache.has(url)) return glbCache.get(url);
+      const p = new Promise((resolve, reject) => {
+        gltfLoader.load(url, (gltf) => resolve(gltf.scene), undefined, reject);
+      });
+      glbCache.set(url, p);
+      return p;
+    }
+
+    async function loadCanonicalGLB(url, dims, uid) {
+      const raw = await fetchRawGLB(url);
+      return normalizeGLB(raw, dims, uid);
+    }
+
+    // ---- 5. Scene State & Interactive Entities ----
+    const slotGroups = new Map(); // uid -> THREE.Group
+    const variantMeshes = new Map(); // `${uid}:${variantId}` -> THREE.Group
+    let masseCornerMesh = null;
+    let selectedUid = null;
+    let showTooWide = false;
+    let showPriceTags = true;
+    let showRulers = false;
+    let camMode = "orbit"; // "orbit" | "walk" | "plan"
+    let readyFlag = false;
+    let toastTimer = null;
+
+    // Smooth camera lerp target
+    let camLerp = null;
+    function startCamLerp(pos, target, duration = 450) {
+      camLerp = {
+        fromPos: camera.position.clone(),
+        toPos: pos.clone(),
+        fromTarget: controls.target.clone(),
+        toTarget: target.clone(),
+        start: performance.now(),
+        duration,
+      };
+    }
+
+    // Walk mode state
+    const walkState = { yaw: -0.35, pitch: -0.06, dragging: false, lastX: 0, lastY: 0, keys: new Set() };
+    const WALK_EYE_Y = 1.56;
+
+    function applyWalkLook() {
+      const dir = new THREE.Vector3(
+        Math.sin(walkState.yaw) * Math.cos(walkState.pitch),
+        Math.sin(walkState.pitch),
+        -Math.cos(walkState.yaw) * Math.cos(walkState.pitch)
+      );
+      controls.target.copy(camera.position).addScaledVector(dir, 2.0);
+      camera.lookAt(controls.target);
+    }
+
+    function clampWalkPos() {
+      camera.position.x = THREE.MathUtils.clamp(camera.position.x, xL + 0.55, xR - 0.55);
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z, zN + 0.55, zS - 0.35);
+      camera.position.y = WALK_EYE_Y;
+    }
+
+    function setCameraMode(mode) {
+      camMode = mode;
+      document.getElementById("dockWalk").classList.toggle("active", mode === "walk");
+      document.getElementById("dockOrbit").classList.toggle("active", mode === "orbit");
+      document.getElementById("dockPlan").classList.toggle("active", mode === "plan");
+
+      if (mode === "orbit") {
+        controls.enabled = true;
+        controls.enableRotate = true;
+        controls.maxPolarAngle = Math.PI * 0.485;
+        controls.minPolarAngle = 0.08;
+        startCamLerp(getDefaultOrbitPos(), DEFAULT_ORBIT_TARGET, 460);
+      } else if (mode === "plan") {
+        controls.enabled = true;
+        controls.enableRotate = false;
+        controls.minPolarAngle = 0.01;
+        controls.maxPolarAngle = 0.06;
+        startCamLerp(new THREE.Vector3(0.0, 8.6, 0.05), new THREE.Vector3(0.0, 0.0, -0.15), 460);
+      } else if (mode === "walk") {
+        camLerp = null;
+        controls.enabled = false;
+        camera.position.set(0.35, WALK_EYE_Y, 1.75);
+        walkState.yaw = -0.34;
+        walkState.pitch = -0.07;
+        applyWalkLook();
+        showToast(tr("toastWalkHint"), false, 3400);
+      }
+    }
+
+    // ---- 6. UI Helpers (Toast, Custom Dropdown, Room Summary Modal, Selected Card) ----
+    const toastEl = document.getElementById("toast");
+    function showToast(text, isBad = false, durationMs = 2400) {
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+      if (!text) { toastEl.className = "hidden"; return; }
+      toastEl.textContent = text;
+      toastEl.className = isBad ? "bad" : "";
+      if (durationMs > 0) {
+        toastTimer = setTimeout(() => { toastEl.className = "hidden"; }, durationMs);
+      }
+    }
+
+    // Custom Room Switcher Dropdown
+    const roomSwitcherEl = document.getElementById("roomSwitcher");
+    const roomSwitcherBtn = document.getElementById("roomSwitcherBtn");
+    const roomSwitcherMenu = document.getElementById("roomSwitcherMenu");
+
+    function closeRoomMenu() {
+      roomSwitcherEl.classList.remove("open");
+      roomSwitcherMenu.classList.remove("open");
+      roomSwitcherBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function openRoomMenu() {
+      const r = roomSwitcherBtn.getBoundingClientRect();
+      const menuW = Math.min(286, window.innerWidth - 20);
+      const left = Math.max(10, Math.min(r.left, window.innerWidth - menuW - 10));
+      roomSwitcherMenu.style.left = `${left}px`;
+      roomSwitcherMenu.style.top = `${r.bottom + 8}px`;
+      roomSwitcherEl.classList.add("open");
+      roomSwitcherMenu.classList.add("open");
+      roomSwitcherBtn.setAttribute("aria-expanded", "true");
+    }
+
+    roomSwitcherBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (roomSwitcherMenu.classList.contains("open")) closeRoomMenu();
+      else openRoomMenu();
+    });
+    roomSwitcherMenu.querySelector('[data-room="apartment_32"]').addEventListener("click", () => closeRoomMenu());
+    document.addEventListener("click", (e) => {
+      if (!roomSwitcherMenu.contains(e.target) && !roomSwitcherEl.contains(e.target)) closeRoomMenu();
+    });
+    window.addEventListener("resize", closeRoomMenu);
+
+    // Room & Light Popover
+    const surfaceCardEl = document.getElementById("surfaceCard");
+    const btnRoomLightEl = document.getElementById("btnRoomLight");
+    function setSurfacePanel(open) {
+      surfaceCardEl.classList.toggle("hidden", !open);
+      btnRoomLightEl.classList.toggle("active", open);
+    }
+    btnRoomLightEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSurfacePanel(surfaceCardEl.classList.contains("hidden"));
+    });
+    document.getElementById("btnCloseSurface").addEventListener("click", () => setSurfacePanel(false));
+
+    // Surface / Daylight handlers
+    function setFloor(key) {
+      if (!floorMats[key]) return;
+      floorMesh.material = floorMats[key];
+      document.querySelectorAll("#floorChips .sc-chip").forEach((el) => el.classList.toggle("active", el.dataset.f === key));
+    }
+    function setWall(key) {
+      if (!wallMats[key]) return;
+      slatPanel.material = wallMats[key];
+      document.querySelectorAll("#wallChips .sc-chip").forEach((el) => el.classList.toggle("active", el.dataset.w === key));
+    }
+    function setRug(key) {
+      if (key === "none") {
+        rugMesh.visible = false;
+      } else if (rugMats[key]) {
+        rugMesh.visible = true;
+        rugMesh.material = rugMats[key];
+      }
+      document.querySelectorAll("#rugChips .sc-chip").forEach((el) => el.classList.toggle("active", el.dataset.r === key));
+    }
+    function setSun(mode) {
+      paintSky(mode);
+      if (mode === "morning") {
+        sun.position.set(-5.2, 6.8, -2.5);
+        sun.color.set("#fff9ef");
+        sun.intensity = 2.05;
+        hemi.intensity = 0.9;
+        fillLight.intensity = 1.1;
+        lampGlow.intensity = 0.3;
+        scene.background.set("#ebe5da");
+      } else if (mode === "evening") {
+        sun.position.set(-8.0, 2.2, 2.4);
+        sun.color.set("#ffb87a");
+        sun.intensity = 0.85;
+        hemi.intensity = 0.48;
+        fillLight.intensity = 1.55;
+        lampGlow.intensity = 2.1;
+        scene.background.set("#cfc4b5");
+      } else {
+        sun.position.set(-7.5, 4.8, 1.4);
+        sun.color.set("#fff1d6");
+        sun.intensity = 2.25;
+        hemi.intensity = 0.82;
+        fillLight.intensity = 1.2;
+        lampGlow.intensity = 0.45;
+        scene.background.set("#eae3d7");
+      }
+      document.querySelectorAll("#sunChips .sc-chip").forEach((el) => el.classList.toggle("active", el.dataset.s === mode));
+    }
+
+    document.getElementById("floorChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-f]");
+      if (btn) setFloor(btn.dataset.f);
+    });
+    document.getElementById("wallChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-w]");
+      if (btn) setWall(btn.dataset.w);
+    });
+    document.getElementById("rugChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-r]");
+      if (btn) setRug(btn.dataset.r);
+    });
+    document.getElementById("sunChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-s]");
+      if (btn) setSun(btn.dataset.s);
+    });
+
+    // Live Variant Swapping (lazy-loads alternate PBR GLBs once, then 60 FPS instant)
+    async function selectVariant(uid, variantId) {
+      const slot = ROOM_SLOTS.find((s) => s.uid === uid);
+      if (!slot) return;
+      const item = catalogById.get(slot.skuId);
+      const variant = item?.variants?.find((v) => v.id === variantId);
+      if (!variant) return;
+
+      const group = slotGroups.get(uid);
+      if (!group) return;
+
+      const key = `${uid}:${variantId}`;
+      let mesh = variantMeshes.get(key);
+      if (!mesh) {
+        showToast(tr("toastVariantLoading"), false, 0);
+        try {
+          mesh = await loadCanonicalGLB(variant.glbUrl, item.dimensions_m, uid);
+          group.add(mesh);
+          variantMeshes.set(key, mesh);
+          showToast("");
+        } catch {
+          showToast("");
+          return;
+        }
+      }
+      for (const v of item.variants) {
+        const vm = variantMeshes.get(`${uid}:${v.id}`);
+        if (vm) vm.visible = v.id === variantId;
+      }
+      slot.activeVariant = variantId;
+      if (selectedUid === uid) renderSelectedCard();
+      if (summaryModalEl.classList.contains("open")) renderSummaryModal();
+    }
+
+    // Optional 285 cm Oversized Corner Sofa Fit Test
+    async function setTooWideDemo(on) {
+      if (on && !masseCornerMesh) {
+        showToast(tr("toastVariantLoading"), false, 0);
+        const mItem = catalogById.get("vivense_masse_corner_sofa");
+        try {
+          masseCornerMesh = await loadCanonicalGLB(mItem.glbUrl, mItem.dimensions_m, "sofa");
+          masseCornerMesh.position.set(-0.95, 0.012, -1.05);
+          masseCornerMesh.visible = false;
+          scene.add(masseCornerMesh);
+        } catch {
+          showToast("");
+          return;
+        }
+      }
+      showTooWide = !!on;
+      const sofaGrp = slotGroups.get("sofa");
+      if (sofaGrp) sofaGrp.visible = !showTooWide;
+      if (masseCornerMesh) masseCornerMesh.visible = showTooWide;
+      badBox.visible = showTooWide;
+      bayLineMat.color.set(showTooWide ? "#d43525" : "#b54d2b");
+      bayLineMat.opacity = showTooWide ? 0.8 : 0.36;
+
+      if (showTooWide) {
+        showRulers = true;
+        document.getElementById("dockRulers").classList.add("toggle-on");
+        showToast(tr("toastTooWide"), true, 4200);
+      } else {
+        showToast("");
+      }
+      updateHudTotals();
+      renderSelectedCard();
+      rebuildPriceTags();
+    }
+
+    // Selected Piece Card
+    const selCardEl = document.getElementById("selCard");
+    function renderSelectedCard() {
+      if (!selectedUid) {
+        selCardEl.classList.add("hidden");
+        selCardEl.setAttribute("aria-hidden", "true");
+        document.getElementById("selBrandLogo").innerHTML = "";
+        document.getElementById("selTitle").textContent = "";
+        document.getElementById("selMeta").textContent = "";
+        document.getElementById("selFitBadge").textContent = tr("fitVerified");
+        document.getElementById("swatchLabel").textContent = "";
+        document.getElementById("swatchRow").style.display = "none";
+        document.getElementById("btnFitDemo").textContent = tr("btnTestCorner");
+        document.getElementById("btnFitDemo").style.display = "none";
+        document.getElementById("selBuyLink").textContent = tr("buyAtStore", { brand: "" }).replace(/\s+↗$/, " ↗");
+        rotRingGrp.visible = false;
+        return;
+      }
+      const slot = ROOM_SLOTS.find((s) => s.uid === selectedUid);
+      if (!slot) return;
+      const item = getActiveItemForSlot(slot);
+      const grp = slotGroups.get(selectedUid);
+
+      selCardEl.classList.remove("hidden");
+      selCardEl.setAttribute("aria-hidden", "false");
+      if (grp && !showTooWide) {
+        rotRingGrp.visible = true;
+        rotRingGrp.scale.setScalar(slot.ringRadius);
+        rotRingGrp.position.set(grp.position.x, 0, grp.position.z);
+        rotRingGrp.rotation.y = grp.rotation.y;
+      } else {
+        rotRingGrp.visible = false;
+      }
+
+      document.getElementById("selBrandLogo").innerHTML = brandLogoHtml(item.brand);
+      document.getElementById("selTitle").textContent = getItemName(item);
+      const d = item.dimensions_m;
+      const dimsStr = `${Math.round(d.w * 100)} × ${Math.round(d.d * 100)} × ${Math.round(d.h * 100)} cm`;
+      const zoneLbl = (DICT[currentLang].zones && DICT[currentLang].zones[slot.uid]) || "";
+      document.getElementById("selMeta").textContent = `${dimsStr} · ${formatTry(item.priceTry)}${zoneLbl ? ` · ${zoneLbl}` : ""}`;
+
+      const badge = document.getElementById("selFitBadge");
+      if (slot.uid === "sofa" && showTooWide) {
+        badge.className = "fit-badge fit-bad";
+        badge.textContent = tr("fitTooWide");
+      } else if (slot.uid === "sofa") {
+        badge.className = "fit-badge fit-ok";
+        badge.textContent = tr("fitBayOk");
+      } else {
+        badge.className = "fit-badge fit-ok";
+        badge.textContent = tr("fitVerified");
+      }
+
+      const buyLink = document.getElementById("selBuyLink");
+      buyLink.href = item.sourceUrl || "#";
+      buyLink.textContent = tr("buyAtStore", { brand: item.brand });
+
+      const btnFitDemo = document.getElementById("btnFitDemo");
+      if (slot.uid === "sofa") {
+        btnFitDemo.style.display = "inline-flex";
+        btnFitDemo.textContent = showTooWide ? tr("btnRestoreSofa") : tr("btnTestCorner");
+      } else {
+        btnFitDemo.style.display = "none";
+      }
+
+      const swatchRow = document.getElementById("swatchRow");
+      const swatchDots = document.getElementById("swatchDots");
+      if (!showTooWide && item.variants && item.variants.length > 1) {
+        const activeV = item.variants.find((v) => v.id === slot.activeVariant) || item.variants[0];
+        swatchRow.style.display = "flex";
+        document.getElementById("swatchLabel").innerHTML = `${escapeHtml(tr("finishPrefix"))} <b>${escapeHtml(getVariantLabel(activeV))}</b>`;
+        swatchDots.innerHTML = item.variants
+          .map(
+            (v) =>
+              `<button type="button" class="sw ${v.id === activeV.id ? "active" : ""}" data-vid="${escapeHtml(v.id)}" style="background:${escapeHtml(v.hex)}" title="${escapeHtml(getVariantLabel(v))}" aria-label="${escapeHtml(getVariantLabel(v))}"></button>`
+          )
+          .join("");
+      } else {
+        swatchRow.style.display = "none";
+      }
+    }
+
+    document.getElementById("swatchDots").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-vid]");
+      if (btn && selectedUid) selectVariant(selectedUid, btn.dataset.vid);
+    });
+    document.getElementById("btnFitDemo").addEventListener("click", () => setTooWideDemo(!showTooWide));
+    document.getElementById("btnCloseSel").addEventListener("click", () => selectPiece(null));
+
+    function selectPiece(uid) {
+      selectedUid = uid || null;
+      renderSelectedCard();
+      for (const [key, el] of priceTagDomMap.entries()) {
+        el.classList.toggle("active", key === selectedUid);
+      }
+    }
+
+    // Room Cart & Store Links Modal (Oda Sepeti / Shop Room)
+    const summaryModalEl = document.getElementById("summaryModal");
+    function renderSummaryModal() {
+      const { itemCount, totalTry, brandCount, rows } = computeRoomTotals();
+
+      document.getElementById("summaryStats").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-k">${escapeHtml(tr("statPieces"))}</div>
+          <div class="stat-v">${itemCount}</div>
+          <div class="stat-sub">${escapeHtml(tr("statBrands", { n: brandCount }))}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-k">${escapeHtml(tr("statTotal"))}</div>
+          <div class="stat-v">${escapeHtml(formatTry(totalTry))}</div>
+          <div class="stat-sub">${escapeHtml(tr("statTotalSub"))}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-k">${escapeHtml(tr("statDoor"))}</div>
+          <div class="stat-v ${showTooWide ? "bad" : "ok"}">${escapeHtml(tr(showTooWide ? "statDoorBad" : "statDoorOk"))}</div>
+          <div class="stat-sub">${escapeHtml(tr(showTooWide ? "statDoorBadSub" : "statDoorOkSub"))}</div>
+        </div>
+      `;
+
+      // Per-brand subtotals
+      const byBrand = new Map();
+      for (const r of rows) {
+        const cur = byBrand.get(r.item.brand) || { count: 0, sum: 0 };
+        cur.count += 1;
+        cur.sum += Number(r.item.priceTry) || 0;
+        byBrand.set(r.item.brand, cur);
+      }
+      document.getElementById("brandBreakdown").innerHTML = [...byBrand.entries()]
+        .map(
+          ([brand, info]) => `
+            <span class="brand-chip">
+              ${brandLogoHtml(brand)}
+              <span>×${info.count} · <b>${escapeHtml(formatTry(info.sum))}</b></span>
+            </span>
+          `
+        )
+        .join("");
+
+      // Every placed piece row
+      document.getElementById("summaryList").innerHTML = rows
+        .map(({ slot, item, variant }) => {
+          const thumb = variant?.thumbnailUrl || item.thumbnailUrl;
+          const d = item.dimensions_m;
+          const dims = `${Math.round(d.w * 100)} × ${Math.round(d.d * 100)} × ${Math.round(d.h * 100)} cm`;
+          const zoneLbl = (DICT[currentLang].zones && DICT[currentLang].zones[slot.uid]) || "";
+          const isBad = slot.uid === "sofa" && showTooWide;
+          const finishTxt = variant ? ` · ${getVariantLabel(variant)}` : "";
+          return `
+            <article class="sum-row">
+              <div class="sum-thumb">
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(getItemName(item))}" loading="lazy" />
+              </div>
+              <div class="sum-info">
+                <div class="sum-brand-row">
+                  ${brandLogoHtml(item.brand)}
+                  <span class="sum-zone">${escapeHtml(zoneLbl)}</span>
+                </div>
+                <div class="sum-name">${escapeHtml(getItemName(item))}</div>
+                <div class="sum-dims">${escapeHtml(dims)}${escapeHtml(finishTxt)}</div>
+                <div class="sum-badges">
+                  <span class="sum-fit-pill ${isBad ? "bad" : "ok"}">${escapeHtml(tr(isBad ? "fitDoorBad" : "fitDoorOk"))}</span>
+                </div>
+              </div>
+              <div class="sum-right">
+                <div class="sum-price-wrap">
+                  ${item.listPriceTry ? `<span class="sum-list-price">${escapeHtml(formatTry(item.listPriceTry))}</span>` : ""}
+                  <span class="sum-price">${escapeHtml(formatTry(item.priceTry))}</span>
+                </div>
+                <a class="btn btn-accent btn-sm" href="${escapeHtml(item.sourceUrl || "#")}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(tr("buyAtStore", { brand: item.brand }))}
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openCartModal() {
+      closeRoomMenu();
+      setSurfacePanel(false);
+      renderSummaryModal();
+      summaryModalEl.classList.add("open");
+    }
+    function closeCartModal() {
+      summaryModalEl.classList.remove("open");
+    }
+
+    document.getElementById("btnRoomSummary").addEventListener("click", openCartModal);
+    document.getElementById("btnCloseSummary").addEventListener("click", closeCartModal);
+    document.getElementById("btnCloseSummaryFoot").addEventListener("click", closeCartModal);
+    summaryModalEl.addEventListener("click", (e) => {
+      if (e.target === summaryModalEl) closeCartModal();
+    });
+
+    function updateHudTotals() {
+      const { itemCount, totalTry, brandCount } = computeRoomTotals();
+      document.getElementById("summaryBadge").textContent = String(itemCount);
+      document.getElementById("summaryTotalPill").textContent = formatTry(totalTry);
+      document.getElementById("roomCountText").textContent = tr("roomCountFmt", { count: itemCount, brands: brandCount });
+    }
+
+    // ---- 7. Interactive 3D Showroom Price Tags (Recycled DOM Pool, Zero Overlap) ----
+    const priceTagOverlay = document.getElementById("priceTagOverlay");
+    const priceTagDomMap = new Map(); // uid -> HTMLElement
+
+    function rebuildPriceTags() {
+      for (const slot of ROOM_SLOTS) {
+        const item = getActiveItemForSlot(slot);
+        let pill = priceTagDomMap.get(slot.uid);
+        if (!pill) {
+          pill = document.createElement("div");
+          pill.className = "price-tag-pill";
+          pill.dataset.uid = slot.uid;
+          pill.addEventListener("click", (e) => {
+            if (e.target.closest("a.price-tag-buy")) return;
+            e.stopPropagation();
+            selectPiece(selectedUid === slot.uid ? null : slot.uid);
+          });
+          priceTagOverlay.appendChild(pill);
+          priceTagDomMap.set(slot.uid, pill);
+        }
+        pill.classList.toggle("active", slot.uid === selectedUid);
+        pill.innerHTML = `
+          ${brandLogoHtml(item.brand)}
+          <span class="pt-price">${escapeHtml(formatTry(item.priceTry))}</span>
+          <a class="price-tag-buy" href="${escapeHtml(item.sourceUrl || "#")}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(tr("openStoreAria", { brand: item.brand }))}" title="${escapeHtml(tr("buyAtStore", { brand: item.brand }))}">↗</a>
+        `;
+        const buyA = pill.querySelector("a.price-tag-buy");
+        if (buyA) buyA.addEventListener("click", (ev) => ev.stopPropagation());
+      }
+    }
+
+    function rectsOverlap(a, b, pad = 6) {
+      return !(
+        a.right + pad < b.left ||
+        a.left - pad > b.right ||
+        a.bottom + pad < b.top ||
+        a.top - pad > b.bottom
+      );
+    }
+
+    const _projV = new THREE.Vector3();
+    function updatePriceTags() {
+      const hideAll = !showPriceTags || !readyFlag || summaryModalEl.classList.contains("open");
+      if (hideAll) {
+        for (const el of priceTagDomMap.values()) el.style.display = "none";
+        return;
+      }
+
+      // Collect safe-zone obstacle rects so price tags NEVER cover HUD controls
+      const blockers = [];
+      for (const id of ["brandIsland", "topRightCluster", "bottomDock", "selCard", "surfaceCard"]) {
+        const node = document.getElementById(id);
+        if (!node || node.classList.contains("hidden")) continue;
+        const r = node.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) blockers.push(r);
+      }
+
+      // Sort by priority (selected item always wins!)
+      const ordered = [...ROOM_SLOTS].sort((a, b) => {
+        if (a.uid === selectedUid) return -1;
+        if (b.uid === selectedUid) return 1;
+        return b.priority - a.priority;
+      });
+
+      const placedRects = [];
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const estW = vw <= 820 ? 104 : 124;
+      const estH = vw <= 820 ? 28 : 32;
+
+      for (const slot of ordered) {
+        const pill = priceTagDomMap.get(slot.uid);
+        if (!pill) continue;
+        const grp = (slot.uid === "sofa" && showTooWide && masseCornerMesh) ? masseCornerMesh : slotGroups.get(slot.uid);
+        if (!grp || !grp.visible) {
+          pill.style.display = "none";
+          continue;
+        }
+
+        _projV.set(grp.position.x, slot.tagY, grp.position.z).project(camera);
+        if (_projV.z >= 1 || _projV.z <= -1) {
+          pill.style.display = "none";
+          continue;
+        }
+
+        const sx = (_projV.x * 0.5 + 0.5) * vw;
+        const sy = (-_projV.y * 0.5 + 0.5) * vh;
+
+        if (sx < estW / 2 + 8 || sx > vw - estW / 2 - 8 || sy < estH + 8 || sy > vh - 12) {
+          pill.style.display = "none";
+          continue;
+        }
+
+        const candidate = { left: sx - estW / 2, right: sx + estW / 2, top: sy - estH, bottom: sy };
+        let blocked = false;
+        for (const b of blockers) {
+          if (rectsOverlap(candidate, b, 6)) { blocked = true; break; }
+        }
+        if (!blocked) {
+          for (const p of placedRects) {
+            if (rectsOverlap(candidate, p, 8)) { blocked = true; break; }
+          }
+        }
+        if (blocked) {
+          pill.style.display = "none";
+          continue;
+        }
+
+        pill.style.display = "inline-flex";
+        pill.style.left = `${sx.toFixed(1)}px`;
+        pill.style.top = `${sy.toFixed(1)}px`;
+        placedRects.push(candidate);
+      }
+    }
+
+    // ---- 8. Projected 3D Centimeter Rulers ----
+    const rulerSvg = document.getElementById("rulerLayer");
+    const rulerTags = document.getElementById("rulerTags");
+
+    function projPoint(x, y, z) {
+      const v = new THREE.Vector3(x, y, z).project(camera);
+      return {
+        x: (v.x * 0.5 + 0.5) * window.innerWidth,
+        y: (-v.y * 0.5 + 0.5) * window.innerHeight,
+        inFront: v.z < 1 && v.z > -1,
+      };
+    }
+
+    function updateRulers() {
+      if (!showRulers || summaryModalEl.classList.contains("open")) {
+        if (rulerSvg.childNodes.length) rulerSvg.innerHTML = "";
+        if (rulerTags.childNodes.length) rulerTags.innerHTML = "";
+        return;
+      }
+      rulerSvg.setAttribute("width", String(window.innerWidth));
+      rulerSvg.setAttribute("height", String(window.innerHeight));
+
+      const segs = [];
+      const sofaGrp = slotGroups.get("sofa");
+      const armGrp = slotGroups.get("armchair");
+
+      if (showTooWide) {
+        segs.push({ a: [-2.375, 0.04, 0.14], b: [0.475, 0.04, 0.14], label: tr("rulerTooWide"), bad: true });
+        segs.push({ a: [-3.3, 0.04, -1.05], b: [-2.375, 0.04, -1.05], label: tr("rulerBlocked"), bad: true });
+      } else if (selectedUid === "armchair" && armGrp) {
+        const ap = armGrp.position;
+        segs.push({ a: [ap.x - 0.375, 0.04, ap.z + 0.48], b: [ap.x + 0.375, 0.04, ap.z + 0.48], label: tr("rulerWidth", { cm: 75 }), bad: false });
+        segs.push({ a: [ap.x + 0.42, 0.04, ap.z], b: [1.51, 0.04, ap.z], label: tr("rulerWalkway", { cm: Math.round((1.51 - (ap.x + 0.42)) * 100) }), bad: false });
+      } else if (sofaGrp) {
+        const sp = sofaGrp.position;
+        segs.push({ a: [sp.x - 1.075, 0.96, sp.z - 0.44], b: [sp.x + 1.075, 0.96, sp.z - 0.44], label: tr("rulerWidth", { cm: 215 }), bad: false });
+        segs.push({ a: [xL, 0.04, sp.z], b: [sp.x - 1.075, 0.04, sp.z], label: tr("rulerToWindow", { cm: Math.round((sp.x - 1.075 - xL) * 100) }), bad: false });
+        segs.push({ a: [sp.x, 0.04, sp.z + 0.5], b: [sp.x, 0.04, -0.66], label: tr("rulerGap", { cm: Math.round(Math.abs(-0.66 - (sp.z + 0.5)) * 100) }), bad: false });
+      }
+
+      let svgHtml = "";
+      let tagHtml = "";
+      for (const s of segs) {
+        const p1 = projPoint(...s.a);
+        const p2 = projPoint(...s.b);
+        if (!p1.inFront || !p2.inFront) continue;
+        const stroke = s.bad ? "#d43525" : "#b54d2b";
+        svgHtml += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${stroke}" stroke-width="${s.bad ? 2.6 : 2}" stroke-dasharray="${s.bad ? "8 5" : "6 4"}" />`;
+        svgHtml += `<circle cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="4" fill="${stroke}" /><circle cx="${p2.x.toFixed(1)}" cy="${p2.y.toFixed(1)}" r="4" fill="${stroke}" />`;
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        tagHtml += `<div class="r-tag ${s.bad ? "bad" : ""}" style="left:${mx.toFixed(1)}px;top:${my.toFixed(1)}px;">${escapeHtml(s.label)}</div>`;
+      }
+      rulerSvg.innerHTML = svgHtml;
+      rulerTags.innerHTML = tagHtml;
+    }
+
+    // ---- 9. Raycast Click Selection & Walk-Mode Input ----
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downX = 0, downY = 0;
+
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+      if (camMode === "walk") {
+        walkState.dragging = true;
+        walkState.lastX = e.clientX;
+        walkState.lastY = e.clientY;
+        viewportEl.classList.add("dragging");
+      }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (camMode === "walk" && walkState.dragging) {
+        const dx = e.clientX - walkState.lastX;
+        const dy = e.clientY - walkState.lastY;
+        walkState.lastX = e.clientX;
+        walkState.lastY = e.clientY;
+        walkState.yaw -= dx * 0.0045;
+        walkState.pitch = THREE.MathUtils.clamp(walkState.pitch - dy * 0.0035, -0.55, 0.45);
+        applyWalkLook();
+      }
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      if (walkState.dragging) {
+        walkState.dragging = false;
+        viewportEl.classList.remove("dragging");
+      }
+      if (e.target !== renderer.domElement) return;
+      const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (dist > 6) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+
+      const targets = [];
+      for (const g of slotGroups.values()) if (g.visible) targets.push(g);
+      if (masseCornerMesh && masseCornerMesh.visible) targets.push(masseCornerMesh);
+
+      const hits = raycaster.intersectObjects(targets, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.slotUid) obj = obj.parent;
+        if (obj?.userData.slotUid) {
+          selectPiece(obj.userData.slotUid);
+          return;
+        }
+      }
+      if (selectedUid) selectPiece(null);
+    });
+
+    renderer.domElement.addEventListener(
+      "wheel",
+      (e) => {
+        if (camMode !== "walk") return;
+        e.preventDefault();
+        const step = -Math.sign(e.deltaY) * 0.24;
+        camera.position.x += Math.sin(walkState.yaw) * step;
+        camera.position.z -= Math.cos(walkState.yaw) * step;
+        clampWalkPos();
+        applyWalkLook();
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (summaryModalEl.classList.contains("open")) { closeCartModal(); return; }
+        if (!surfaceCardEl.classList.contains("hidden")) { setSurfacePanel(false); return; }
+        if (roomSwitcherMenu.classList.contains("open")) { closeRoomMenu(); return; }
+        if (selectedUid) { selectPiece(null); return; }
+      }
+      if (camMode === "walk") walkState.keys.add(e.key.toLowerCase());
+    });
+    window.addEventListener("keyup", (e) => walkState.keys.delete(e.key.toLowerCase()));
+
+    // ---- 10. Dock Controls ----
+    document.getElementById("dockWalk").addEventListener("click", () => setCameraMode("walk"));
+    document.getElementById("dockOrbit").addEventListener("click", () => setCameraMode("orbit"));
+    document.getElementById("dockPlan").addEventListener("click", () => setCameraMode("plan"));
+
+    document.getElementById("dockTags").addEventListener("click", () => {
+      showPriceTags = !showPriceTags;
+      document.getElementById("dockTags").classList.toggle("toggle-on", showPriceTags);
+      showToast(tr(showPriceTags ? "toastTagsOn" : "toastTagsOff"), false, 1800);
+    });
+
+    document.getElementById("dockRulers").addEventListener("click", () => {
+      showRulers = !showRulers;
+      document.getElementById("dockRulers").classList.toggle("toggle-on", showRulers);
+      showToast(tr(showRulers ? "toastRulersOn" : "toastRulersOff"), false, 1800);
+    });
+
+    // ---- 11. Language Switching & Full DOM Localization ----
+    function setLang(lang) {
+      const next = lang === "en" ? "en" : "tr";
+      currentLang = next;
+      try { localStorage.setItem("inscribi-lang", next); } catch {}
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set("lang", next);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch {}
+
+      document.documentElement.lang = next;
+      document.title = tr("pageTitle");
+
+      document.getElementById("btnLangTr").classList.toggle("active", next === "tr");
+      document.getElementById("btnLangEn").classList.toggle("active", next === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (DICT[next][key] != null) el.textContent = DICT[next][key];
+      });
+
+      document.getElementById("roomSwitcherLabel").textContent = tr("roomSwitcherLabel");
+      document.getElementById("summarySubtitle").textContent = tr("summarySubtitle");
+      document.getElementById("scaleBadge").textContent = tr("scaleBadge");
+      document.getElementById("btnBackToShop").title = tr("btnBackToShopTitle");
+      document.getElementById("btnRoomLight").title = tr("btnRoomLightTitle");
+      document.getElementById("btnRoomSummary").title = tr("btnShopRoomTitle");
+      roomSwitcherMenu.setAttribute("aria-label", tr("roomsMenuTitle"));
+      surfaceCardEl.setAttribute("aria-label", tr("surfacePanelTitle"));
+      document.getElementById("bottomDock").setAttribute("aria-label", next === "en" ? "Camera and view controls" : "Kamera ve görünüm kontrolleri");
+      document.getElementById("btnCloseSel").setAttribute("aria-label", tr("btnClose"));
+      document.getElementById("btnCloseSurface").setAttribute("aria-label", tr("btnClose"));
+
+      // Sync navigation links with active language
+      const encLang = encodeURIComponent(next);
+      document.getElementById("btnBackToShop").href = `/?lang=${encLang}`;
+      document.getElementById("optMainStage").href = `/?room=1&lang=${encLang}`;
+      document.getElementById("optScanOwn").href = `/?scan=1&lang=${encLang}`;
+      document.getElementById("modalBackShopLink").href = `/?lang=${encLang}`;
+      document.getElementById("modalMainStageLink").href = `/?room=1&lang=${encLang}`;
+
+      updateHudTotals();
+      rebuildPriceTags();
+      renderSelectedCard();
+      if (summaryModalEl.classList.contains("open")) renderSummaryModal();
+    }
+
+    document.getElementById("btnLangTr").addEventListener("click", () => setLang("tr"));
+    document.getElementById("btnLangEn").addEventListener("click", () => setLang("en"));
+
+    // ---- 12. Public Mechanical Test & Automation Handle ----
+    window.__apartment = {
+      get ready() { return readyFlag; },
+      getLang: () => currentLang,
+      setLang,
+      get itemCount() { return computeRoomTotals().itemCount; },
+      get totalTry() { return computeRoomTotals().totalTry; },
+      openCart: openCartModal,
+      closeCart: closeCartModal,
+      selectPiece,
+      setCameraMode,
+      setPriceTagsVisible: (v) => {
+        showPriceTags = !!v;
+        document.getElementById("dockTags").classList.toggle("toggle-on", showPriceTags);
+      },
+      setRulersVisible: (v) => {
+        showRulers = !!v;
+        document.getElementById("dockRulers").classList.toggle("toggle-on", showRulers);
+      },
+      setFloor,
+      setWall,
+      setRug,
+      setSun,
+    };
+
+    // ---- 13. Boot: Hydrate Live Catalog JSON + Load 1:1 PBR Models ----
+    async function boot() {
+      setLang(currentLang);
+      showToast(tr("loadingModels"), false, 0);
+
+      // Hydrate live prices & metadata from /catalog/catalog.json
+      try {
+        const res = await fetch("/catalog/catalog.json", { cache: "no-cache" });
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list)) {
+            for (const item of list) {
+              if (item && item.id) catalogById.set(item.id, item);
+            }
+          }
+        }
+      } catch {}
+
+      updateHudTotals();
+      rebuildPriceTags();
+
+      // Load all 7 unique base GLBs in parallel (chair2 clones chair1 cleanly)
+      await Promise.all(
+        ROOM_SLOTS.map(async (slot) => {
+          const item = catalogById.get(slot.skuId) || FALLBACK_CATALOG[slot.skuId];
+          const group = new THREE.Group();
+          group.position.set(...slot.pos);
+          group.rotation.y = slot.rotY;
+          group.userData.slotUid = slot.uid;
+
+          const mesh = await loadCanonicalGLB(item.glbUrl, item.dimensions_m, slot.uid);
+          group.add(mesh);
+          if (slot.activeVariant) {
+            variantMeshes.set(`${slot.uid}:${slot.activeVariant}`, mesh);
+          }
+          scene.add(group);
+          slotGroups.set(slot.uid, group);
+        })
+      );
+
+      readyFlag = true;
+      showToast("");
+      updateHudTotals();
+      rebuildPriceTags();
+    }
+
+    // ---- 14. Render Loop & Resize ----
+    window.addEventListener("resize", () => {
+      camera.fov = isPortraitViewport() ? 58 : 44;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    let lastFrameMs = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastFrameMs) / 1000, 0.1);
+      lastFrameMs = now;
+
+      if (camLerp) {
+        const t = Math.min(1, (now - camLerp.start) / camLerp.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camLerp.fromPos, camLerp.toPos, ease);
+        controls.target.lerpVectors(camLerp.fromTarget, camLerp.toTarget, ease);
+        if (t >= 1) camLerp = null;
+      }
+
+      if (camMode === "walk" && walkState.keys.size > 0) {
+        const spd = 2.0 * dt;
+        const fwd = new THREE.Vector3(Math.sin(walkState.yaw), 0, -Math.cos(walkState.yaw));
+        const right = new THREE.Vector3(Math.cos(walkState.yaw), 0, Math.sin(walkState.yaw));
+        if (walkState.keys.has("w") || walkState.keys.has("arrowup")) camera.position.addScaledVector(fwd, spd);
+        if (walkState.keys.has("s") || walkState.keys.has("arrowdown")) camera.position.addScaledVector(fwd, -spd);
+        if (walkState.keys.has("d") || walkState.keys.has("arrowright")) camera.position.addScaledVector(right, spd);
+        if (walkState.keys.has("a") || walkState.keys.has("arrowleft")) camera.position.addScaledVector(right, -spd);
+        clampWalkPos();
+        applyWalkLook();
+      } else if (controls.enabled) {
+        controls.update();
+      }
+
+      renderer.render(scene, camera);
+      updatePriceTags();
+      updateRulers();
+    }
+
+    requestAnimationFrame(animate);
+    boot();
+  </script>
+</body>
+</html>
