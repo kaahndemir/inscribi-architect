@@ -2,27 +2,56 @@
 
 **Real room. Real size. Real time.**
 
-Inscribi Architect turns a LiDAR smartphone scan into a 1:1 walkable, 60 FPS 3D digital twin where shoppers clear or rearrange existing furniture with zero background voids, stage factory-dimension 3D products from **multiple furniture brands** side-by-side with live centimeter fit verification (`Fits / Tight fit / Too wide`) and zero-overlap collision physics, flip pre-computed `fal.ai` fabric finishes across all 4 flagship brands instantaneously at 60 FPS, test real-time Room & Light surfaces (floors, walls, 1:1 rugs, pleated glass-facade curtains, and simulated daylight), generate budget-locked zero-overlap multi-brand layouts with our **AI Design Advisor**, verify **80 cm doorway delivery fit**, compare live retailer prices across stores, and purchase directly from each brand's store.
+Inscribi Architect turns a single LiDAR smartphone scan into a 1:1 walkable, 60 FPS 3D digital twin and multi-brand furniture storefront. Shoppers browse 35 factory-dimension 3D products across four furniture retailers, drop them into their real scanned space with live centimeter fit verification (`Fits / Tight fit / Too wide`) and zero-overlap collision physics, flip pre-computed `fal.ai` fabric finishes across all four flagship brands instantaneously at 60 FPS, test real-time floors/walls/rugs/curtains and simulated daylight, generate budget-locked multi-brand layouts with our **AI Design Advisor**, verify **80 cm doorway delivery fit**, inspect clickable 3D showroom price tags, and buy directly from each brand's store with zero commission friction.
 
-Built for the **e2vc × fal.ai × Terminal Istanbul Generative Media Hackathon**, held at **Bilişim Vadisi** (**Dev Track**).
+Built for the **e2vc × fal.ai × Terminal Istanbul Generative Media Hackathon** — Vadistanbul, Istanbul (Terminal Istanbul / Bilişim Vadisi Main Stage · **Dev Track**).
+
+![Inscribi Architect — 1:1 Bilişim Vadisi Main Stage 3D Studio with Live Centimeter Rulers, 60 FPS Fabric Swatches, and 3D Rotation Handle](site/assets/v4_vip_lounge.jpg)
 
 ---
 
 ## Live Demo
 
-- **3D Studio (English):** [`https://studio.inscribi.com/?lang=en`](https://studio.inscribi.com/?lang=en)
-- **3D Studio with Event Layouts (`?presets=1`):** [`https://studio.inscribi.com/?lang=en&presets=1`](https://studio.inscribi.com/?lang=en&presets=1)
-- **3D Studio with Optional Stage QR Remote (`?qr=1`):** [`https://studio.inscribi.com/?lang=en&qr=1`](https://studio.inscribi.com/?lang=en&qr=1)
-- **Product Promo Site (English):** [`https://architect.inscribi.com/?lang=en`](https://architect.inscribi.com/?lang=en)
-- **5-Minute Demo Video (YouTube Unlisted):** *Final cut link will be inserted here prior to Tally submission.*
+| Experience | Live URL (English) | What You Can Try Right Now |
+|---|---|---|
+| **Multi-Brand Storefront & 3D Studio (V4.4)** | [`https://studio.inscribi.com/?lang=en`](https://studio.inscribi.com/?lang=en) | Full-screen 4-brand storefront (`35` live-priced SKUs), `Try in 3D Room`, `Buy at Store ↗`, `My Rooms` switcher & `RoomScan 0.2` modal |
+| **187.3 m² Bilişim Vadisi Main Stage (Direct 3D)** | [`https://studio.inscribi.com/?lang=en&room=1`](https://studio.inscribi.com/?lang=en&room=1) | Jump straight into our 1:1 LiDAR-scanned venue twin with 43 movable objects, 3D price tags, `Room & Light`, and `AI Designer` |
+| **32 m² Sunny Home Living Room (Direct 3D)** | [`https://studio.inscribi.com/apartment.html?lang=en`](https://studio.inscribi.com/apartment.html?lang=en) | Live residential living room staged with `8` multi-brand SKUs (`₺403,014` live cart), 3D price tags, 60 FPS swatches & `Shop Room` |
+| **Product Promo Site & 3D Catalog** | [`https://architect.inscribi.com/?lang=en`](https://architect.inscribi.com/?lang=en) | Brand story, interactive `<model-viewer>` 3D cards with 4-brand fabric swatches, and one-click direct launch into the studio |
+| **Event Layouts & Optional Stage Remote** | [`?presets=1`](https://studio.inscribi.com/?lang=en&presets=1) · [`?qr=1`](https://studio.inscribi.com/?lang=en&qr=1) | Switch 5 distinct 1:1 stage layouts or pair phones via Express SSE 2D → 3D live remote |
+
+*The recorded walkthrough presentation has been submitted via the official hackathon Tally portal; every feature shown in the video runs live at the links above with zero login required.*
 
 ---
 
-## Why Inscribi Architect Exists (White-Glove Multi-Brand B2B Economics)
+## Business Model, Unit Economics & `fal.ai` Compute Flywheel
 
-Furniture retailers spend `$50–$200` per SKU and wait weeks for manual 3D catalog production—leaving online shoppers guessing from flat studio photos and driving costly "it didn't fit" returns.
+### The Problem
+Online furniture is still bought from flat studio photographs. Shoppers cannot tell if a `285 cm` corner sofa truly fits their wall, whether a `97 cm`-deep frame clears an `80 cm` apartment doorway, or how pieces from different brands look together in real daylight—driving costly fit returns—while retailers pay **`$50–$200` per SKU** and wait weeks for manual 3D modeling.
 
-Inscribi Architect uses **white-glove per-SKU onboarding** powered by **`fal.ai`** (`blackforestlabs/flux-3/edit-image` + `speridlabs/idol/max`) paired with zero-cost real-time WebGL2 staging:
+### Pure B2B SaaS Revenue Model (`0%` Commission, Zero Attribution Friction)
+Shoppers use our multi-brand storefront and 3D room studio for free and click straight through to each retailer's own checkout (`Buy at <Brand> ↗`). Instead of fighting retailers over affiliate attribution or sales commissions, Inscribi Architect monetizes through **pure B2B SaaS + white-glove onboarding**:
+
+| Revenue Stream | Pricing | Why Retailers Buy & Margin Profile |
+|---|---|---|
+| **White-Glove 3D Catalog Onboarding** | **`$2 / SKU`** (one-time) | Replaces `$50–$200/SKU` manual 3D studios; a `2,000`-SKU catalog generates **`$4,000` upfront** and covers `fal.ai` COGS (**~4×** upfront). |
+| **Embedded "Try in Your Room" B2B SaaS** | **`$1,500 / month`** (`$18,000 ARR / brand`) | Embeds the 60 FPS 3D room & swatch studio on the brand's own product pages plus multi-brand discovery placement; **`0%` commission**. |
+| **Scale Target (`150` Furniture Brands)** | **`$2.7M ARR`** | **`95%+` gross margin** — every shopper furniture swap, fabric change, and surface preview runs locally in WebGL2 at **`$0.00` marginal cost**. |
+
+### Why This Scales Into a Massive `fal.ai` Compute Flywheel
+Because furniture catalogs have multiple upholstery finishes and rotate every season, generative media demand compounds rather than stopping at a one-time catalog upload:
+
+```text
+fal.ai Compute Volume = Brands × SKUs × Fabric Variants + 25% Annual Seasonal Refresh
+```
+
+| Scale Milestone | 3D Asset & Variant Volume | `fal.ai` Compute Demand |
+|---|---|---|
+| **1 Retail Brand** (avg. `800` SKUs × `4` finishes/views) | **`3,200+`** `fal.ai` workflow runs | `~$1,020+` initial + seasonal refresh |
+| **150 Brands** (`$2.7M ARR` milestone) | **`480,000+` initial** + **`120,000 / year`** recurring | **`$153,000+` initial** + **`$38,000 / yr`** recurring |
+| **Global Scale (`1,000+` Retailers)** | **`3.2M+` 3D PBR assets** | **`$1M+` in `fal.ai` generative compute** |
+
+### Measured Pipeline Cost & Latency (Live Telemetry)
 
 | Stage | Technology | Measured Cost | Latency |
 |---|---|---:|---:|
@@ -33,13 +62,11 @@ Inscribi Architect uses **white-glove per-SKU onboarding** powered by **`fal.ai`
 | 1:1 Architectural twin, unlimited swaps, surfaces & daylight | Pure Three.js + WebGL2 GTAO (zero Blender) | **`$0.00` / swap** | **`60 FPS`** |
 | AI Design Advisor curation + SAT OBB placement | `DeepSeek-V4.1-Flash` (with zero-key deterministic fallback) | **`<$0.001` / request** | Cached `<10 ms` / live `~2 s` |
 
-Onboarding a **1,000-SKU retail catalog costs `$300` once** (`$0.30 × 1,000`). Selling **one single extra sofa** or preventing **one fit return** pays back onboarding hundreds of products.
-
 ---
 
-## Quick Start
+## Quick Start (Zero API Keys Required)
 
-Requires **Node.js 20+**. **No API keys are required** to run the included **Bilişim Vadisi Main Stage** 1:1 twin, 35-SKU multi-brand catalog, 4-brand 60 FPS fabric swatches, Room & Light studio, Doorway Fit checker, and AI Design Advisor (automatically runs our zero-key deterministic fallback when `PRIMALABS_API_KEY` is unset; `FAL_KEY` is only needed when onboarding new SKUs or running live `fal.ai` extraction via CLI).
+Requires **Node.js 20+**. **No API keys are required** to run the full V4.4 storefront, **Bilişim Vadisi Main Stage** 1:1 twin, **32 m² Sunny Home Living Room**, 35-SKU multi-brand catalog, 4-brand 60 FPS fabric swatches, `Room & Light`, Doorway Delivery Fit checker, and `AI Design Advisor` (automatically runs our zero-key deterministic fallback when `PRIMALABS_API_KEY` is unset; `FAL_KEY` is only needed when onboarding new SKUs or running live `fal.ai` extraction via CLI).
 
 ```bash
 git clone https://github.com/kaahndemir/inscribi-architect.git
@@ -48,42 +75,42 @@ npm install
 npm run dev
 ```
 
-Open **`http://localhost:5180/?lang=en`** (or `http://localhost:5180/` for automatic TR/EN device locale detection) in Chrome, Safari, or Edge.
+Open **`http://localhost:5180/?lang=en`** (storefront entry), **`http://localhost:5180/?lang=en&room=1`** (direct 3D stage), or **`http://localhost:5180/apartment.html?lang=en`** (32 m² home living room) in Chrome, Safari, or Edge.
 
 ### Production Build (Single-Server Mode)
 
 ```bash
 npm run build
 npm start
-# Serves built client + scan/catalog/surface assets + AI Advisor + SSE on http://localhost:8791
+# Serves built client + /apartment.html + scan/catalog/surface assets + AI Advisor + SSE on http://localhost:8791
 ```
 
 ---
 
-## V4.2 Studio Features
+## V4.4 Product Capabilities (Live & Verified)
 
-- **Bilişim Vadisi Main Stage 1:1 Twin (`21.1 × 15.6 m · 187.3 m²`):** Modular pure-Three.js architectural zones (`zone_shell.js`, `zone_bleachers.js`, `zone_stage_props.js`) recreating the 5-tier illuminated wooden amphitheater bleachers (`62` cushions), `go BİLİŞİM VADİSİ` acoustic backdrop, glass curtain facade, hackathon roll-up banners, `31` movable audience chairs, and `5` planters at **60 FPS** with real-time WebGL2 GTAO ambient occlusion.
-- **Multi-Brand 1:1 Catalog & 4-Brand `60 FPS` Fabric Swatches (`35` Verified SKUs across `4` Retailers):** Browse **35 real products** across **Mudo (9)**, **Vivense (9)**, **Tepe Home (9)**, and **Kelebek (8)** spanning **7 categories** (`Sofa`, `Armchair`, `Table`, `Coffee Table`, `Chair`, `Storage`, `Lighting`) and **4 interior styles** (`Modern`, `Minimal`, `Lounge`, `Warm Wood`)—every SKU normalized to exact factory centimeters (`0.00 cm` scale error), 3/4 PBR visually audited (`35/35` pass), and linked to live HTTP 200 store pages (`₺2,399 – ₺229,990`). Flagship pieces from **all 4 brands** include 3-swatch pre-computed `fal.ai` 3D PBR fabric variants that swap instantaneously in-place at `60 FPS` with full `Ctrl/Cmd+Z` Undo support:
+- **Multi-Brand Commerce Storefront (`#shopHome`) & `My Rooms` Switcher (`shopHome.js`):** Default entry presents a clean consumer shopping storefront with 3 room cards (`Bilişim Vadisi Main Stage 1:1 LiDAR`, `32 m² Sunny Home Living Room`, and `Scan Your Own Room` iOS LiDAR / `RoomScan 0.2` modal), official brand logos (`Mudo 9 · Vivense 9 · Tepe Home 9 · Kelebek 8`), live TRY prices (`₺2,399 – ₺229,990`), 60 FPS fabric swatches, and dual CTAs (**`Try in 3D Room`** + **`Buy at Store ↗`**). Deep links (`?room=1`, `?preset=`, `?swap=`, `?item=`, `?cam=`) jump straight into 3D.
+- **Clickable 3D Showroom Price Tags & `Shop Room` Cart:** Placed furniture floats IKEA-style 3D showroom tags with the brand logo, live TRY price, and direct `↗` store checkout link (toggleable via `Tags` in the bottom dock). **`Shop Room`** aggregates **`Est. Room Total`**, **`Compare by Store`** subtotals, room clearance + **Doorway Delivery Fit** badges, 1-click **`Save Plan (PNG)`**, **`Copy Shopping & Fit List`**, and direct **`Buy at <Brand> ↗`** links (`35/35` live HTTP 200 store pages).
+- **Two Live 60 FPS 3D Spaces (`187.3 m²` Main Stage + `32 m²` Home Living Room):**
+  - **Bilişim Vadisi Main Stage (`21.1 × 15.6 m`):** Modular pure-Three.js architectural zones (`zone_shell.js`, `zone_bleachers.js`, `zone_stage_props.js`) with 5-tier illuminated bleachers (`62` cushions), glass curtain facade, `43` movable scanned venue objects, and WebGL2 GTAO ambient occlusion.
+  - **32 m² Sunny Home Living Room (`/apartment.html`):** Live residential showcase staged with `8` verified multi-brand products (`₺403,014` live cart total), clickable 3D price tags, 60 FPS fabric swaps, `Room & Light`, `My Rooms`, and `Shop Room`.
+- **4-Brand `60 FPS` Fabric Swatches (`35` Verified SKUs · `12` Pre-Computed Variants):** Every SKU is normalized to exact factory centimeters (`0.00 cm` scale error) and 3/4 PBR visually audited (`35/35` pass). Flagships from **all 4 brands** swap upholstery in-place at `60 FPS` with full `Ctrl/Cmd+Z` Undo:
   - **Mudo March Velvet Sofa:** `Terracotta Velvet`, `Forest Green Velvet`, `Warm Linen Beige`
   - **Kelebek Tune Lounge Armchair:** `Burnt Orange Weave`, `Sage Olive Boucle`, `Warm Cognac Velvet`
   - **Vivense Masse L-Shaped Corner Sofa:** `Cream Woven`, `Warm Camel Linen`, `Deep Forest Velvet`
   - **Tepe Home Edmond 3-Seater Sofa:** `Ivory Linen`, `Terracotta Boucle`, `Slate Charcoal Linen`
-- **Room & Light (`surfaces.js` + `daylight.js`):** One compact top-right popover (`Room & Light`) with two tabs while keeping the default room 100% faithful to real scan photos on initial load:
-  - **Surfaces:** Instant `<1 ms` PBR swaps for **floors** (`Original`, `Oak Herringbone`, `Travertine`, `Ceramic Tile`, `Micro Cement`), **interior walls** (`Original`, `Wood Slat`, `Limestone Tile`, `Terracotta Mineral`, `Warm Plaster`), a **1:1 metric beveled rug** (`Off`, `Warm Wool`, `Terracotta Kilim`, `Charcoal Weave` with zero z-fighting), and **pleated glass-facade curtains** on `W04`/`W05` (`Off`, `Sheer Linen`, `Terracotta Velvet`, `Oatmeal Acoustic`) with a real-time `0–100%` closure slider and one-click Reset.
-  - **Simulated Daylight (OFF by default):** Physical Istanbul (`41.01° N`) solar elevation and azimuth calculator across seasons (`Summer`, `Equinox`, `Winter`) and hours (`06:00–20:00`), driving directional sunlight, Kelvin color temperature (`2400K–5700K`), soft shadows, sunlit floor patch, and a real-time stage-wall (`W00`) glare indicator (`low | medium | high`) with an explicit simulated-compass disclaimer.
-- **AI Design Advisor (`server/advisor.mjs` + `#btnAiDesigner`):** Step-by-step warm-paper popover (`Use`, `Style`, `Budget ₺30k–₺350k`, `Brands`, optional note) calling `POST /api/advisor/recommend`. Powered by **`DeepSeek-V4.1-Flash-1017`** (strictly server-side `PRIMALABS_API_KEY`, per-IP rate limits, `$1.00/day` spend cap, SHA-256 response cache, 12 s timeout) with an automatic **zero-key deterministic fallback** so anonymous clones work seamlessly. Uses a stage-wall-aligned `(u, v)` local coordinate frame + relational seating macros (`conversation_cluster`, `lounge_zone`, `keynote_panel`, `dining_networking`, `compact_studio`) + deterministic `roomPhysics.js` 2D SAT OBB solving so every recommended room has **0 hallucinated SKUs**, **100% budget compliance**, **0 furniture overlaps**, **0 backwards-facing chairs**, and full `Ctrl/Cmd+Z` Undo rollback.
-- **Passive Doorway Delivery Fit Check (`doorwayFit.js` inside `Your Room Summary`):** Zero extra toolbar buttons—automatically evaluates every placed piece's narrowest passing horizontal dimension against both the **real LiDAR-scanned venue doors** (`room.doors`) AND **standard Turkish home/apartment doors (`80 cm` interior / `87 cm` entrance)**, flagging pieces like a 90–100 cm deep sofa that fit inside the room yet won't clear an 80 cm interior apartment door without disassembly.
-- **43 Movable Venue Assets, 2D SAT OBB Physics & Visible 3D Rotation Ring (`roomPhysics.js`):** Every placed product and all `43` scanned venue objects obey exact 2D SAT OBB collision and 16-vertex floor polygon containment on drag and rotation (with collision-safe rollback), live centimeter clearance guides, and a visible IKEA-style 3D curved floor-plane rotation ring (`Shift+Drag` and `-15° / +15° / +90°` also supported).
-- **Akakçe-Style `Your Room Summary`:** Aggregates **`Est. Room Total`**, **`Compare by Store`** retailer subtotals, room clearance + **Doorway Delivery Fit** badges, one-click **`Save Plan (PNG)`** architectural export, **`Copy Shopping & Fit List`**, and direct **`Buy at <Brand> ↗`** store links.
-- **Walk / Orbit / 1:1 Plan / Matched-Camera Compare Wipe & Undo:** Seamless `Orbit -> Walk` continuity with `WASD` + smooth scroll/trackpad movement, item-focused `Orbit`, orthographic `1:1 PLAN` (with metric scale bar and two-finger mobile pinch-zoom), 30-step **`Ctrl/Cmd+Z` Undo**, and pixel-accurate **Matched-Camera Split Wipe** against real posed smartphone photos (`f176`, `f038`, `f135`, `f189`, `f220`).
-- **Locale-Aware TR / EN Interface, Redesigned Event Layouts & Optional Stage QR Remote:** Automatic device locale detection (`?lang=en` / `?lang=tr` override + compact `TR | EN` switcher). Consumer mode keeps a clean static room label (`Bilişim Vadisi Main Stage`); append `?presets=1` (or press `Shift+P`) to switch 5 distinct 1:1 layouts (`Scanned`, `VIP Lounge`, `Keynote Panel`, a redesigned cocktail/bistro **`Networking`** layout with dedicated camera framing, and `Empty Hall`). The Express SSE **Live Audience QR 2D → 3D Stage Remote** (`/remote.html`, `/api/live/*`, `?host=1` host-only reset guard) stays cleanly tucked behind **`?qr=1`** (or `Shift+Q`) so the default studio topbar stays uncluttered.
-- **Collapsible `Models & Render Pipeline` Drawer:** Closed by default for 10-second consumer clarity; opens on demand to inspect the 7-model race, `fal Workflow`, unit economics, and 3DGS elimination evidence.
+- **`Room & Light` (`surfaces.js` + `daylight.js`):** Single compact top-right popover preserving 100% scan fidelity on load: `<1 ms` PBR swaps for **floors** (`5`), **walls** (`5`), **1:1 beveled rugs** (`3`), and **pleated glass-facade curtains** (`0–100%` closure slider), plus physical **Istanbul (`41.01° N`) solar elevation, Kelvin (`2400K–5700K`), and glare study** (OFF by default with explicit simulated-compass note).
+- **`AI Design Advisor` (`server/advisor.mjs` + `#btnAiDesigner`):** Step-by-step warm-paper popover (`Use`, `Style`, `Budget ₺30k–₺350k`, `Brands`, optional note) calling `POST /api/advisor/recommend`. Powered by **`DeepSeek-V4.1-Flash`** (server-side `PRIMALABS_API_KEY`, per-IP rate limits, `$1.00/day` cap, SHA-256 cache) with an automatic **zero-key deterministic fallback**. Compiles relational seating macros in a stage-wall-aligned `(u, v)` frame solved through deterministic 2D SAT OBB physics for **0 hallucinated SKUs**, **100% budget compliance**, **0 overlaps**, **0 backwards-facing chairs**, and full `Ctrl/Cmd+Z` rollback.
+- **Passive `80 cm` Doorway Delivery Fit Check (`doorwayFit.js`):** Zero extra toolbar clutter—evaluates every placed piece's narrowest horizontal dimension inside `Shop Room` against both **real LiDAR-scanned venue doors (`209 cm`)** and **standard home/apartment doors (`80 cm` interior / `87 cm` entrance)**.
+- **Mobile Multi-Touch Walk Joystick, 3D Rotation Ring, `1:1 PLAN`, Compare Wipe & Full TR/EN Localization:** Minecraft-style mobile Walk joystick (collision-free with selection dock), visible IKEA-style 3D floor rotation ring with 2D SAT OBB collision rollback, smooth `Orbit -> Walk`, orthographic `1:1 PLAN` with mobile pinch-zoom, 30-step `Ctrl/Cmd+Z` Undo, pixel-accurate **Matched-Camera Split Wipe** against real posed smartphone photos (`f176`, `f038`, `f135`, `f189`, `f220`), unified custom dropdowns, full TR/EN localization (`35/35` products + `49` scene objects), optional `?presets=1` event layouts, optional `?qr=1` live SSE remote, and a collapsible **`Models & Render Pipeline`** drawer (closed by default for 10-second consumer clarity).
+
+![AI Design Advisor, Room & Light Surfaces, and Istanbul Solar Glare Study](site/assets/v4_ai_surfaces.jpg)
 
 ---
 
 ## Generative Media Engineering (Criterion #3 Proof)
 
-Before committing to our architecture, we audited **1,415 live `fal.ai` endpoints** and ran controlled head-to-head benchmarks on real furniture product photography and real LiDAR room captures.
+Before writing our final pipeline, we audited **1,415 live `fal.ai` endpoints** and ran controlled head-to-head benchmarks on identical real furniture photography and real LiDAR room captures.
 
 ### 1. 7-Model Image-to-3D Furniture Race (Identical Mudo March Sofa Photo)
 
@@ -96,6 +123,8 @@ Before committing to our architecture, we audited **1,415 live `fal.ai` endpoint
 | `fal-ai/hyper3d/rodin/v2.5` | `$0.40` | `133.1 s` | `7.64 MB` / `50K` tris, pastel salmon color washout | Eliminated |
 | `meshy/t2.5` | `$0.60` | `310.2 s` | `5.50 MB` / `31K` tris, `5+ min` & dark cushion collapse | Eliminated |
 | `fal-ai/trellis-2` | `$0.30` | `79.3 s` | `3.16 MB` / `75K` tris, muddy burgundy color shift | Eliminated |
+
+![7-Way Image-to-3D Furniture Benchmark on Identical Mudo March Sofa Photo](client/public/evidence/7way_mudo_race.jpg)
 
 ### 2. Declarative `fal Workflow` (`workflows/inscribi-sku-to-3d.fal.json`)
 
@@ -119,9 +148,11 @@ Total: $0.348 / variant (one-time)  →  $0.00 / shopper swap at 60 FPS
 
 ### 3. Why We Eliminated `Brush 3DGS`, World Labs `Marble`, `vggt-1b`, and `Photoreal Preview`
 
-- **Local Gaussian Splatting (`Brush v0.3.0`):** `0/1,415` cloud endpoints on `fal.ai`, `7m 57s` local Apple Silicon training, leaves a **`2.3 × 0.8 m` black void** whenever existing room furniture is cropped out, and degrades into `1.7 m` needle floaters off the capture path.
+- **Local Gaussian Splatting (`Brush v0.3.0`):** `0/1,415` cloud endpoints on `fal.ai`, `7m 57s` local Apple Silicon training, leaves a **`2.3 × 0.8 m` pitch-black occlusion void** whenever existing furniture is pruned out, and breaks into `1.7 m` spiky needle floaters off the capture path.
 - **World Labs `Marble` / `vggt-1b`:** Hallucinates walls and proportions or introduces `0.27–0.44 m` metric depth drift, breaking 1:1 centimeter fit guarantees.
 - **`Photoreal Preview` (`70–85 s` cloud render wait):** Removed completely so shoppers experience **100% real-time `60 FPS`** staging with zero dead waiting screens.
+
+![Why We Eliminated Local Gaussian Splatting (Brush 3DGS) and Hallucinated Splat Worlds](client/public/evidence/splat_eliminated.jpg)
 
 ---
 
@@ -153,23 +184,21 @@ Verified production CLI run example: **Tepe Home Carmen Table** completed in **`
 
 ## 5-Agent Automatic 1:1 3D Room Generator POC (`npm run build-room`)
 
-To demonstrate scalability beyond a single venue, [`tools/auto_room_pipeline.mjs`](tools/auto_room_pipeline.mjs) orchestrates **5 modular specialist agents** with structured JSON handoffs, elevation-aware grounding, and crash-safe request logging to turn **any** raw `RoomScan` LiDAR capture (`room.json` + `meta.json` + `frames/*.jpg`) into a complete Three.js zone bundle:
+To prove scalability beyond a single venue, [`tools/auto_room_pipeline.mjs`](tools/auto_room_pipeline.mjs) orchestrates **5 modular specialist agents** with structured JSON handoffs, elevation-aware grounding, and crash-safe request logging to turn **any** raw `RoomScan` LiDAR capture (`room.json` + `meta.json` + `frames/*.jpg`) into a complete Three.js zone bundle:
 
 1. **`shell-agent`** — Extracts metric walls, floor polygon, and ceiling height from `room.json` and emits procedural Three.js `zone_shell.js`.
 2. **`openings-agent`** — Parses detected doors, windows, and architectural openings into framed portal meshes (`zone_openings.js`).
 3. **`photo-projector-agent`** — Matches posed `frames/*.jpg` to walls via 3D camera-pose dot products and computes wall-reference surface telemetry.
-4. **`furniture-extractor-agent`** — Clusters detected RoomPlan objects by category and metric dimensions into canonical archetypes (`zone_furniture.js`) with **elevation-aware grounding** (wall-mounted storage/cabinets with `rawFloorLift > 0.40 m` preserve their elevated height while floor-standing seating/tables snap flush to `floorY`). In `--dry-run` mode (`$0.00`) emits exact metric placeholders + a planned `fal.ai` cost manifest; in `--live-fal` mode calls `server/fal.mjs` (`game_glb?.url || model_glb?.url || model_mesh?.url` extraction), immediately persists every `requestId` to `submitted_requests.jsonl` via `onSubmit` for `$0` crash recovery, and canonicalizes via `tools/hall_canonicalize_glb.py`.
+4. **`furniture-extractor-agent`** — Clusters detected RoomPlan objects by category and metric dimensions into canonical archetypes (`zone_furniture.js`) with **elevation-aware grounding** (wall-mounted storage/cabinets with `rawFloorLift > 0.40 m` preserve their elevated height while floor-standing pieces snap flush to `floorY`). In `--dry-run` mode (`$0.00`) emits exact metric placeholders + a planned `fal.ai` cost manifest; in `--live-fal` mode calls `server/fal.mjs`, immediately persists every `requestId` to `submitted_requests.jsonl` via `onSubmit` for `$0` crash recovery, and canonicalizes via `tools/hall_canonicalize_glb.py`.
 5. **`collision-validator-agent`** — Validates floor polygon containment, zero wall penetration, and 2D SAT OBB object clearances, emitting `pipeline_report.json`.
 
-### Run the POC at `$0.00` on the Included Second LiDAR Scan
+### Run the POC at `$0.00` on the Included Second LiDAR Scan (`41` Walls · `63` Objects)
 
 ```bash
-node tools/auto_room_pipeline.mjs --scan scan_20261128T184103Z --dry-run
-# Or via npm script:
 npm run build-room -- --scan scan_20261128T184103Z --dry-run
 ```
 
-Outputs validated ES modules (`zone_shell.js`, `zone_openings.js`, `zone_furniture.js`) and `pipeline_report.json` under `/tmp/inscribi_poc_scan_20261128T184103Z` by default (customizable via `--out <dir>`) without modifying `client/`.
+Outputs validated ES modules (`zone_shell.js`, `zone_openings.js`, `zone_furniture.js`) and `pipeline_report.json` under `/tmp/inscribi_poc_scan_20261128T184103Z` by default without modifying `client/`.
 
 ---
 
@@ -177,23 +206,26 @@ Outputs validated ES modules (`zone_shell.js`, `zone_openings.js`, `zone_furnitu
 
 ```text
 inscribi-architect/
-├── client/                  # Vite + Three.js 60 FPS studio UI & optional ?qr=1 2D remote
-│   ├── index.html           # Warm Architectural Paper UI, Room & Light, AI Designer, Summary + Doorway Fit
+├── client/                  # Vite + Three.js 60 FPS storefront, 3D rooms & optional ?qr=1 remote
+│   ├── index.html           # Storefront home (#shopHome), Main Stage 3D Studio, 3D Price Tags, Room & Light, AI Designer, Shop Room
+│   ├── apartment.html       # Live 32 m² Sunny Home Living Room (8 multi-brand SKUs, 3D tags, 60 FPS swatches, Shop Room)
 │   ├── remote.html          # Optional (?qr=1) smartphone 2D floor-plan remote (SSE drag, rotate, fabrics)
 │   ├── public/
 │   │   ├── evidence/        # 7-model race & 3DGS elimination visual proof
+│   │   ├── logos/           # Retailer & partner logos
 │   │   └── surfaces/        # Web-optimized PBR floor, wall, rug & curtain textures
 │   └── src/
-│       ├── room3d.js        # WebGL2 + GTAO engine, 3D rotation handle, Compare Wipe, 60 FPS swatches
-│       ├── i18n.js          # Full TR/EN bilingual translation tables
+│       ├── shopHome.js      # Full-screen multi-brand commerce storefront, My Rooms switcher & RoomScan modal
+│       ├── room3d.js        # WebGL2 + GTAO engine, 3D price tags, 3D rotation handle, mobile joystick, Compare Wipe, 60 FPS swatches
+│       ├── i18n.js          # Full TR/EN bilingual translation tables (35 SKUs + 49 venue objects)
 │       ├── scene/           # RoomPlan loader, roomPhysics.js (2D SAT OBB), surfaces.js, daylight.js, doorwayFit.js
 │       └── zones/           # Pure-Three.js architectural zones (shell, bleachers, stage props)
 ├── server/                  # Express server (AI Design Advisor advisor.mjs, LiDAR receiver, SSE hub, fal.mjs)
-├── site/                    # Product landing page (TR/EN, Warm Architectural Paper, 4-brand 3D catalog)
+├── site/                    # Product landing page (TR/EN, Warm Architectural Paper, 4-brand 3D catalog, direct studio CTAs)
 ├── tools/                   # White-glove onboard_sku.mjs, 5-agent auto_room_pipeline.mjs, GLB canonicalizer
 ├── workflows/               # Declarative fal.ai workflow graph (inscribi-sku-to-3d.fal.json)
 ├── ios/RoomScan/            # Native SwiftUI LiDAR smartphone capture app (motion-angle keyframe sampler)
-└── data/                    # Verified Bilişim Vadisi Main Stage 1:1 scan, second POC scan & 35-SKU catalog
+└── data/                    # Verified Bilişim Vadisi Main Stage 1:1 scan, second 41-wall POC scan & 35-SKU catalog
 ```
 
 ---
