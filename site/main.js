@@ -1,4 +1,4 @@
-import { CATALOG, CATALOG_META } from "./catalog-data.js";
+import { CATALOG, CATALOG_META } from "./catalog-data.js?v=42";
 
 const STUDIO_BASE_URL = "https://studio.inscribi.com/";
 const LANG_STORAGE_KEY = "inscribi-lang";
