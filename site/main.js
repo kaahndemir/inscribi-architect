@@ -452,9 +452,13 @@ function setLang(lang, remember) {
   sortSelectEl.setAttribute("aria-label", lang === "tr" ? "Kataloğu sırala" : "Sort catalog");
   syncSiteCustomSort();
 
-  // Update studio bridge URL with active language
+  // Update all direct Try Free -> Studio links with active language
+  const studioHref = `${STUDIO_BASE_URL}?lang=${lang}`;
+  document.querySelectorAll("a[data-studio-link]").forEach((a) => {
+    a.href = studioHref;
+  });
   if (studioLaunchLink) {
-    studioLaunchLink.href = `${STUDIO_BASE_URL}?lang=${lang}`;
+    studioLaunchLink.href = studioHref;
   }
   if (modalCloseBtn) {
     modalCloseBtn.setAttribute("aria-label", lang === "tr" ? "Kapat" : "Close");
@@ -472,36 +476,12 @@ document.querySelector(".lang").addEventListener("click", (e) => {
   if (b) setLang(b.dataset.lang, true);
 });
 
-// Try Free -> Pre-Scanned Room Studio Bridge modal
-const tryModal = document.getElementById("try-modal");
-let lastModalTrigger = null;
-
-function openTryModal(trigger) {
-  lastModalTrigger = trigger || document.activeElement;
-  if (studioLaunchLink) studioLaunchLink.href = `${STUDIO_BASE_URL}?lang=${activeLang}`;
-  tryModal.hidden = false;
-  document.body.classList.add("modal-open");
-  setMenu(false);
-  if (studioLaunchLink) studioLaunchLink.focus();
-}
-
-function closeTryModal() {
-  if (tryModal.hidden) return;
-  tryModal.hidden = true;
-  document.body.classList.remove("modal-open");
-  if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
-    lastModalTrigger.focus();
-  }
-}
-
+// Direct Studio redirect (no bridge modal)
+function closeTryModal() {}
 document.querySelectorAll("[data-open-try]").forEach((btn) => {
-  btn.addEventListener("click", () => openTryModal(btn));
-});
-document.querySelectorAll("[data-close-try]").forEach((btn) => {
-  btn.addEventListener("click", closeTryModal);
-});
-tryModal.addEventListener("click", (e) => {
-  if (e.target === tryModal) closeTryModal();
+  btn.addEventListener("click", () => {
+    location.href = `${STUDIO_BASE_URL}?lang=${activeLang}`;
+  });
 });
 
 // Nav border once scrolled
