@@ -89,13 +89,13 @@ Before committing to our architecture, we audited **1,415 live `fal.ai` endpoint
 
 | Model (`fal.ai`) | Measured Cost | Latency | Geometry & PBR Quality | Verdict |
 |---|---:|---:|---|---|
-| **`speridlabs/idol/max`** (`image_type: "real"`, `enable_pbr: true`) | **`$0.30`** | **`92.2 s`** | `30,000` tris, accurate velvet hue & leg geometry | **SELECTED** |
-| `hunyuan-3d/v3.6` | `$1.40` | `403.0 s` | Good texture, `4.7×` cost & `4.4×` slower | Eliminated |
-| `tripo3d/h3.1` | `$0.60` | `142.0 s` | `2×` cost, flatter fabric shading | Eliminated |
-| `fal-ai/hyper3d/rodin/v2.5` | `$0.40` | `118.0 s` | Noticeable pastel color washout | Eliminated |
-| `fal-ai/hunyuan-3d/v3.1/pro` | `$0.375` | `164.0 s` | Softer seam and leg geometry | Eliminated |
-| `fal-ai/trellis-2` | `$0.30` | `84.0 s` | Muddy terracotta color shift | Eliminated |
-| `meshy/t2.5` | `$0.80` | `310.0 s` | Timeout / generation instability | Eliminated |
+| **`speridlabs/idol/max`** (`image_type: "real"`, `enable_pbr: true`) | **`$0.30`** | **`92.2 s`** | `6.06 MB` / `30,000` tris, exact velvet hue & leg geometry | **SELECTED** |
+| `tripo3d/h3.1` | `$0.60` | `123.9 s` | `8.99 MB` / `73K` tris, `2×` cost, ~45° baked yaw offset | Eliminated |
+| `fal-ai/hunyuan-3d/v3.1/pro` | `$0.525` | `182.5 s` | `45.08 MB` / `499K` tris, too heavy for web browsers | Eliminated |
+| `hunyuan-3d/v3.6` | `$1.40` | `402.7 s` | `15.71 MB` / `78K` tris, `4.7×` cost & `4.4×` slower | Eliminated |
+| `fal-ai/hyper3d/rodin/v2.5` | `$0.40` | `133.1 s` | `7.64 MB` / `50K` tris, pastel salmon color washout | Eliminated |
+| `meshy/t2.5` | `$0.60` | `310.2 s` | `5.50 MB` / `31K` tris, `5+ min` & dark cushion collapse | Eliminated |
+| `fal-ai/trellis-2` | `$0.30` | `79.3 s` | `3.16 MB` / `75K` tris, muddy burgundy color shift | Eliminated |
 
 ### 2. Declarative `fal Workflow` (`workflows/inscribi-sku-to-3d.fal.json`)
 
