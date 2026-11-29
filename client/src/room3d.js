@@ -2575,8 +2575,8 @@ async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 
   return rec;
 }
 
-async function loadMudoLoungeSet({ focusCam = true } = {}) {
-  const runId = ++state.presetRunId;
+async function loadMudoLoungeSet({ focusCam = true, presetRunId = null } = {}) {
+  const runId = presetRunId ?? ++state.presetRunId;
   if (!state.catalog.some((c) => c.id === "mudo_march_sofa")) await loadCatalog(true);
   if (state.presetRunId !== runId) return [];
   const byId = (id) => state.catalog.find((c) => c.id === id);
@@ -3012,18 +3012,23 @@ async function applyEventPreset(presetId, { focusCam = true } = {}) {
     return;
   }
   if (presetId === "vip_lounge") {
-    await loadMudoLoungeSet({ focusCam });
-    state.activePresetId = "vip_lounge";
-    if (presetSel) presetSel.value = "vip_lounge";
+    const runId = ++state.presetRunId;
+    const placed = await loadMudoLoungeSet({ focusCam, presetRunId: runId });
+    if (state.presetRunId !== runId) return;
+    if (placed?.length) {
+      state.activePresetId = "vip_lounge";
+      if (presetSel) presetSel.value = "vip_lounge";
+    }
     return;
   }
 
+  const runId = ++state.presetRunId;
   if (!state.catalog.some((c) => c.id === "mudo_march_sofa")) await loadCatalog(true);
+  if (state.presetRunId !== runId) return;
   const byId = (id) => state.catalog.find((c) => c.id === id);
   const w0 = state.room?.walls?.[0];
   if (!w0) return;
 
-  const runId = ++state.presetRunId;
   pushUndoSnapshot(`preset_${presetId}`);
   const Mw0 = toMat4(w0.transform);
   const zdir = new THREE.Vector3(Mw0.elements[8], 0, Mw0.elements[10]).normalize();
