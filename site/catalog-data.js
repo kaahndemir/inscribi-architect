@@ -9,7 +9,7 @@ export const CATALOG_META = {
     "Kelebek": 8,
     "Tepe Home": 9
   },
-  "variantCount": 2
+  "variantCount": 8
 };
 
 export const CATALOG = [
@@ -77,11 +77,25 @@ export const CATALOG = [
     "store": "https://www.vivense.com/masse-kose-koltuk-krem-sol-kose-modeli.html",
     "variants": [
       {
-        "id": "default",
-        "en": "Minimal",
-        "tr": "Minimal",
-        "hex": "#b5532c",
+        "id": "cream",
+        "en": "Cream Woven",
+        "tr": "Krem dokuma",
+        "hex": "#dfd3c2",
         "glb": "https://v3b.fal.media/files/b/0ab45174/llB7xR-3Fxtq-HiD7BvHS_game.glb"
+      },
+      {
+        "id": "warm_camel",
+        "en": "Warm Camel Linen",
+        "tr": "Sıcak karamel keten",
+        "hex": "#b58954",
+        "glb": "https://v3b.fal.media/files/b/0ab45c45/PxxmIgmnj5ZhhzQl3LeNF_game.glb"
+      },
+      {
+        "id": "deep_forest",
+        "en": "Deep Forest Velvet",
+        "tr": "Koyu orman kadife",
+        "hex": "#284a3c",
+        "glb": "https://v3b.fal.media/files/b/0ab45c3f/C6KnzmrAr6utDapUxZODA_game.glb"
       }
     ],
     "flag": "too-wide"
@@ -107,11 +121,28 @@ export const CATALOG = [
     "store": "https://www.kelebek.com/tune-berjer-pamuk-dokulu-turuncu-3120017376",
     "variants": [
       {
-        "id": "default",
-        "en": "Modern",
-        "tr": "Modern",
-        "hex": "#b5532c",
-        "glb": "https://v3b.fal.media/files/b/0ab4517b/K3A05Xk2zkhkgrzbRGyKC_game.glb"
+        "id": "burnt_orange",
+        "en": "Burnt Orange Weave",
+        "tr": "Yanık turuncu dokuma",
+        "hex": "#c85d24",
+        "glb": "https://v3b.fal.media/files/b/0ab4517b/K3A05Xk2zkhkgrzbRGyKC_game.glb",
+        "cameraOrbit": "215deg 72deg auto"
+      },
+      {
+        "id": "sage_olive",
+        "en": "Sage Olive Boucle",
+        "tr": "Adaçayı bukle",
+        "hex": "#7a8a66",
+        "glb": "https://v3b.fal.media/files/b/0ab45c47/y8iIrm9MJL-DfYUXL0Afr_game.glb",
+        "cameraOrbit": "215deg 72deg auto"
+      },
+      {
+        "id": "cognac_velvet",
+        "en": "Warm Cognac Velvet",
+        "tr": "Sıcak konyak kadife",
+        "hex": "#8c5628",
+        "glb": "https://v3b.fal.media/files/b/0ab45c6d/kVUgiCSTEjEp0eXCWYzXc_game.glb",
+        "cameraOrbit": "125deg 72deg auto"
       }
     ],
     "cameraOrbit": "215deg 72deg auto"
@@ -254,11 +285,25 @@ export const CATALOG = [
     "store": "https://www.tepehome.com.tr/edmond-uclu-koltuk-p-1009028",
     "variants": [
       {
-        "id": "default",
-        "en": "Minimal",
-        "tr": "Minimal",
-        "hex": "#b5532c",
+        "id": "ivory_linen",
+        "en": "Ivory Linen",
+        "tr": "Fildişi keten",
+        "hex": "#ded8ce",
         "glb": "https://v3b.fal.media/files/b/0ab4560e/IRucyg-rodUFRIhnGX1NK_game.glb"
+      },
+      {
+        "id": "terracotta_boucle",
+        "en": "Terracotta Boucle",
+        "tr": "Terrakota bukle",
+        "hex": "#a8523b",
+        "glb": "https://v3b.fal.media/files/b/0ab45c47/HzE09-3jR4RQmspi9bAmC_game.glb"
+      },
+      {
+        "id": "slate_charcoal",
+        "en": "Slate Charcoal Linen",
+        "tr": "Antrasit keten",
+        "hex": "#5d646e",
+        "glb": "https://v3b.fal.media/files/b/0ab45c37/sdLUp0AF-QnLc1qndkGkk_game.glb"
       }
     ],
     "listPriceTry": 97455

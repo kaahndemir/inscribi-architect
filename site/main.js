@@ -42,11 +42,11 @@ const SORT_LABELS = {
 const META = {
   en: {
     title: "Inscribi Architect — Try every brand in your own room.",
-    desc: "Scan your room with a LiDAR smartphone, try real-size furniture from multiple brands side by side in a live 60 FPS 3D twin, compare live store prices, and buy each piece straight from its own store.",
+    desc: "Scan your room with a LiDAR smartphone, stage 35 real-size products across 4 brands at 60 FPS, flip fabrics, floors, walls, rugs, curtains & daylight, get zero-overlap AI layouts, check 80 cm doorway delivery fit, and buy straight from each store.",
   },
   tr: {
     title: "Inscribi Architect — Her markayı kendi odanda dene.",
-    desc: "Odanı LiDAR sensörlü akıllı telefonla tara, farklı mobilya markalarının gerçek boyutlu ürünlerini 60 FPS canlı 3B ikizde yan yana dene, canlı mağaza fiyatlarını karşılaştır ve her parçayı doğrudan kendi mağazasından al.",
+    desc: "Odanı LiDAR sensörlü akıllı telefonla tara, 4 mobilya markasının 35 gerçek boyutlu ürününü 60 FPS canlı 3B ikizde dene, kumaş ve zemin/duvar/perdeleri değiştir, AI Tasarım Danışmanından öneri al, 80 cm kapı geçişini ve canlı mağaza fiyatlarını karşılaştır.",
   },
 };
 
@@ -211,7 +211,7 @@ function renderCard(p) {
     "auto-rotate-delay": "0",
     "rotation-per-second": "18deg",
     "interaction-prompt": "none",
-    "camera-orbit": p.cameraOrbit || "35deg 72deg auto",
+    "camera-orbit": v0.cameraOrbit || p.cameraOrbit || "35deg 72deg auto",
     "shadow-intensity": "1",
     "shadow-softness": "0.9",
     exposure: "1.05",
@@ -229,6 +229,10 @@ function renderCard(p) {
       bar.style.opacity = "0";
       loading.style.opacity = "0";
     }
+  });
+  mv.addEventListener("load", () => {
+    bar.style.opacity = "0";
+    loading.style.opacity = "0";
   });
   mv.append(el("div", { slot: "progress-bar" }));
 
@@ -283,6 +287,10 @@ function renderCard(p) {
       b.addEventListener("click", () => {
         sw.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
         loading.style.opacity = "1";
+        const orbit = v.cameraOrbit || p.cameraOrbit || "35deg 72deg auto";
+        mv.setAttribute("camera-orbit", orbit);
+        mv.cameraOrbit = orbit;
+        if (typeof mv.resetTurntableRotation === "function") mv.resetTurntableRotation(0);
         mv.src = v.glb;
         const fin = body.querySelector(".finish");
         if (fin) fin.innerHTML = "· " + both(v.en, v.tr);

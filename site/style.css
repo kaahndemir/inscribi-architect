@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Inscribi Architect · V4.1 Warm Architectural Paper promo site
+   Inscribi Architect · V4.2 Warm Architectural Paper promo site
    ========================================================================== */
 :root {
   --bg: #f6f3ee;
@@ -194,12 +194,17 @@ p { text-wrap: pretty; }
 .pill.warn { background: #f7e9cf; color: var(--warn); }
 .pill.bad { background: #f8e0db; color: var(--bad); }
 
-/* dual phone showcase in step 3 */
-.phone-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-.phone-card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+/* AI + Room & Light + Mobile 3D Touch showcase in step 3 */
+.stage-duo { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 16px; align-items: start; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.stage-duo-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.studio-card, .phone-card { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.studio-screen { border-radius: 14px; overflow: hidden; background: var(--paper); border: 1px solid var(--line-2); box-shadow: var(--shadow-1); }
+.studio-screen img { width: 100%; display: block; }
 .phone-screen { border-radius: 18px; overflow: hidden; background: var(--paper); border: 1px solid var(--line-2); box-shadow: var(--shadow-1); }
 .phone-screen img { width: 100%; display: block; }
-.phone-card figcaption { text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.studio-card figcaption, .phone-card figcaption { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.duo-chips { list-style: none; padding: 0; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.duo-chips li { padding: 5px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line-2); font-size: 12px; font-weight: 600; color: var(--ink-2); }
 
 /* ---------- interactive catalog ---------- */
 .band { background: var(--paper); border-block: 1px solid var(--line); }
@@ -417,7 +422,8 @@ p { text-wrap: pretty; }
   .facts div { grid-template-columns: 98px 1fr; gap: 10px; }
   .fit li { grid-template-columns: 1fr; gap: 6px; }
   .fit li .pill { justify-self: start; }
-  .phone-duo { gap: 12px; padding: 14px; }
+  .stage-duo { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .stage-duo .phone-card { max-width: 240px; margin-inline: auto; width: 100%; }
   .grid4 { grid-template-columns: 1fr; gap: 14px; }
   .sort-wrap { margin-left: 0; width: 100%; }
   .sort-select { width: 100%; }

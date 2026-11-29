@@ -1011,6 +1011,372 @@
       border: 1px solid var(--border-strong); text-decoration: none;
     }
     .sum-platform-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* PASSIVE DOORWAY DELIVERY FIT STRIP INSIDE YOUR ROOM SUMMARY */
+    .sum-doorway-bar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .sum-doorway-bar.show { display: flex; }
+    .sum-doorway-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sum-doorway-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+    }
+    .sum-doorway-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .sum-doorway-status {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .sum-doorway-status.ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .sum-doorway-status.warn { background: var(--warn-soft); border-color: var(--warn-bd); color: var(--warn); }
+    .sum-doorway-status.bad { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+    .sum-pills-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; }
+    .sum-pills-row .sum-fit-pill { margin-top: 0; }
+
+    /* ROOM & LIGHT COMPACT FLOATING POPOVER (Surfaces + Daylight) */
+    .roomlight-popover {
+      position: absolute;
+      top: 60px;
+      right: 18px;
+      width: min(352px, calc(100vw - 36px));
+      max-height: min(620px, calc(100dvh - 118px));
+      padding: 11px 13px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 33;
+      overflow: hidden;
+    }
+    .roomlight-popover.open { display: flex; }
+    .rl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: none;
+    }
+    .rl-tabs {
+      display: inline-flex;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .rl-tab {
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      height: 26px;
+      padding: 0 12px;
+      font: 500 11.5px/1 var(--sans);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 120ms, color 120ms;
+    }
+    .rl-tab:hover { color: var(--ink); }
+    .rl-tab.active { background: var(--ink); color: var(--paper-solid); font-weight: 600; }
+    .rl-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+    .rl-section { display: flex; flex-direction: column; gap: 5px; }
+    .rl-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .rl-val-mono {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .rl-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rl-swatch-btn {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 25px;
+      padding: 0 9px 0 5px;
+      font: 500 10.5px/1 var(--sans);
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 120ms, background 120ms, color 120ms;
+    }
+    .rl-swatch-btn:hover { background: var(--well-2); border-color: var(--border-strong); color: var(--ink); }
+    .rl-swatch-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .rl-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(29, 27, 24, 0.22);
+      flex: none;
+    }
+    .rl-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 2px 0;
+    }
+    .rl-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .rl-toggle-card {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rl-toggle-title { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .rl-toggle-sub { font-size: 10.5px; color: var(--muted); font-family: var(--mono); margin-top: 1px; }
+    .rl-toggle-card input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex: none; }
+    .rl-daylight-controls.disabled { opacity: 0.48; pointer-events: none; }
+    .rl-glare-card {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rl-glare-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rl-glare-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .rl-glare-pill.low { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .rl-glare-pill.medium { background: var(--warn-soft); border-color: var(--warn-bd); color: var(--warn); }
+    .rl-glare-pill.high { background: var(--bad-soft); border-color: var(--bad-bd); color: var(--bad); }
+    .rl-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .rl-metric {
+      background: var(--paper-solid);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 7px;
+    }
+    .rl-metric .k { font-size: 9.5px; color: var(--muted); }
+    .rl-metric .v { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--ink); margin-top: 1px; }
+    .rl-foot {
+      flex: none;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* AI DESIGNER BUTTON & STEP-BY-STEP POPOVER (Bottom Dock) */
+    .dock-ai-btn {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12px;
+      background: var(--paper-solid);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .dock-ai-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+    }
+    .dock-ai-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ai-popover {
+      position: absolute;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(568px, calc(100vw - 32px));
+      max-height: min(610px, calc(100dvh - 144px));
+      padding: 14px 16px 13px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 33;
+      overflow: hidden;
+    }
+    .ai-popover.open { display: flex; }
+    .ai-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex: none;
+    }
+    .ai-title { font-family: var(--serif); font-size: 22px; line-height: 1.05; color: var(--ink); }
+    .ai-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+    .ai-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+    .ai-field { display: flex; flex-direction: column; gap: 4px; }
+    .ai-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .ai-chip {
+      background: var(--well);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      border-radius: 999px;
+      height: 25px;
+      padding: 0 10px;
+      font: 500 11px/1 var(--sans);
+      cursor: pointer;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .ai-chip:hover { background: var(--well-2); border-color: var(--border-strong); color: var(--ink); }
+    .ai-chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper-solid); font-weight: 600; }
+    .ai-note-input {
+      width: 100%;
+      height: 32px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0 11px;
+      color: var(--ink);
+      font: 400 12px var(--sans);
+      outline: none;
+    }
+    .ai-note-input:focus { border-color: var(--accent); background: var(--paper-solid); }
+    .ai-note-input::placeholder { color: var(--dim); }
+    .ai-result-card {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 11px;
+      background: var(--well);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+    }
+    .ai-result-card.show { display: flex; }
+    .ai-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .ai-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-solid);
+      color: var(--ink-2);
+    }
+    .ai-badge.ok { background: var(--ok-soft); border-color: var(--ok-bd); color: var(--ok); }
+    .ai-badge.accent { background: var(--accent-soft); border-color: var(--accent-bd); color: var(--accent); }
+    .ai-badge.warn { background: var(--warn-soft); border-color: var(--warn-bd); color: var(--warn); }
+    .ai-rationale { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+    .ai-items-list { display: flex; flex-direction: column; gap: 5px; max-height: 172px; overflow-y: auto; }
+    .ai-item-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper-solid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .ai-item-thumb { width: 36px; height: 36px; border-radius: 5px; background: #fff; border: 1px solid var(--border); padding: 2px; overflow: hidden; }
+    .ai-item-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ai-item-name { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ai-item-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ai-item-price { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .ai-foot {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .ai-status-msg { font-size: 11px; font-family: var(--mono); color: var(--muted); }
     .summary-list { display: flex; flex-direction: column; gap: 8px; }
     .sum-row {
       background: var(--well);
@@ -1084,18 +1450,18 @@
     @media (max-width: 820px) {
       .hide-sm { display: none !important; }
       .show-sm { display: inline; }
-      .island-tl { top: 10px; left: 10px; padding: 4px 8px 4px 5px; gap: 6px; max-width: calc(100vw - 236px); overflow: hidden; }
+      .island-tl { top: 10px; left: 10px; padding: 4px 8px 4px 5px; gap: 5px; max-width: calc(100vw - 262px); overflow: hidden; }
       .brand-mark { width: 22px; height: 22px; }
-      .brand-title { font-size: 16px; }
+      .brand-title { font-size: 15.5px; }
       .island-tl .island-sep { height: 14px; margin: 0; }
-      .room-label-pill { font-size: 11px; max-width: 96px; min-width: 0; }
-      .preset-select { font-size: 11px; max-width: 96px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .room-label-pill { font-size: 10.5px; max-width: 72px; min-width: 0; }
+      .preset-select { font-size: 10.5px; max-width: 72px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .island-tr { top: 10px; right: 10px; gap: 4px; }
       .island-tr .btn { height: 32px; padding: 0 8px; font-size: 11px; }
       .lang-switch { height: 32px; padding: 2px; gap: 1px; }
       .lang-btn { height: 26px; padding: 0 6px; font-size: 10px; }
       .lang-sep { display: none; }
-      #btnLiveQr, #btnPipeline { width: 32px; padding: 0; }
+      #btnLiveQr, #btnRoomLight, #btnPipeline { width: 32px; padding: 0; }
       #btnRoomSummary svg.icon { display: none; }
       .sum-total-txt { display: none !important; }
       .fit-strip { padding: 6px 8px; gap: 6px; font-size: 10.5px; }
@@ -1104,12 +1470,26 @@
 
       .island-bl, .island-br { display: none; }
 
-      .bottom-dock-wrap { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); }
-      .bottom-dock { height: 42px; padding: 4px 5px; gap: 2px; }
-      .dock-add-btn { height: 32px; padding: 0 10px; font-size: 11.5px; }
-      .dock-btn { height: 32px; padding: 0 8px; font-size: 11px; gap: 4px; }
-      .dock-btn.icon-only { width: 32px; }
+      .bottom-dock-wrap { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: calc(100vw - 12px); }
+      .bottom-dock { height: 40px; padding: 4px 5px; gap: 2px; }
+      .dock-add-btn { height: 30px; padding: 0 8px; font-size: 11px; gap: 4px; }
+      .dock-ai-btn { height: 30px; padding: 0 7px; font-size: 11px; gap: 4px; }
+      .dock-btn { height: 30px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
+      .dock-btn.icon-only { width: 30px; }
       .dock-div { margin: 0 1px; }
+
+      .roomlight-popover, .ai-popover {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: none;
+        width: 100%;
+        max-height: 78dvh;
+        border-radius: 18px 18px 0 0;
+        border-bottom: 0;
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      }
 
       /* Selected item toolbar docks cleanly above bottom dock with large touch targets */
       .floating-item-bar {
@@ -1225,10 +1605,14 @@
         <span class="lang-sep" aria-hidden="true">|</span>
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button id="btnLiveQr" class="btn btn-surface" data-i18n-title="liveQrTitle" title="Audience Live QR: drag furniture on a phone 2D plan to animate this 3D stage live" aria-label="Live QR Remote">
+      <button id="btnLiveQr" class="btn btn-surface" style="display:none" data-i18n-title="liveQrTitle" title="Audience Live QR: drag furniture on a phone 2D plan to animate this 3D stage live" aria-label="Live QR Remote">
         <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>
         <span class="hide-sm" data-i18n="btnLiveQr">Live QR</span>
         <span class="count-pill accent" id="liveRemoteBadge" style="display:none">0</span>
+      </button>
+      <button id="btnRoomLight" class="btn btn-surface" data-i18n-title="roomLightTitle" title="Swap floor/wall finishes, 1:1 rug, curtains & simulated Istanbul daylight" aria-label="Room and Light">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span class="hide-sm" data-i18n="btnRoomLight">Room &amp; Light</span>
       </button>
       <button id="btnPipeline" class="btn btn-surface" data-i18n-title="modelsTitle" title="Inspect fal.ai model race benchmarks and eliminations" aria-label="Models and Pipeline">
         <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 10 5.5-10 5.5L2 7.5 12 2Z"/><path d="m2 12.5 10 5.5 10-5.5"/><path d="m2 17.5 10 5.5 10-5.5"/></svg>
@@ -1241,6 +1625,194 @@
         <span class="mono sum-total-txt" id="summaryTotalPill" style="display:none"></span>
       </button>
     </div>
+
+    <!-- ROOM & LIGHT COMPACT FLOATING POPOVER (Surfaces + Simulated Daylight) -->
+    <section class="island-card roomlight-popover" id="roomLightPopover" role="dialog" aria-label="Room Finishes and Simulated Daylight">
+      <div class="rl-head">
+        <div class="rl-tabs" role="tablist">
+          <button type="button" class="rl-tab active" id="tabRlSurfaces" data-rl-tab="surfaces" role="tab" aria-selected="true" data-i18n="rlTabSurfaces">Surfaces</button>
+          <button type="button" class="rl-tab" id="tabRlDaylight" data-rl-tab="daylight" role="tab" aria-selected="false" data-i18n="rlTabDaylight">Daylight</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" style="width:27px;height:27px" id="btnCloseRoomLight" data-i18n-title="btnClose" title="Close" aria-label="Close Room and Light">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- TAB 1: SURFACES (Floor, Wall, 1:1 Rug, Curtains + Closure) -->
+      <div class="rl-body" id="rlPanelSurfaces" role="tabpanel">
+        <div class="rl-section">
+          <div class="rl-label-row">
+            <span data-i18n="rlFloorLabel">Floor Finish</span>
+            <span class="rl-val-mono" id="rlFloorActive">Original</span>
+          </div>
+          <div class="rl-chip-grid" id="rlFloorChips"></div>
+        </div>
+        <div class="rl-section">
+          <div class="rl-label-row">
+            <span data-i18n="rlWallLabel">Wall Finish</span>
+            <span class="rl-val-mono" id="rlWallActive">Original</span>
+          </div>
+          <div class="rl-chip-grid" id="rlWallChips"></div>
+        </div>
+        <div class="rl-section">
+          <div class="rl-label-row">
+            <span data-i18n="rlRugLabel">1:1 Area Rug</span>
+            <span class="rl-val-mono" id="rlRugActive">Off</span>
+          </div>
+          <div class="rl-chip-grid" id="rlRugChips"></div>
+        </div>
+        <div class="rl-section">
+          <div class="rl-label-row">
+            <span data-i18n="rlCurtainLabel">Glass Wall Curtains</span>
+            <span class="rl-val-mono" id="rlCurtainActive">Off</span>
+          </div>
+          <div class="rl-chip-grid" id="rlCurtainChips"></div>
+          <div class="rl-slider-row" id="rlCurtainClosureRow">
+            <span style="font-size:11px;color:var(--muted);white-space:nowrap" data-i18n="rlClosureLabel">Closure</span>
+            <input type="range" id="rlCurtainSlider" min="0" max="100" step="5" value="35" aria-label="Curtain closure percentage">
+            <span class="mono" style="font-size:11px;font-weight:600;min-width:34px;text-align:right" id="rlCurtainPct">35%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DAYLIGHT (Off by default, 06:00-20:00, Season, Live Glare %) -->
+      <div class="rl-body" id="rlPanelDaylight" role="tabpanel" style="display:none">
+        <label class="rl-toggle-card">
+          <div>
+            <div class="rl-toggle-title" data-i18n="rlSolarStudyTitle">Istanbul Solar Study</div>
+            <div class="rl-toggle-sub" data-i18n="rlSimulatedCompass">Simulated compass · 41.01° N</div>
+          </div>
+          <input type="checkbox" id="chkDaylightEnabled" aria-label="Enable simulated Istanbul daylight">
+        </label>
+
+        <div class="rl-daylight-controls disabled" id="rlDaylightControls">
+          <div class="rl-section" style="margin-bottom:10px">
+            <div class="rl-label-row">
+              <span data-i18n="rlTimeLabel">Time of Day</span>
+              <span class="rl-val-mono" id="rlTimeReadout">15:15</span>
+            </div>
+            <div class="rl-slider-row">
+              <span class="mono" style="font-size:10px;color:var(--dim)">06:00</span>
+              <input type="range" id="rlTimeSlider" min="6" max="20" step="0.25" value="15.25" aria-label="Time of day">
+              <span class="mono" style="font-size:10px;color:var(--dim)">20:00</span>
+            </div>
+            <div class="rl-chip-grid" style="margin-top:4px" id="rlTimePresets">
+              <button type="button" class="cat-chip" data-hour="9">09:00</button>
+              <button type="button" class="cat-chip" data-hour="12.5">12:30</button>
+              <button type="button" class="cat-chip active" data-hour="15.25">15:15</button>
+              <button type="button" class="cat-chip" data-hour="18.25">18:15</button>
+            </div>
+          </div>
+
+          <div class="rl-section" style="margin-bottom:10px">
+            <div class="rl-label-row">
+              <span data-i18n="rlSeasonLabel">Season</span>
+            </div>
+            <div class="rl-chip-grid" id="rlSeasonChips">
+              <button type="button" class="cat-chip active" data-season="summer" data-i18n="rlSeasonSummer">Summer (Jun 21)</button>
+              <button type="button" class="cat-chip" data-season="equinox" data-i18n="rlSeasonEquinox">Equinox (Mar 21)</button>
+              <button type="button" class="cat-chip" data-season="winter" data-i18n="rlSeasonWinter">Winter (Dec 21)</button>
+            </div>
+          </div>
+
+          <div class="rl-glare-card">
+            <div class="rl-glare-top">
+              <span style="font-size:11px;font-weight:600;color:var(--ink)" data-i18n="rlGlareTitle">Stage Wall Glare</span>
+              <span class="rl-glare-pill low" id="rlGlareBadge">0% · Low</span>
+            </div>
+            <div class="rl-metrics-grid">
+              <div class="rl-metric"><div class="k" data-i18n="rlMetElev">Elevation</div><div class="v" id="rlMetElevVal">—</div></div>
+              <div class="rl-metric"><div class="k" data-i18n="rlMetKelvin">Color Temp</div><div class="v" id="rlMetKelvinVal">—</div></div>
+              <div class="rl-metric"><div class="k" data-i18n="rlMetDepth">Sun Reach</div><div class="v" id="rlMetDepthVal">—</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rl-foot">
+        <span class="mono" style="font-size:10px;color:var(--dim)" id="rlFootNote" data-i18n="rlFootSurfaces">Zero-rebuild 60 FPS swap</span>
+        <button type="button" class="btn btn-sm" id="btnRlReset" data-i18n="rlResetBtn">Reset Surfaces</button>
+      </div>
+    </section>
+
+    <!-- AI DESIGNER STEP-BY-STEP POPOVER (Anchored above Bottom Dock) -->
+    <section class="island-card ai-popover" id="aiDesignerPopover" role="dialog" aria-label="AI Room Design Advisor">
+      <div class="ai-head">
+        <div>
+          <div class="ai-title" data-i18n="aiTitle">AI Design Advisor</div>
+          <div class="ai-sub" data-i18n="aiSub">1:1 multi-brand curation · 0-overlap SAT physics</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" style="width:27px;height:27px" id="btnCloseAiDesigner" data-i18n-title="btnClose" title="Close" aria-label="Close AI Designer">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="ai-body">
+        <div class="ai-field">
+          <div class="ai-label-row"><span data-i18n="aiUseLabel">1. Room Use</span></div>
+          <div class="ai-chips" id="aiPurposeChips">
+            <button type="button" class="ai-chip active" data-purpose="lounge_zone" data-i18n="aiUseLounge">VIP Lounge</button>
+            <button type="button" class="ai-chip" data-purpose="conversation_cluster" data-i18n="aiUseConversation">Conversation Corner</button>
+            <button type="button" class="ai-chip" data-purpose="dining_networking" data-i18n="aiUseNetworking">Dining &amp; Networking</button>
+            <button type="button" class="ai-chip" data-purpose="keynote_panel" data-i18n="aiUseKeynote">Keynote Panel</button>
+            <button type="button" class="ai-chip" data-purpose="compact_studio" data-i18n="aiUseCompact">Compact Studio</button>
+          </div>
+        </div>
+
+        <div class="ai-field">
+          <div class="ai-label-row"><span data-i18n="aiStyleLabel">2. Style Direction</span></div>
+          <div class="ai-chips" id="aiStyleChips">
+            <button type="button" class="ai-chip active" data-style="any" data-i18n="aiStyleAny">Any Style</button>
+            <button type="button" class="ai-chip" data-style="Modern" data-i18n="styleModern">Modern</button>
+            <button type="button" class="ai-chip" data-style="Minimal" data-i18n="styleMinimal">Minimal</button>
+            <button type="button" class="ai-chip" data-style="Lounge" data-i18n="styleLounge">Lounge</button>
+            <button type="button" class="ai-chip" data-style="Warm Wood" data-i18n="styleWarmWood">Warm Wood</button>
+          </div>
+        </div>
+
+        <div class="ai-field">
+          <div class="ai-label-row">
+            <span data-i18n="aiBudgetLabel">3. Max Budget</span>
+            <span class="rl-val-mono" id="aiBudgetReadout">₺150,000</span>
+          </div>
+          <div class="rl-slider-row">
+            <span class="mono" style="font-size:10px;color:var(--dim)">₺30k</span>
+            <input type="range" id="aiBudgetSlider" min="30000" max="350000" step="5000" value="150000" aria-label="Maximum furniture budget in TRY">
+            <span class="mono" style="font-size:10px;color:var(--dim)">₺350k</span>
+          </div>
+        </div>
+
+        <div class="ai-field">
+          <div class="ai-label-row"><span data-i18n="aiBrandsLabel">4. Brands (Multi-select)</span></div>
+          <div class="ai-chips" id="aiBrandChips">
+            <button type="button" class="ai-chip active" data-brand="all" data-i18n="aiAllBrands">All 4 Brands</button>
+            <button type="button" class="ai-chip" data-brand="Mudo">Mudo</button>
+            <button type="button" class="ai-chip" data-brand="Vivense">Vivense</button>
+            <button type="button" class="ai-chip" data-brand="Tepe Home">Tepe Home</button>
+            <button type="button" class="ai-chip" data-brand="Kelebek">Kelebek</button>
+          </div>
+        </div>
+
+        <div class="ai-field">
+          <div class="ai-label-row"><span data-i18n="aiNoteLabel">5. Optional Note</span></div>
+          <input type="text" id="aiNoteInput" class="ai-note-input" maxlength="180" data-i18n-placeholder="aiNotePlaceholder" placeholder="e.g. Warm wood seating with a floor lamp and coffee table">
+        </div>
+
+        <div class="ai-result-card" id="aiResultCard">
+          <div class="ai-badges" id="aiResultBadges"></div>
+          <div class="ai-rationale" id="aiResultRationale"></div>
+          <div class="ai-items-list" id="aiResultItems"></div>
+        </div>
+      </div>
+
+      <div class="ai-foot">
+        <span class="ai-status-msg" id="aiStatusMsg" data-i18n="aiReadyHint">35 verified SKUs · 1:1 cm scale</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button type="button" class="btn btn-ink btn-sm" id="btnAiGenerate" data-i18n="aiBtnGenerate">Generate Plan</button>
+          <button type="button" class="btn btn-accent btn-sm" id="btnAiApply" style="display:none" data-i18n="aiBtnApply">Apply to 3D Room</button>
+        </div>
+      </div>
+    </section>
 
     <!-- ON-DEMAND 3-COLUMN MULTI-BRAND CATALOG POPOVER (Layout C) -->
     <section class="island-card catalog-popover" id="catalogPopover" role="dialog" aria-label="Multi-Brand Furniture Catalog">
@@ -1328,6 +1900,10 @@
         <button id="btnAddFurniture" class="btn btn-accent dock-add-btn" data-i18n-title="addFurnitureTitle" title="Open multi-brand 1:1 catalog & price comparison">
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           <span><span class="hide-sm" data-i18n="btnAddFurniture">Add Furniture</span><span class="show-sm" data-i18n="btnAddShort">Add</span></span>
+        </button>
+        <button id="btnAiDesigner" class="btn dock-ai-btn" data-i18n-title="aiDesignerTitle" title="AI Design Advisor: generate a 1:1 zero-overlap multi-brand room inside your budget">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+          <span><span class="hide-sm" data-i18n="btnAiDesigner">AI Designer</span><span class="show-sm" data-i18n="btnAiShort">AI</span></span>
         </button>
 
         <span class="dock-div"></span>
@@ -1447,6 +2023,7 @@
       </div>
       <div class="modal-body">
         <div class="summary-stats" id="summaryStats"></div>
+        <div class="sum-doorway-bar" id="summaryDoorwayBar"></div>
         <div class="sum-platform-bar" id="summaryPlatformBar" style="display:none"></div>
         <div class="summary-list" id="summaryList"></div>
       </div>

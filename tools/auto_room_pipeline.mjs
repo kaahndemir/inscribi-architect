@@ -661,14 +661,21 @@ function runPhotoProjectorAgent(ctx, shellHandoff) {
 
 // ── AGENT 4: furniture-extractor-agent ─────────────────────────────────────────
 
-async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
+const WALL_MOUNTABLE_CATEGORIES = new Set(["storage", "oven", "microwave", "television", "fireplace"]);
+const WALL_MOUNT_LIFT_THRESHOLD_M = 0.40;
+
+async function runFurnitureExtractorAgent(ctx, shellHandoff, photoHandoff) {
   const t0 = performance.now();
   const { room, scanDir, scanId, outDir, liveFal, maxArchetypes } = ctx;
+  const floorY = shellHandoff.meta.floorY;
   const rawObjects = room.objects || [];
   const validFrames = photoHandoff.posedFrames || [];
 
   const instances = [];
   const archetypeMap = new Map();
+  let floorSnappedCount = 0;
+  let wallMountedPreservedCount = 0;
+  let maxPreservedWallLiftM = 0;
 
   for (let i = 0; i < rawObjects.length; i++) {
     const o = rawObjects[i];
@@ -678,6 +685,22 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
     if (!(w > 0.05 && h > 0.05 && d > 0.05)) continue;
     const M = flatMat4(o.transform);
     const yaw = Math.atan2(M[8], M[10]);
+
+    // Elevation-aware grounding (Exp 2 durability fix):
+    // Wall-mounted storage/cabinets & built-in appliances with rawFloorLift > 0.40 m preserve their wall height;
+    // floor-standing seating, tables, and floor cabinets snap flush to floorY (0 cm hover/sink).
+    const rawCy = M[13];
+    const rawFloorLiftM = rawCy - h * 0.5 - floorY;
+    const isWallMounted = WALL_MOUNTABLE_CATEGORIES.has(category) && rawFloorLiftM > WALL_MOUNT_LIFT_THRESHOLD_M;
+    const groundedCy = isWallMounted ? rawCy : floorY + h * 0.5;
+    const groundedM = [...M];
+    groundedM[13] = groundedCy;
+    if (isWallMounted) {
+      wallMountedPreservedCount++;
+      if (rawFloorLiftM > maxPreservedWallLiftM) maxPreservedWallLiftM = rawFloorLiftM;
+    } else {
+      floorSnappedCount++;
+    }
 
     // Bucket dimensions into 25 cm equivalence classes to deduplicate repeated furniture archetypes
     const bw = Math.max(1, Math.round(w / 0.25));
@@ -706,7 +729,7 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
     // Match best posed camera frame viewing this object instance
     for (const fr of validFrames) {
       const dx = M[12] - fr.pos.x;
-      const dy = M[13] - fr.pos.y;
+      const dy = rawCy - fr.pos.y;
       const dz = M[14] - fr.pos.z;
       const dist = Math.hypot(dx, dy, dz);
       if (dist < 0.7 || dist > 9.0) continue;
@@ -726,12 +749,15 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
       w: round3(w),
       h: round3(h),
       d: round3(d),
-      cx: round4(M[12]),
-      cy: round4(M[13]),
-      cz: round4(M[14]),
+      cx: round4(groundedM[12]),
+      cy: round4(groundedCy),
+      cz: round4(groundedM[14]),
+      rawFloorLiftM: round4(rawFloorLiftM),
+      isWallMounted,
+      groundingMode: isWallMounted ? "preserved_wall_mount" : "snapped_to_floor",
       yaw: round4(yaw),
       confidence: enumKey(o.confidence) || "unknown",
-      transform: M.map(round4),
+      transform: groundedM.map(round4),
     });
   }
 
@@ -757,6 +783,15 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
     .sort((a, b) => b.instanceCount - a.instanceCount);
 
   let liveSpendUsd = 0;
+  const submittedRequestsPath = path.join(outDir, "submitted_requests.jsonl");
+  const persistSubmittedRequest = (entry) => {
+    fs.appendFileSync(
+      submittedRequestsPath,
+      JSON.stringify({ ts: new Date().toISOString(), scanId, ...entry }) + "\n",
+      "utf8",
+    );
+  };
+
   if (liveFal) {
     const { upload: falUpload, runQueue: falRunQueue, download: falDownload } = await import("../server/fal.mjs");
     const glbDir = path.join(outDir, "models");
@@ -769,24 +804,52 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
       if (!fs.existsSync(srcImg)) continue;
       console.log(`  [furniture-extractor-agent] --live-fal extracting ${arch.archetypeId} (${arch.category}, ${arch.instanceCount}x) from ${arch.bestFrame.file}...`);
       const uploadedUrl = await falUpload(srcImg, "image/jpeg");
-      const iso = await falRunQueue("blackforestlabs/flux-3/edit-image", {
-        image_urls: [uploadedUrl],
-        prompt: `Isolate ONLY the main ${arch.category} onto a pure #FFFFFF white studio background, full uncropped 3/4 view showing legs/base and real colors, soft contact shadow, remove all background walls and other objects.`,
-        aspect_ratio: "1:1",
-        enable_prompt_expansion: false,
-        output_format: "png",
-      });
-      const isoUrl = iso.data?.images?.[0]?.url;
+      const iso = await falRunQueue(
+        "blackforestlabs/flux-3/edit-image",
+        {
+          image_urls: [uploadedUrl],
+          prompt: `Isolate ONLY the main ${arch.category} onto a pure #FFFFFF white studio background, full uncropped 3/4 view showing legs/base and real colors, soft contact shadow, remove all background walls and other objects.`,
+          aspect_ratio: "1:1",
+          enable_prompt_expansion: false,
+          output_format: "png",
+        },
+        {
+          // Persist requestId immediately before awaiting GPU completion so crashes recover at $0
+          onSubmit: (requestId) =>
+            persistSubmittedRequest({
+              archetypeId: arch.archetypeId,
+              category: arch.category,
+              stage: "isolate",
+              endpoint: "blackforestlabs/flux-3/edit-image",
+              requestId,
+            }),
+        },
+      );
+      const isoUrl = iso.data?.images?.[0]?.url || iso.data?.image?.url;
       if (!isoUrl) throw new Error(`Isolation failed for ${arch.archetypeId}`);
       const isoUsd = iso.billableUnits != null ? Number((iso.billableUnits * 0.048).toFixed(6)) : 0.048;
 
-      const mesh = await falRunQueue("speridlabs/idol/max", {
-        image_url: isoUrl,
-        image_type: "real",
-        mesh_resolution: 1024,
-        enable_pbr: true,
-      });
-      const meshUrl = mesh.data?.game_glb?.url || mesh.data?.model_mesh?.url;
+      const mesh = await falRunQueue(
+        "speridlabs/idol/max",
+        {
+          image_url: isoUrl,
+          image_type: "real",
+          mesh_resolution: 1024,
+          enable_pbr: true,
+        },
+        {
+          timeoutMs: 420000,
+          onSubmit: (requestId) =>
+            persistSubmittedRequest({
+              archetypeId: arch.archetypeId,
+              category: arch.category,
+              stage: "image_to_3d",
+              endpoint: "speridlabs/idol/max",
+              requestId,
+            }),
+        },
+      );
+      const meshUrl = mesh.data?.game_glb?.url || mesh.data?.model_glb?.url || mesh.data?.model_mesh?.url;
       if (!meshUrl) throw new Error(`IDOL Max returned no GLB for ${arch.archetypeId}`);
       const meshUsd = mesh.billableUnits != null ? Number((mesh.billableUnits * 0.20).toFixed(6)) : 0.30;
 
@@ -826,12 +889,21 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
     }
   }
 
+  const elevationGrounding = {
+    wallMountLiftThresholdM: WALL_MOUNT_LIFT_THRESHOLD_M,
+    floorSnappedCount,
+    wallMountedPreservedCount,
+    maxPreservedWallLiftCm: round3(maxPreservedWallLiftM * 100),
+  };
+
   const plannedTotalUsd = round3(archetypes.length * 0.348);
   const naiveNoClusterUsd = round3(instances.length * 0.348);
   const falPlan = {
     scanId,
     mode: liveFal ? "live-fal" : "dry-run",
     workflowRef: "workflows/inscribi-sku-to-3d.fal.json",
+    submittedRequestsLog: submittedRequestsPath,
+    elevationGrounding,
     totalObjectInstances: instances.length,
     clusteredArchetypes: archetypes.length,
     dedupSavingsPct: instances.length ? round3((1 - archetypes.length / instances.length) * 100) : 0,
@@ -848,6 +920,7 @@ async function runFurnitureExtractorAgent(ctx, _shellHandoff, photoHandoff) {
 // Scan: ${scanId} | Instances: ${instances.length} | Archetypes: ${archetypes.length} | Mode: ${liveFal ? "live-fal" : "dry-run ($0.00)"}
 
 export const COVERED_SLOTS = ${JSON.stringify(instances.map((x) => x.index))};
+export const ELEVATION_GROUNDING = ${JSON.stringify(elevationGrounding, null, 2)};
 export const ARCHETYPES = ${JSON.stringify(archetypes.map((a) => ({
   archetypeId: a.archetypeId,
   category: a.category,
@@ -864,6 +937,8 @@ const INSTANCES = ${JSON.stringify(instances.map((x) => ({
   w: x.w,
   h: x.h,
   d: x.d,
+  wallMounted: x.isWallMounted,
+  rawFloorLiftM: x.rawFloorLiftM,
   m: x.transform,
 })))};
 
@@ -925,13 +1000,22 @@ export async function buildZone(THREE, _ctx = {}) {
   for (const inst of INSTANCES) {
     const node = makeProceduralPart(THREE, inst.cat, inst.w, inst.h, inst.d, getMat(inst.cat));
     node.name = "auto_obj_" + inst.i + "_" + inst.cat;
-    node.userData = { slotIndex: inst.i, category: inst.cat, archetypeId: inst.arch, w: inst.w, h: inst.h, d: inst.d };
+    node.userData = {
+      slotIndex: inst.i,
+      category: inst.cat,
+      archetypeId: inst.arch,
+      w: inst.w,
+      h: inst.h,
+      d: inst.d,
+      isWallMounted: Boolean(inst.wallMounted),
+      rawFloorLiftM: inst.rawFloorLiftM,
+    };
     node.matrixAutoUpdate = false;
     node.matrix.fromArray(inst.m);
     group.add(node);
   }
 
-  return { group, archetypes: ARCHETYPES, coveredSlots: COVERED_SLOTS };
+  return { group, archetypes: ARCHETYPES, coveredSlots: COVERED_SLOTS, elevationGrounding: ELEVATION_GROUNDING };
 }
 `;
 
@@ -949,9 +1033,12 @@ export async function buildZone(THREE, _ctx = {}) {
       dedupSavingsPct: falPlan.dedupSavingsPct,
       plannedFalCostUsd: plannedTotalUsd,
       actualSpendUsd: liveSpendUsd,
+      floorSnappedCount,
+      wallMountedPreservedCount,
+      maxPreservedWallLiftCm: elevationGrounding.maxPreservedWallLiftCm,
     },
     artifacts: [furniturePath, planPath],
-    handoff: { instances, archetypes, actualSpendUsd: liveSpendUsd },
+    handoff: { instances, archetypes, actualSpendUsd: liveSpendUsd, elevationGrounding },
   };
 }
 
@@ -968,6 +1055,9 @@ function runCollisionValidatorAgent(ctx, shellHandoff, furnitureHandoff, priorAg
     category: inst.category,
     cx: inst.cx,
     cz: inst.cz,
+    minY: inst.cy - inst.h * 0.5,
+    maxY: inst.cy + inst.h * 0.5,
+    isWallMounted: Boolean(inst.isWallMounted),
     hw: inst.w * 0.5,
     hd: inst.d * 0.5,
     yaw: inst.yaw,
@@ -1007,10 +1097,16 @@ function runCollisionValidatorAgent(ctx, shellHandoff, furnitureHandoff, priorAg
   }
 
   let pairwiseChecks = 0;
+  let verticallySeparatedPairsCleared = 0;
   const overlappingPairs = [];
   for (let i = 0; i < obbs.length; i++) {
     for (let j = i + 1; j < obbs.length; j++) {
       pairwiseChecks++;
+      // Elevation-aware vertical separation: wall-mounted cabinets above floor furniture do not collide
+      if (obbs[i].maxY <= obbs[j].minY + 0.02 || obbs[j].maxY <= obbs[i].minY + 0.02) {
+        if (satObbOverlap(obbs[i], obbs[j], obbGapM)) verticallySeparatedPairsCleared++;
+        continue;
+      }
       const hit = satObbOverlap(obbs[i], obbs[j], obbGapM);
       if (hit) {
         overlappingPairs.push({
@@ -1039,11 +1135,13 @@ export { COVERED_SLOTS, ARCHETYPES, buildZone as buildZoneFurniture } from "./zo
     floorPolygonVertices: floorPoly.pts.length,
     floorAreaM2: round3(floorPoly.areaM2),
     objectsChecked: obbs.length,
+    elevationGrounding: furnitureHandoff.elevationGrounding,
     centersInsideFloorCount: insideCenterCount,
     allCornersStrictlyInsideCount: allCornersInsideCount,
     wallPenetrationOrMarginFlags: wallPenetrations.length,
     minWallClearanceCm: Number.isFinite(minWallClearanceM) ? round3(minWallClearanceM * 100) : null,
     pairwiseObbChecks: pairwiseChecks,
+    verticallySeparatedPairsCleared,
     collisionFreePairs: pairwiseChecks - overlappingPairs.length,
     overlappingPairsCount: overlappingPairs.length,
     sampleWallFlags: wallPenetrations.slice(0, 10),

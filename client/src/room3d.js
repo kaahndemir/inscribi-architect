@@ -25,6 +25,9 @@ import {
   translateCategory,
   translateStyle,
 } from "./i18n.js";
+import { SURFACE_PRESETS, createSurfacesController } from "./scene/surfaces.js";
+import { createDaylightController } from "./scene/daylight.js";
+import { evaluateDoorwayFit } from "./scene/doorwayFit.js";
 
 // Dynamic Vite glob for scan-scoped pure-Three.js architectural zone modules (zero cross-room bleed)
 const ZONE_MODULES = import.meta.glob("./zones/*/*.js");
@@ -126,6 +129,7 @@ const state = {
   roomCleared: false,
   lang: detectInitialLang(location.search),
   presetsVisible: params.get("presets") === "1",
+  qrVisible: params.get("qr") === "1",
   catalogCategory: "all",
   catalogStyle: "all",
   catalogBrand: "all",
@@ -225,6 +229,20 @@ const state = {
   fpsFrames: 0,
   fpsLast: performance.now(),
   fps: 60,
+
+  // Room & Light (Surfaces + Simulated Istanbul Daylight) & AI Designer state
+  surfacesCtrl: null,
+  daylightCtrl: null,
+  roomLightTab: "surfaces",
+  aiState: {
+    purpose: "lounge_zone",
+    style: "any",
+    budgetTry: 150000,
+    brands: new Set(),
+    notes: "",
+    loading: false,
+    result: null,
+  },
 };
 
 scene.add(state.roomGroup);
@@ -255,6 +273,16 @@ function syncPresetsVisibility() {
 function setPresetsVisible(show) {
   state.presetsVisible = !!show;
   syncPresetsVisibility();
+}
+
+function syncQrVisibility() {
+  const btn = $("btnLiveQr");
+  if (btn) btn.style.display = state.qrVisible ? "inline-flex" : "none";
+}
+
+function setQrVisible(show) {
+  state.qrVisible = !!show;
+  syncQrVisibility();
 }
 
 function applyLanguage(lang, persist = false) {
@@ -306,6 +334,9 @@ function applyLanguage(lang, persist = false) {
   updatePlacedHud();
   updateCoverageBadge();
   updateQrStatusText();
+  renderRoomLightSurfaceChips();
+  updateDaylightReadout();
+  syncAiDesignerLang();
 }
 
 function setLanguage(lang) {
@@ -2073,6 +2104,36 @@ function focusKeynoteAudienceView() {
   focusLoungeHero();
 }
 
+function focusNetworkingView() {
+  if (state.camMode === "compare") setCamMode("walk");
+  const w0 = state.room?.walls?.[0];
+  if (SCAN_ID === "scan_20261128T194021Z" && w0) {
+    const Mw0 = toMat4(w0.transform);
+    // Distinct architectural 3/4 hospitality sweep across the oak bar station, cocktail seating circle, and bistro dining table
+    const camPt = new THREE.Vector3(4.15, 0, 11.85).applyMatrix4(Mw0);
+    camPt.y = state.floorY + 1.95;
+    const tgtPt = new THREE.Vector3(-0.65, 0, 7.40).applyMatrix4(Mw0);
+    tgtPt.y = state.floorY + 0.72;
+    state.walkPos.copy(clampToRoom(camPt));
+    const dir = tgtPt.clone().sub(state.walkPos).normalize();
+    state.walkYaw = Math.atan2(-dir.x, -dir.z);
+    state.walkPitch = Math.asin(THREE.MathUtils.clamp(dir.y, -0.8, 0.8));
+    if (state.camMode === "walk") {
+      applyWalkCamera();
+    } else if (state.camMode === "orbit") {
+      const orbPt = new THREE.Vector3(4.0, 0, 11.5).applyMatrix4(Mw0);
+      orbPt.y = state.floorY + 3.9;
+      const orbTgt = new THREE.Vector3(-0.6, 0, 7.5).applyMatrix4(Mw0);
+      orbTgt.y = state.floorY + 0.65;
+      perspCam.position.copy(orbPt);
+      orbitControls.target.copy(orbTgt);
+      orbitControls.update();
+    }
+    return;
+  }
+  focusLoungeHero();
+}
+
 function focusOnPoint(worldPos, yaw = -1.89) {
   if (state.camMode === "compare") setCamMode("walk");
   if (state.camMode === "walk") {
@@ -2131,7 +2192,7 @@ function setCamMode(mode) {
   document.querySelector(".island-tr")?.style && (document.querySelector(".island-tr").style.display = isCompare ? "none" : "flex");
   document.querySelector(".island-bl")?.style && (document.querySelector(".island-bl").style.display = isCompare ? "none" : "");
   document.querySelector(".island-br")?.style && (document.querySelector(".island-br").style.display = isCompare ? "none" : "");
-  if (isCompare) { closeCatalogPopover(); closeInRoomPopover(); }
+  if (isCompare) { closeCatalogPopover(); closeInRoomPopover(); closeRoomLightPopover(); closeAiDesignerPopover(); }
   const rulerOverlay = $("rulerOverlay");
   if (rulerOverlay) rulerOverlay.style.display = isCompare ? "none" : "block";
   const floatBar = $("floatingItemBar");
@@ -2351,7 +2412,16 @@ async function loadCatalog(silent = false) {
         requestId: x.requestId || "",
         generationSec: x.generationSec ?? null,
         costUsd: x.costUsd ?? 0.3,
-        variants: Array.isArray(x.variants) ? x.variants : [],
+        variants: Array.isArray(x.variants) ? x.variants.map((v) => ({
+          ...v,
+          id: v.id || "default",
+          label: v.label || v.id || "Default",
+          labelTr: v.labelTr || null,
+          hex: v.hex || v.swatch || "#888888",
+          glbUrl: v.glbUrl || v.glb || x.glbUrl,
+          cdnGlbUrl: v.cdnGlbUrl || v.falUrl || "",
+          thumbnailUrl: v.thumbnailUrl || v.thumbUrl || x.thumbnailUrl || null,
+        })) : [],
       }));
     }
   } catch {}
@@ -2376,6 +2446,17 @@ async function loadCatalog(silent = false) {
   if (!silent && remote.length) showToast(t("toastLoadedCatalog", { count: remote.length, brands: brandCount }));
 }
 
+function getVariantLabel(v) {
+  if (!v) return "";
+  return (state.lang === "tr" && v.labelTr) ? v.labelTr : (v.label || v.id || "");
+}
+
+function getPlacedVariantLabel(pl) {
+  if (!pl?.activeVariantId) return pl?.activeVariantLabel || "";
+  const v = pl.item?.variants?.find((x) => x.id === pl.activeVariantId);
+  return v ? getVariantLabel(v) : (pl.activeVariantLabel || "");
+}
+
 function getActiveVariant(item) {
   if (!item?.variants?.length) return null;
   const wanted = state.selectedVariantBySku.get(item.id);
@@ -2383,13 +2464,18 @@ function getActiveVariant(item) {
 }
 
 function preloadCatalogVariants() {
+  const urls = [];
   for (const item of state.catalog) {
-    for (const v of item.variants || []) {
-      if (v.glbUrl && !glbCache.has(v.glbUrl)) {
-        loadGlbCloned(v.glbUrl).catch(() => {});
+    if (!item.variants || item.variants.length < 2) continue;
+    for (const v of item.variants) {
+      if (v.glbUrl && !glbCache.has(v.glbUrl) && !urls.includes(v.glbUrl)) {
+        urls.push(v.glbUrl);
       }
     }
   }
+  urls.forEach((url, idx) => {
+    setTimeout(() => { loadGlbCloned(url).catch(() => {}); }, idx * 140);
+  });
 }
 
 function brandSlug(brand) {
@@ -2434,7 +2520,7 @@ async function switchPlacedVariant(uid, variantId) {
   renderSlotPanel();
   renderCatalogList();
   updatePlacedHud();
-  showToast(t("toastFinishSwitched", { brand: pl.item.brand, label: variant.label }), 2000);
+  showToast(t("toastFinishSwitched", { brand: pl.item.brand, label: getVariantLabel(variant) }), 2000);
 }
 
 function getSelectedCatalogItem() {
@@ -2785,6 +2871,7 @@ async function undoLastAction() {
 
     refreshSlotVisibility();
     updateSelectionAndRulers(false);
+    renderCatalogList();
     renderSlotPanel();
     renderObjectsList();
     updatePlacedHud();
@@ -3106,26 +3193,44 @@ async function applyEventPreset(presetId, { focusCam = true } = {}) {
       if (a.kind === "plant") { a.hidden = false; a.group.visible = true; }
     }
 
+    // Distinct 3-zone Cocktail & Bistro Networking layout using our 35-SKU multi-brand catalog:
+    // Zone 1 (left): Vivense Madera Dining Table + 2 Tepe Home Stafford leather chairs + 2 Vivense Calen terracotta chairs
+    // Zone 2 (center-right): Vivense Side Round Fluted Oak Cocktail Table + 3-way lounge conversation corner (Tepe Home Oregon + Kelebek Lisa + Kelebek Poggie)
+    // Zone 3 (right wing): Mudo Wabi Solid Oak Bar Station + Vivense Vesta Arched Floor Lamp
+    const plan = [
+      { id: "vivense_madera_dining_table", lx: -2.95, lz: 7.55, yaw: faceCamYaw + Math.PI * 0.5 },
+      { id: "tepehome_stafford_chair",     lx: -3.88, lz: 7.05, yaw: faceCamYaw + Math.PI * 0.5 },
+      { id: "tepehome_stafford_chair",     lx: -3.88, lz: 8.05, yaw: faceCamYaw + Math.PI * 0.5 },
+      { id: "vivense_calen_chair",         lx: -1.98, lz: 7.05, yaw: faceCamYaw - Math.PI * 0.5 },
+      { id: "vivense_calen_chair",         lx: -1.98, lz: 8.05, yaw: faceCamYaw - Math.PI * 0.5 },
+      { id: "vivense_side_coffee_table",   lx:  0.55, lz: 7.55, yaw: faceCamYaw },
+      { id: "tepehome_oregon_armchair",    lx: -0.35, lz: 6.45, yaw: faceCamYaw + 0.65 },
+      { id: "kelebek_lisa_armchair",       lx:  1.55, lz: 6.60, yaw: faceCamYaw - 0.72 },
+      { id: "kelebek_poggie_armchair",     lx:  0.70, lz: 8.85, yaw: faceCamYaw + Math.PI - 0.14 },
+      { id: "mudo_wabi_console",           lx:  3.15, lz: 7.55, yaw: faceCamYaw - Math.PI * 0.5 },
+      { id: "vivense_vesta_lamp",          lx:  3.15, lz: 6.08, yaw: faceCamYaw - 0.85 },
+    ];
+
     const placed = [];
-    const dining = byId("tepehome_carmen_table");
-    const consoleIt = byId("mudo_wabi_console");
-    const sofa = byId("mudo_march_sofa");
-    const kChair = byId("kelebek_tune_armchair");
-    const cTable = byId("mudo_rachel_table");
-    if (sofa) placed.push(await placeCatalogItem(sofa, { slotIndex: 99, silent: true, recordUndo: false, expectedPresetRunId: runId }));
-    if (state.presetRunId !== runId) return;
-    if (cTable) placed.push(await placeCatalogItem(cTable, { slotIndex: null, overridePos: w0Pt(-1.10, 8.60), overrideYaw: faceCamYaw, silent: true, recordUndo: false, expectedPresetRunId: runId }));
-    if (state.presetRunId !== runId) return;
-    if (kChair) placed.push(await placeCatalogItem(kChair, { slotIndex: null, overridePos: w0Pt(0.95, 8.40), overrideYaw: faceCamYaw - 0.78, silent: true, recordUndo: false, expectedPresetRunId: runId }));
-    if (state.presetRunId !== runId) return;
-    if (dining) placed.push(await placeCatalogItem(dining, { slotIndex: null, overridePos: w0Pt(-3.88, 7.80), overrideYaw: faceCamYaw + Math.PI * 0.5, silent: true, recordUndo: false, expectedPresetRunId: runId }));
-    if (state.presetRunId !== runId) return;
-    if (consoleIt) placed.push(await placeCatalogItem(consoleIt, { slotIndex: null, overridePos: w0Pt(2.45, 7.35), overrideYaw: faceCamYaw - Math.PI * 0.5, silent: true, recordUndo: false, expectedPresetRunId: runId }));
-    if (state.presetRunId !== runId) return;
+    for (const step of plan) {
+      const sku = byId(step.id);
+      if (!sku) continue;
+      const p = await placeCatalogItem(sku, {
+        slotIndex: null,
+        overridePos: w0Pt(step.lx, step.lz),
+        overrideYaw: step.yaw,
+        silent: true,
+        recordUndo: false,
+        expectedPresetRunId: runId,
+      });
+      if (state.presetRunId !== runId) return;
+      if (p) placed.push(p);
+    }
 
     if (placed[0]) selectPlaced(placed[0].uid);
-    if (focusCam) focusLoungeHero();
-    showToast(t("toastNetworkingLoaded"), 2400);
+    if (focusCam) focusNetworkingView();
+    const brandSet = new Set(placed.map((p) => p.item.brand));
+    showToast(t("toastNetworkingLoaded", { count: placed.length, brands: brandSet.size }), 2600);
   }
 }
 
@@ -3225,15 +3330,16 @@ function renderFloatingItemBar() {
   if (swWrap && swRow) {
     if (ent.type === "placed" && ent.ref.item?.variants?.length > 1) {
       swWrap.style.display = "flex";
-      $("floatSwatchLabel").textContent = ent.ref.activeVariantLabel || ent.ref.item.variants[0].label;
+      $("floatSwatchLabel").textContent = getPlacedVariantLabel(ent.ref) || getVariantLabel(ent.ref.item.variants[0]);
       swRow.innerHTML = "";
       for (const v of ent.ref.item.variants) {
+        const vLbl = getVariantLabel(v);
         const b = document.createElement("button");
         b.type = "button";
         b.className = "swatch-dot" + (v.id === ent.ref.activeVariantId ? " active" : "");
-        b.style.background = v.hex || "#888";
-        b.title = `${v.label} (60 FPS)`;
-        b.setAttribute("aria-label", v.label);
+        b.style.background = v.hex || v.swatch || "#888";
+        b.title = `${vLbl} (60 FPS)`;
+        b.setAttribute("aria-label", vLbl);
         b.addEventListener("click", (e) => {
           e.stopPropagation();
           switchPlacedVariant(ent.ref.uid, v.id);
@@ -3333,15 +3439,21 @@ function updateProjectedOverlays() {
   }
 }
 
+function getDoorwayReport() {
+  return evaluateDoorwayFit(state.placedItems, state.room);
+}
+
 function renderSummaryModal() {
   const list = $("summaryList");
   const stats = $("summaryStats");
+  const doorwayBar = $("summaryDoorwayBar");
   const platBar = $("summaryPlatformBar");
   const goBtn = $("btnGoBrandStore");
   const items = state.placedItems;
   $("summarySubtitle").textContent = t("summarySub", { room: state.roomDisplayName, area: state.roomSummaryLabel || "187.3 m²" });
 
   const results = items.map((pl) => ({ pl, fit: computePlacedFit(pl) }));
+  const doorway = getDoorwayReport();
   const bayFitN = results.filter((r) => r.fit.isSlotFit && r.fit.status === "ok").length;
   const freeN = results.filter((r) => !r.fit.isSlotFit).length;
   const warnN = results.filter((r) => r.fit.status === "warn").length;
@@ -3374,6 +3486,7 @@ function renderSummaryModal() {
 
   list.innerHTML = "";
   if (!items.length) {
+    if (doorwayBar) doorwayBar.classList.remove("show");
     if (platBar) platBar.style.display = "none";
     list.innerHTML = `
       <div class="sum-empty">
@@ -3389,6 +3502,36 @@ function renderSummaryModal() {
     goBtn.href = "https://www.mudo.com.tr/mobilya/";
     goBtn.textContent = t("browseMudo");
     return;
+  }
+
+  // Passive Delivery Doorway Check strip (scanned venue doors + 80 cm standard apartment door)
+  if (doorwayBar) {
+    const ds = doorway.summary;
+    const homeCm = doorway.standardHomeDoorCm || 80;
+    const venueCm = doorway.minVenueDoorCm || 209;
+    let statusCls = "ok";
+    let statusTxt = t("doorwayAllPass", { homeCm });
+    if (ds.venueBlockedCount > 0) {
+      statusCls = "bad";
+      statusTxt = t("doorwayVenueBlockedSummary", { blocked: ds.venueBlockedCount, venueCm });
+    } else if (ds.blockedCount > 0) {
+      statusCls = "bad";
+      statusTxt = t("doorwayBlockedSummary", { blocked: ds.blockedCount, homeCm });
+    } else if (ds.tightCount > 0) {
+      statusCls = "warn";
+      statusTxt = t("doorwayTightSummary", { tight: ds.tightCount, homeCm });
+    }
+    doorwayBar.classList.add("show");
+    doorwayBar.innerHTML = `
+      <div class="sum-doorway-head">
+        <span class="sum-doorway-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>
+          <span>${t("doorwayTitle")}</span>
+        </span>
+        <span class="sum-doorway-status ${statusCls}">${statusTxt}</span>
+      </div>
+      <div class="sum-doorway-meta">${t("doorwayVenueMeta", { venueCm, homeCm })}</div>
+    `;
   }
 
   if (platBar) {
@@ -3421,11 +3564,31 @@ function renderSummaryModal() {
     const it = pl.item;
     const dims = getExactDimsCm(pl, pl.finalW, pl.finalD, pl.finalH);
     const thumb = pl.activeThumbUrl || it.thumbnailUrl;
-    const finishText = pl.activeVariantLabel ? ` · ${pl.activeVariantLabel}` : "";
+    const finishLbl = getPlacedVariantLabel(pl);
+    const finishText = finishLbl ? ` · ${finishLbl}` : "";
     const styleText = it.style ? ` · ${translateStyle(it.style, state.lang)}` : "";
     const priceHtml = it.priceTry
       ? `<div class="sum-price-tag">${formatTry(it.priceTry)}${it.listPriceTry && it.listPriceTry > it.priceTry ? ` <span style="font-weight:400;font-size:10.5px;color:var(--dim);text-decoration:line-through">${formatTry(it.listPriceTry)}</span>` : ""}</div>`
       : "";
+    const dw = doorway.byUid?.[pl.uid];
+    let doorPillHtml = "";
+    if (dw) {
+      const homeCm = doorway.standardHomeDoorCm || 80;
+      const venueCm = dw.minVenueDoorCm || doorway.minVenueDoorCm || 209;
+      let dCls = "ok";
+      let dTxt = t("doorwayItemPass", { cm: homeCm, margin: dw.homeMarginCm });
+      if (dw.venueStatus === "blocked") {
+        dCls = "bad";
+        dTxt = t("doorwayItemVenueFail", { cm: venueCm, margin: dw.venueMarginCm });
+      } else if (dw.homeStatus === "blocked") {
+        dCls = "bad";
+        dTxt = t("doorwayItemFail", { cm: homeCm, margin: dw.homeMarginCm });
+      } else if (dw.homeStatus === "tight") {
+        dCls = "warn";
+        dTxt = t("doorwayItemTight", { cm: homeCm, margin: dw.homeMarginCm });
+      }
+      doorPillHtml = `<span class="sum-fit-pill ${dCls}">${dTxt}</span>`;
+    }
     const row = document.createElement("div");
     row.className = "sum-row";
     const storeLink = it.sourceUrl
@@ -3437,7 +3600,10 @@ function renderSummaryModal() {
         <div class="sum-name">${it.name}</div>
         <div class="sum-dims">${it.brand}${styleText}${finishText} · ${dims.w} × ${dims.d} × H${dims.h} cm · ${fit.detail}</div>
         ${priceHtml}
-        <div class="sum-fit-pill ${fit.status}">${fit.label}</div>
+        <div class="sum-pills-row">
+          <span class="sum-fit-pill ${fit.status}">${fit.label}</span>
+          ${doorPillHtml}
+        </div>
       </div>
       <div>${storeLink}</div>
     `;
@@ -3449,6 +3615,8 @@ function openSummaryModal() {
   closePipelineDrawer();
   closeCatalogPopover();
   closeInRoomPopover();
+  closeRoomLightPopover();
+  closeAiDesignerPopover();
   renderSummaryModal();
   $("summaryModal").classList.add("open");
 }
@@ -3461,6 +3629,8 @@ function openPipelineDrawer() {
   closeSummaryModal();
   closeCatalogPopover();
   closeInRoomPopover();
+  closeRoomLightPopover();
+  closeAiDesignerPopover();
   $("pipelineDrawer").classList.add("open");
 }
 
@@ -3509,7 +3679,8 @@ function saveRoomPlanPng() {
       g.fillText(badge, 24, y);
       const textX = Math.max(240, 24 + Math.ceil(g.measureText(badge).width) + 16);
       g.fillStyle = "#1d1b18";
-      const finishStr = pl.activeVariantLabel ? ` [${pl.activeVariantLabel}]` : "";
+      const finishLbl = getPlacedVariantLabel(pl);
+      const finishStr = finishLbl ? ` [${finishLbl}]` : "";
       const priceStr = pl.item.priceTry ? ` · ${formatTry(pl.item.priceTry)}` : "";
       g.fillText(`${pl.item.brand} · ${pl.item.name}${finishStr} (${dims.w}×${dims.d}×H${dims.h} cm)${priceStr}`, textX, y);
     });
@@ -3535,7 +3706,8 @@ async function copyRoomSummaryText() {
     for (const pl of state.placedItems) {
       const fit = computePlacedFit(pl);
       const dims = getExactDimsCm(pl, pl.finalW, pl.finalD, pl.finalH);
-      const finishStr = pl.activeVariantLabel ? ` · ${pl.activeVariantLabel}` : "";
+      const finishLbl = getPlacedVariantLabel(pl);
+      const finishStr = finishLbl ? ` · ${finishLbl}` : "";
       const priceStr = pl.item.priceTry ? ` · ${formatTry(pl.item.priceTry)}` : "";
       lines.push(`- [${pl.item.brand}] ${pl.item.name}${finishStr} (${dims.w}×${dims.d}×H${dims.h} cm)${priceStr} — ${fit.label}${pl.item.sourceUrl ? `${t("copyBuyPrefix")}${pl.item.sourceUrl}` : ""}`);
     }
@@ -3548,9 +3720,11 @@ async function copyRoomSummaryText() {
   }
 }
 
-// ---- UI Rendering (Layout C + Style 1 Popover Catalog, Style Filters & Price Comparison)
+// ---- UI Rendering (Layout C + Style 1 Popover Catalog, Room & Light, AI Designer, Style Filters & Price Comparison)
 function openCatalogPopover() {
   closeInRoomPopover();
+  closeRoomLightPopover();
+  closeAiDesignerPopover();
   $("rulerPopover")?.classList.remove("open");
   $("catalogPopover")?.classList.add("open");
   renderCatalogList();
@@ -3561,12 +3735,333 @@ function closeCatalogPopover() {
 }
 function openInRoomPopover() {
   closeCatalogPopover();
+  closeRoomLightPopover();
+  closeAiDesignerPopover();
   $("rulerPopover")?.classList.remove("open");
   renderObjectsList();
   $("inRoomPopover")?.classList.add("open");
 }
 function closeInRoomPopover() {
   $("inRoomPopover")?.classList.remove("open");
+}
+
+// ---- Room & Light Popover Controller (Surfaces + Simulated Istanbul Daylight)
+function presetLabel(p) {
+  if (!p) return "";
+  return state.lang === "tr" ? (p.labelTr || p.labelEn) : (p.labelEn || p.id);
+}
+
+function setRoomLightTab(tab = "surfaces") {
+  state.roomLightTab = tab === "daylight" ? "daylight" : "surfaces";
+  const isDay = state.roomLightTab === "daylight";
+  $("tabRlSurfaces")?.classList.toggle("active", !isDay);
+  $("tabRlSurfaces")?.setAttribute("aria-selected", String(!isDay));
+  $("tabRlDaylight")?.classList.toggle("active", isDay);
+  $("tabRlDaylight")?.setAttribute("aria-selected", String(isDay));
+  if ($("rlPanelSurfaces")) $("rlPanelSurfaces").style.display = isDay ? "none" : "flex";
+  if ($("rlPanelDaylight")) $("rlPanelDaylight").style.display = isDay ? "flex" : "none";
+  if ($("rlFootNote")) $("rlFootNote").textContent = t(isDay ? "rlFootDaylight" : "rlFootSurfaces");
+  if ($("btnRlReset")) $("btnRlReset").textContent = t(isDay ? "rlResetDaylightBtn" : "rlResetBtn");
+  if (isDay) updateDaylightReadout();
+  else renderRoomLightSurfaceChips();
+}
+
+function openRoomLightPopover(tab = null) {
+  closeCatalogPopover();
+  closeInRoomPopover();
+  closeAiDesignerPopover();
+  closeSummaryModal();
+  closePipelineDrawer();
+  closeQrModal();
+  $("rulerPopover")?.classList.remove("open");
+  setRoomLightTab(tab || state.roomLightTab || "surfaces");
+  $("roomLightPopover")?.classList.add("open");
+}
+
+function closeRoomLightPopover() {
+  $("roomLightPopover")?.classList.remove("open");
+}
+
+function renderRoomLightSurfaceChips() {
+  const st = state.surfacesCtrl?.getState() || {
+    floor: "original",
+    wall: "original",
+    rug: "off",
+    curtain: "off",
+    curtainClosure: 35,
+  };
+
+  const renderGroup = (wrapId, list, activeId, activeOutId, onSelect) => {
+    const wrap = $(wrapId);
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const activeItem = list.find((p) => p.id === activeId) || list[0];
+    if ($(activeOutId) && activeItem) $(activeOutId).textContent = presetLabel(activeItem);
+    for (const p of list) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "rl-swatch-btn" + (p.id === activeId ? " active" : "");
+      b.dataset.presetId = p.id;
+      b.innerHTML = `<span class="rl-dot" style="background:${p.swatchHex || "#ddd"}"></span><span>${presetLabel(p)}</span>`;
+      b.addEventListener("click", () => {
+        onSelect(p.id);
+        renderRoomLightSurfaceChips();
+      });
+      wrap.appendChild(b);
+    }
+  };
+
+  renderGroup("rlFloorChips", SURFACE_PRESETS.floors, st.floor, "rlFloorActive", (id) => state.surfacesCtrl?.setFloor(id));
+  renderGroup("rlWallChips", SURFACE_PRESETS.walls, st.wall, "rlWallActive", (id) => state.surfacesCtrl?.setWall(id));
+  renderGroup("rlRugChips", SURFACE_PRESETS.rugs, st.rug, "rlRugActive", (id) => state.surfacesCtrl?.setRug(id));
+  renderGroup("rlCurtainChips", SURFACE_PRESETS.curtains, st.curtain, "rlCurtainActive", (id) => state.surfacesCtrl?.setCurtain(id));
+
+  const closure = Math.round(Number(st.curtainClosure ?? 35));
+  const slider = $("rlCurtainSlider");
+  const pctEl = $("rlCurtainPct");
+  const row = $("rlCurtainClosureRow");
+  if (slider) slider.value = String(closure);
+  if (pctEl) pctEl.textContent = `${closure}%`;
+  if (row) {
+    const off = st.curtain === "off";
+    row.style.opacity = off ? "0.45" : "1";
+    row.style.pointerEvents = off ? "none" : "auto";
+  }
+}
+
+function updateDaylightReadout() {
+  const m = state.daylightCtrl?.getMetrics() || {
+    enabled: false,
+    hour: 15.25,
+    hourFormatted: "15:15",
+    season: "summer",
+    elevationDeg: 45,
+    azimuthDeg: 248,
+    kelvin: 5200,
+    penetrationM: 3.4,
+    glarePct: 24,
+    glareLevel: "low",
+  };
+  const chk = $("chkDaylightEnabled");
+  if (chk) chk.checked = !!m.enabled;
+  const ctrl = $("rlDaylightControls");
+  if (ctrl) ctrl.classList.toggle("disabled", !m.enabled);
+  const slider = $("rlTimeSlider");
+  if (slider) slider.value = String(m.hour);
+  if ($("rlTimeReadout")) $("rlTimeReadout").textContent = m.hourFormatted || "15:15";
+
+  for (const b of document.querySelectorAll("#rlTimePresets .cat-chip")) {
+    const h = Number(b.dataset.hour);
+    b.classList.toggle("active", Math.abs(h - Number(m.hour)) < 0.15);
+  }
+  for (const b of document.querySelectorAll("#rlSeasonChips .cat-chip")) {
+    b.classList.toggle("active", b.dataset.season === m.season);
+  }
+
+  const glareBadge = $("rlGlareBadge");
+  if (glareBadge) {
+    const lvl = m.glareLevel === "high" ? "high" : (m.glareLevel === "medium" ? "medium" : "low");
+    glareBadge.className = `rl-glare-pill ${lvl}`;
+    const key = lvl === "high" ? "rlGlareHigh" : (lvl === "medium" ? "rlGlareMedium" : "rlGlareLow");
+    glareBadge.textContent = t(key, { pct: Math.round(Number(m.glarePct || 0)) });
+  }
+  if ($("rlMetElevVal")) $("rlMetElevVal").textContent = `${Number(m.elevationDeg || 0).toFixed(1)}°`;
+  if ($("rlMetKelvinVal")) $("rlMetKelvinVal").textContent = `${Math.round(Number(m.kelvin || 5000))} K`;
+  if ($("rlMetDepthVal")) $("rlMetDepthVal").textContent = `${Number(m.penetrationM || 0).toFixed(1)} m`;
+  if ($("rlFootNote")) $("rlFootNote").textContent = t(state.roomLightTab === "daylight" ? "rlFootDaylight" : "rlFootSurfaces");
+  if ($("btnRlReset")) $("btnRlReset").textContent = t(state.roomLightTab === "daylight" ? "rlResetDaylightBtn" : "rlResetBtn");
+}
+
+// ---- AI Design Advisor Popover Controller (POST /api/advisor/recommend + 0-overlap SAT 3D placement + Undo)
+function openAiDesignerPopover() {
+  closeCatalogPopover();
+  closeInRoomPopover();
+  closeRoomLightPopover();
+  closeSummaryModal();
+  closePipelineDrawer();
+  closeQrModal();
+  $("rulerPopover")?.classList.remove("open");
+  $("btnAiDesigner")?.classList.add("active");
+  $("aiDesignerPopover")?.classList.add("open");
+  syncAiDesignerLang();
+}
+
+function closeAiDesignerPopover() {
+  $("aiDesignerPopover")?.classList.remove("open");
+  $("btnAiDesigner")?.classList.remove("active");
+}
+
+function syncAiDesignerLang() {
+  if ($("aiBudgetReadout")) $("aiBudgetReadout").textContent = formatTry(state.aiState.budgetTry);
+  if (state.aiState.result) renderAiResultCard(state.aiState.result);
+  else if ($("aiStatusMsg") && !state.aiState.loading) $("aiStatusMsg").textContent = t("aiReadyHint");
+}
+
+function renderAiResultCard(res) {
+  const card = $("aiResultCard");
+  const badges = $("aiResultBadges");
+  const rat = $("aiResultRationale");
+  const list = $("aiResultItems");
+  const applyBtn = $("btnAiApply");
+  const genBtn = $("btnAiGenerate");
+  if (!card || !res) {
+    if (card) card.classList.remove("show");
+    if (applyBtn) applyBtn.style.display = "none";
+    return;
+  }
+  const items = Array.isArray(res.items) ? res.items : [];
+  card.classList.add("show");
+  const modeLbl = res.mode === "primalabs_llm" ? t("aiModeLlm") : t("aiModeFallback");
+  const totalTxt = formatTry(res.totalTry || items.reduce((s, x) => s + (Number(x.priceTry) || 0), 0));
+  const budgetTxt = formatTry(res.budgetTry || state.aiState.budgetTry);
+  const budgetCls = res.withinBudget !== false ? "ok" : "warn";
+  const budgetLbl = res.withinBudget !== false
+    ? t("aiWithinBudget", { total: totalTxt, budget: budgetTxt })
+    : t("aiOverBudget", { total: totalTxt, budget: budgetTxt });
+  const overlapCount = Number(res.overlapCount ?? 0);
+
+  if (badges) {
+    badges.innerHTML = `
+      <span class="ai-badge accent">${modeLbl}</span>
+      <span class="ai-badge ${overlapCount === 0 ? "ok" : "warn"}">${overlapCount === 0 ? t("aiOverlapZero") : `${overlapCount} overlaps`}</span>
+      <span class="ai-badge ${budgetCls}">${budgetLbl}</span>
+      ${res.cached ? `<span class="ai-badge">${t("aiCachedTag")}</span>` : ""}
+    `;
+  }
+  if (rat) {
+    rat.textContent = (state.lang === "tr" && res.rationaleTr) ? res.rationaleTr : (res.rationale || "");
+  }
+  if (list) {
+    list.innerHTML = "";
+    for (const rec of items) {
+      const skuId = rec.skuId || rec.id;
+      const sku = state.catalog.find((c) => c.id === skuId);
+      const thumb = sku?.thumbnailUrl || "";
+      const reason = (state.lang === "tr" && rec.reasonTr) ? rec.reasonTr : (rec.reason || rec.role || "");
+      const dims = rec.dimsCm
+        ? `${rec.dimsCm.w}×${rec.dimsCm.d} cm`
+        : (sku?.dimensions_m ? `${Math.round(sku.dimensions_m.w * 100)}×${Math.round(sku.dimensions_m.d * 100)} cm` : "");
+      const row = document.createElement("div");
+      row.className = "ai-item-row";
+      row.innerHTML = `
+        <div class="ai-item-thumb">${thumb ? `<img src="${thumb}" alt="${rec.name || sku?.name || skuId}">` : ""}</div>
+        <div style="min-width:0">
+          <div class="ai-item-name">${rec.name || sku?.name || skuId}</div>
+          <div class="ai-item-meta">${rec.brand || sku?.brand || ""}${dims ? ` · ${dims}` : ""}${reason ? ` · ${reason}` : ""}</div>
+        </div>
+        <div class="ai-item-price">${formatTry(rec.priceTry || sku?.priceTry || 0)}</div>
+      `;
+      list.appendChild(row);
+    }
+  }
+  if (applyBtn) applyBtn.style.display = items.length ? "inline-flex" : "none";
+  if (genBtn && !state.aiState.loading) genBtn.textContent = t("aiBtnRegenerate");
+  if ($("aiStatusMsg")) $("aiStatusMsg").textContent = t("aiStatusReady", { count: items.length });
+}
+
+async function requestAiRecommendation(customPayload = null) {
+  if (state.aiState.loading) return null;
+  state.aiState.loading = true;
+  const genBtn = $("btnAiGenerate");
+  const applyBtn = $("btnAiApply");
+  if (genBtn) { genBtn.disabled = true; genBtn.textContent = t("aiBtnGenerating"); }
+  if (applyBtn) applyBtn.disabled = true;
+
+  const payload = customPayload || {
+    purpose: state.aiState.purpose,
+    style: state.aiState.style === "any" ? "Any" : state.aiState.style,
+    budgetTry: state.aiState.budgetTry,
+    brands: [...state.aiState.brands],
+    notes: ($("aiNoteInput")?.value || "").trim(),
+    lang: state.lang,
+    scanId: SCAN_ID,
+  };
+
+  try {
+    const resp = await fetch("/api/advisor/recommend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data?.ok) {
+      throw new Error(data?.error || `HTTP ${resp.status}`);
+    }
+    state.aiState.result = data;
+    renderAiResultCard(data);
+    return data;
+  } catch (err) {
+    if ($("aiStatusMsg")) $("aiStatusMsg").textContent = t("aiStatusError", { err: err.message });
+    showToast(t("aiStatusError", { err: err.message }), 3200);
+    return null;
+  } finally {
+    state.aiState.loading = false;
+    if (genBtn) {
+      genBtn.disabled = false;
+      genBtn.textContent = t(state.aiState.result ? "aiBtnRegenerate" : "aiBtnGenerate");
+    }
+    if (applyBtn) applyBtn.disabled = false;
+  }
+}
+
+async function applyAiRecommendation(planData = null, { focusCam = true, closePopover = true } = {}) {
+  const plan = planData || state.aiState.result;
+  const recs = Array.isArray(plan?.items) ? plan.items : [];
+  if (!recs.length) return [];
+
+  if (!state.catalog.length) await loadCatalog(true);
+  const runId = ++state.presetRunId;
+  pushUndoSnapshot("ai_advisor");
+
+  const applyBtn = $("btnAiApply");
+  if (applyBtn) { applyBtn.disabled = true; applyBtn.textContent = t("aiBtnApplying"); }
+
+  try {
+    for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true, false);
+    state.roomCleared = true;
+    state.activePresetId = "ai_custom";
+    refreshSlotVisibility();
+    state.extraPropsGroup.visible = true;
+    for (const a of state.sceneAssets) {
+      if (a.kind === "plant") { a.hidden = false; a.group.visible = true; }
+    }
+
+    const placed = [];
+    for (const rec of recs) {
+      const skuId = rec.skuId || rec.id;
+      const sku = state.catalog.find((c) => c.id === skuId);
+      if (!sku) continue;
+      const px = Number(rec.pos?.x ?? rec.x);
+      const pz = Number(rec.pos?.z ?? rec.z);
+      const pyaw = Number(rec.yaw ?? 0);
+      const hasCoords = Number.isFinite(px) && Number.isFinite(pz);
+      const pl = await placeCatalogItem(sku, {
+        slotIndex: null,
+        overridePos: hasCoords ? new THREE.Vector3(px, state.floorY, pz) : null,
+        overrideYaw: Number.isFinite(pyaw) ? pyaw : 0,
+        overrideVariantId: rec.variantId || null,
+        silent: true,
+        recordUndo: false,
+        expectedPresetRunId: runId,
+      });
+      if (state.presetRunId !== runId) return [];
+      if (pl) placed.push(pl);
+    }
+
+    if (placed[0]) selectPlaced(placed[0].uid);
+    updatePlacedHud();
+    renderCatalogList();
+    if (focusCam) {
+      if (plan.layoutMacro === "keynote_panel") focusKeynoteAudienceView();
+      else focusLoungeHero();
+    }
+    if (closePopover) closeAiDesignerPopover();
+    const totalTry = getRoomTotalTry();
+    showToast(t("toastAiApplied", { count: placed.length, total: formatTry(totalTry) }), 3200);
+    return placed;
+  } finally {
+    if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = t("aiBtnApply"); }
+  }
 }
 
 function renderSlotPanel() {
@@ -3730,7 +4225,7 @@ function renderCatalogList() {
       : `<svg class="icon" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 11h20v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/><path d="M5 18v2M19 18v2"/></svg>`;
 
     const swatchesHtml = item.variants?.length > 1
-      ? `<div class="mc-sw-pill">${item.variants.map((v) => `<button type="button" class="swatch-dot ${v.id === activeVar?.id ? "active" : ""}" data-vid="${v.id}" style="background:${v.hex || "#888"}" title="${v.label} (60 FPS)" aria-label="${v.label}"></button>`).join("")}</div>`
+      ? `<div class="mc-sw-pill">${item.variants.map((v) => { const vl = getVariantLabel(v); return `<button type="button" class="swatch-dot ${v.id === activeVar?.id ? "active" : ""}" data-vid="${v.id}" style="background:${v.hex || v.swatch || "#888"}" title="${vl} (60 FPS)" aria-label="${vl}"></button>`; }).join("")}</div>`
       : "";
 
     div.innerHTML = `
@@ -4402,6 +4897,12 @@ window.addEventListener("keydown", (e) => {
     showToast(t(state.presetsVisible ? "toastPresetsShown" : "toastPresetsHidden"), 1800);
     return;
   }
+  if (e.shiftKey && (e.key === "Q" || e.key === "q")) {
+    e.preventDefault();
+    setQrVisible(!state.qrVisible);
+    showToast(t(state.qrVisible ? "toastQrShown" : "toastQrHidden"), 1800);
+    return;
+  }
   state.walkKeys.add(e.code);
   if (e.key === "Escape") {
     closeSummaryModal();
@@ -4409,9 +4910,11 @@ window.addEventListener("keydown", (e) => {
     closeQrModal();
     closeCatalogPopover();
     closeInRoomPopover();
+    closeRoomLightPopover();
+    closeAiDesignerPopover();
     $("rulerPopover")?.classList.remove("open");
     deselectAll();
-  } else if ((e.key === "q" || e.key === "Q") && getActiveEntity()) {
+  } else if (!e.shiftKey && (e.key === "q" || e.key === "Q") && getActiveEntity()) {
     rotateActiveEntity(-15);
   } else if ((e.key === "e" || e.key === "E") && getActiveEntity()) {
     rotateActiveEntity(15);
@@ -4473,6 +4976,7 @@ $("btnFocusSofa")?.addEventListener("click", () => {
     return;
   }
   if (state.activePresetId === "keynote_panel") focusKeynoteAudienceView();
+  else if (state.activePresetId === "networking") focusNetworkingView();
   else focusLoungeHero();
 });
 $("btnMudoSet")?.addEventListener("click", async () => {
@@ -4488,8 +4992,102 @@ $("btnRuler")?.addEventListener("click", (e) => {
   e.stopPropagation();
   closeCatalogPopover();
   closeInRoomPopover();
+  closeRoomLightPopover();
+  closeAiDesignerPopover();
   $("rulerPopover")?.classList.toggle("open");
 });
+
+// Room & Light Popover Controls (Surfaces + Simulated Istanbul Daylight)
+$("btnRoomLight")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if ($("roomLightPopover")?.classList.contains("open")) closeRoomLightPopover();
+  else openRoomLightPopover();
+});
+$("btnCloseRoomLight")?.addEventListener("click", () => closeRoomLightPopover());
+$("tabRlSurfaces")?.addEventListener("click", () => setRoomLightTab("surfaces"));
+$("tabRlDaylight")?.addEventListener("click", () => setRoomLightTab("daylight"));
+$("rlCurtainSlider")?.addEventListener("input", (e) => {
+  const pct = Number(e.target.value);
+  state.surfacesCtrl?.setCurtainClosure(pct);
+  if ($("rlCurtainPct")) $("rlCurtainPct").textContent = `${Math.round(pct)}%`;
+});
+$("chkDaylightEnabled")?.addEventListener("change", (e) => {
+  const on = !!e.target.checked;
+  state.daylightCtrl?.setEnabled(on);
+  updateDaylightReadout();
+  const m = state.daylightCtrl?.getMetrics();
+  showToast(on ? t("toastDaylightOn", { time: m?.hourFormatted || "15:15" }) : t("toastDaylightOff"), 2400);
+});
+$("rlTimeSlider")?.addEventListener("input", (e) => {
+  state.daylightCtrl?.setHour(Number(e.target.value));
+  updateDaylightReadout();
+});
+$("rlTimePresets")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".cat-chip");
+  if (!b || b.dataset.hour == null) return;
+  if (!state.daylightCtrl?.getMetrics()?.enabled) state.daylightCtrl?.setEnabled(true);
+  state.daylightCtrl?.setHour(Number(b.dataset.hour));
+  updateDaylightReadout();
+});
+$("rlSeasonChips")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".cat-chip");
+  if (!b || !b.dataset.season) return;
+  state.daylightCtrl?.setSeason(b.dataset.season);
+  updateDaylightReadout();
+});
+$("btnRlReset")?.addEventListener("click", () => {
+  if (state.roomLightTab === "daylight") {
+    state.daylightCtrl?.setEnabled(false);
+    updateDaylightReadout();
+    showToast(t("toastDaylightOff"), 2200);
+  } else {
+    state.surfacesCtrl?.resetAll();
+    renderRoomLightSurfaceChips();
+    showToast(t("toastSurfacesReset"), 2200);
+  }
+});
+
+// AI Design Advisor Popover Controls
+$("btnAiDesigner")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if ($("aiDesignerPopover")?.classList.contains("open")) closeAiDesignerPopover();
+  else openAiDesignerPopover();
+});
+$("btnCloseAiDesigner")?.addEventListener("click", () => closeAiDesignerPopover());
+$("aiPurposeChips")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".ai-chip");
+  if (!b || !b.dataset.purpose) return;
+  state.aiState.purpose = b.dataset.purpose;
+  for (const el of $("aiPurposeChips").querySelectorAll(".ai-chip")) el.classList.toggle("active", el === b);
+});
+$("aiStyleChips")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".ai-chip");
+  if (!b || !b.dataset.style) return;
+  state.aiState.style = b.dataset.style;
+  for (const el of $("aiStyleChips").querySelectorAll(".ai-chip")) el.classList.toggle("active", el === b);
+});
+$("aiBudgetSlider")?.addEventListener("input", (e) => {
+  state.aiState.budgetTry = Number(e.target.value) || 150000;
+  if ($("aiBudgetReadout")) $("aiBudgetReadout").textContent = formatTry(state.aiState.budgetTry);
+});
+$("aiBrandChips")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".ai-chip");
+  if (!b || !b.dataset.brand) return;
+  const brand = b.dataset.brand;
+  if (brand === "all") {
+    state.aiState.brands.clear();
+  } else {
+    if (state.aiState.brands.has(brand)) state.aiState.brands.delete(brand);
+    else state.aiState.brands.add(brand);
+  }
+  const allEmpty = state.aiState.brands.size === 0;
+  for (const el of $("aiBrandChips").querySelectorAll(".ai-chip")) {
+    const br = el.dataset.brand;
+    el.classList.toggle("active", br === "all" ? allEmpty : state.aiState.brands.has(br));
+  }
+});
+$("btnAiGenerate")?.addEventListener("click", () => requestAiRecommendation());
+$("btnAiApply")?.addEventListener("click", () => applyAiRecommendation());
 $("chkMeasItem")?.addEventListener("change", (e) => setMeasureOpt("itemDims", e.target.checked));
 $("chkMeasSpace")?.addEventListener("change", (e) => setMeasureOpt("spacing", e.target.checked));
 $("chkMeasWalls")?.addEventListener("change", (e) => setMeasureOpt("roomWalls", e.target.checked));
@@ -4694,6 +5292,8 @@ function ensureLiveHostConnected() {
 async function openQrModal() {
   closeSummaryModal();
   closePipelineDrawer();
+  closeRoomLightPopover();
+  closeAiDesignerPopover();
   // Ensure there are live multi-brand pieces on stage for audience phones to move immediately!
   if (!state.placedItems.length) {
     await applyEventPreset("vip_lounge", { focusCam: true });
@@ -4835,6 +5435,7 @@ function animate(now) {
 async function boot() {
   onResize();
   syncPresetsVisibility();
+  syncQrVisibility();
   applyLanguage(state.lang, false);
   const [room, meta, manifest] = await Promise.all([
     fetch(`${SCAN_BASE}/room.json`).then((r) => {
@@ -4853,6 +5454,57 @@ async function boot() {
   buildRoom(room, manifest);
   renderCompareFrameButtons();
   await loadTwinZones();
+  const rawSurfaces = createSurfacesController({
+    THREE,
+    scene,
+    room: state.room,
+    shellGroup: state.twinZonesGroup,
+    floorY: state.floorY,
+    baseUrl: "/surfaces",
+  });
+  state.surfacesCtrl = new Proxy(rawSurfaces, {
+    get(target, prop) {
+      const val = target[prop];
+      if (typeof val === "function" && ["setFloor", "setWall", "setRug", "setRugSize", "setRugPosition", "setCurtain", "resetAll"].includes(prop)) {
+        return (...args) => {
+          const out = val.apply(target, args);
+          renderRoomLightSurfaceChips();
+          return out;
+        };
+      }
+      if (prop === "setCurtainClosure" && typeof val === "function") {
+        return (...args) => {
+          const out = val.apply(target, args);
+          const pct = Math.round(Number(target.getState()?.curtainClosure ?? args[0] ?? 35));
+          if ($("rlCurtainSlider")) $("rlCurtainSlider").value = String(pct);
+          if ($("rlCurtainPct")) $("rlCurtainPct").textContent = `${pct}%`;
+          return out;
+        };
+      }
+      return val;
+    },
+  });
+  const rawDaylight = createDaylightController({
+    THREE,
+    scene,
+    renderer,
+    room: state.room,
+    floorY: state.floorY,
+    existingLights: [state.twinLightsGroup, state.defaultLightsGroup],
+  });
+  state.daylightCtrl = new Proxy(rawDaylight, {
+    get(target, prop) {
+      const val = target[prop];
+      if (typeof val === "function" && ["setEnabled", "setHour", "setSeason"].includes(prop)) {
+        return (...args) => {
+          const out = val.apply(target, args);
+          updateDaylightReadout();
+          return out;
+        };
+      }
+      return val;
+    },
+  });
   await Promise.all([loadCatalog(true), loadExtractedObjects()]);
   applyLanguage(state.lang, false);
   updateCoverageBadge();
@@ -4901,6 +5553,7 @@ async function boot() {
     setLanguage,
     getLang: () => state.lang,
     setPresetsVisible,
+    setQrVisible,
     setSurfaceMode,
     setCamMode,
     setCompareSplit,
@@ -4940,7 +5593,19 @@ async function boot() {
     closePipelineDrawer,
     openQrModal,
     closeQrModal,
+    openRoomLightPopover,
+    closeRoomLightPopover,
+    setRoomLightTab,
+    openAiDesignerPopover,
+    closeAiDesignerPopover,
+    requestAiRecommendation,
+    applyAiRecommendation,
+    getDoorwayReport,
+    surfaces: state.surfacesCtrl,
+    daylight: state.daylightCtrl,
     focusKeynoteAudienceView,
+    focusNetworkingView,
+    switchPlacedVariant,
     liveSync,
     saveRoomPlanPng,
     ready: true,

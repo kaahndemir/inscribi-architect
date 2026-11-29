@@ -1,0 +1,54 @@
+{
+  "textures": [
+    {
+      "name": "floor_oak_herringbone",
+      "seamEdgeL1Rgb": 10.55,
+      "resolution": 512
+    },
+    {
+      "name": "floor_travertine",
+      "seamEdgeL1Rgb": 0.0,
+      "resolution": 512
+    },
+    {
+      "name": "floor_micro_cement",
+      "seamEdgeL1Rgb": 0.18,
+      "resolution": 512
+    },
+    {
+      "name": "floor_ceramic_tile",
+      "seamEdgeL1Rgb": 0.0,
+      "resolution": 512
+    },
+    {
+      "name": "wall_wood_slat",
+      "seamEdgeL1Rgb": 0.05,
+      "resolution": 512
+    },
+    {
+      "name": "wall_terracotta_mineral",
+      "seamEdgeL1Rgb": 0.14,
+      "resolution": 512
+    },
+    {
+      "name": "wall_limestone_tile",
+      "seamEdgeL1Rgb": 0.04,
+      "resolution": 512
+    },
+    {
+      "name": "rug_anatolian_kilim",
+      "seamEdgeL1Rgb": 0.11,
+      "resolution": 512
+    },
+    {
+      "name": "rug_berber_cream",
+      "seamEdgeL1Rgb": 1.02,
+      "resolution": 512
+    },
+    {
+      "name": "rug_charcoal_weave",
+      "seamEdgeL1Rgb": 0.0,
+      "resolution": 512
+    }
+  ]
+}

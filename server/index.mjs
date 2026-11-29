@@ -6,6 +6,7 @@ import QRCode from "qrcode";
 import fs from "node:fs";
 import path from "node:path";
 import { DATA_DIR, DIST_DIR } from "./paths.mjs";
+import { registerAdvisorRoutes } from "./advisor.mjs";
 
 const SCANS_DIR = path.join(DATA_DIR, "scans");
 const CATALOG_DIR = path.join(DATA_DIR, "catalog");
@@ -119,6 +120,8 @@ app.post("/api/live/:roomId/cmd", (req, res) => {
 app.get("/api/ping", (req, res) => {
   res.json({ ok: true, app: "Inscribi Architect", at: new Date().toISOString() });
 });
+
+registerAdvisorRoutes(app);
 
 app.get("/api/scans", (_req, res) => {
   const list = fs

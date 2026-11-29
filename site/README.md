@@ -12,11 +12,11 @@ Deploy: serve this folder as static files (e.g. Coolify static site at `https://
 ## Page structure
 
 1. **Hero + Try Free Bridge**: "Try every brand in your own room", brand strip (Mudo · Vivense · Tepe Home · Kelebek), primary **Try Free / Ücretsiz Dene** modal bridging to the pre-scanned Bilişim Vadisi Main Stage (`187.3 m² · 1:1`) live 3D studio (`https://studio.inscribi.com/?lang=<lang>`).
-2. **Two sides**: Shoppers (free, multi-brand 1:1 room try-on, live TRY price comparison, buy straight from each brand) and Furniture Brands (white-glove 1:1 3D onboarding from existing photos, direct store checkout, fewer returns).
-3. **Shop every brand**: Your Room Summary with estimated room total, store subtotals, centimeter fit badges, and direct per-brand product links.
-4. **How it works**: LiDAR smartphone scan → cross-brand price/style filtering & centimeter fit check → mobile 3D studio & Live QR 2D remote collaboration.
-5. **Interactive 3D catalog**: Filterable by brand and category, sortable by live TRY store price, with 360° `<model-viewer>` inspection, instant fabric swatches, and direct store checkout links.
-6. **For furniture brands & Roadmap**: White-glove B2B value proposition and 3-stage roadmap (Today: LiDAR scan + web-first 3D studio → Next: step-by-step AI design advisor → Then: unified iOS app & whole-home categories).
+2. **Two sides**: Shoppers (free, multi-brand 1:1 room try-on, 4-brand fabric swaps, Room & Light surfaces/daylight, AI layouts, 80 cm doorway check, live TRY price comparison, buy straight from each brand) and Furniture Brands (white-glove 1:1 3D onboarding from existing photos, direct store checkout, fewer returns).
+3. **Shop every brand**: Your Room Summary with estimated room total, store subtotals, passive Doorway Delivery Fit badges (`80 cm` home door + scanned venue doors), centimeter fit badges, and direct per-brand product links.
+4. **How it works**: LiDAR smartphone scan → 35 products across 4 brands, 4-brand 60 FPS fabric swaps & centimeter/doorway checks → AI Design Advisor + Room & Light (floors/walls/rugs/curtains + simulated daylight) + Mobile 3D Touch studio.
+5. **Interactive 3D catalog**: Filterable by brand and category, sortable by live TRY store price, with 360° `<model-viewer>` inspection, instant fabric swatches across all 4 flagship brands, and direct store checkout links.
+6. **For furniture brands & Roadmap**: White-glove B2B value proposition and 3-stage roadmap (Today: 1:1 3D studio + Room & Light + AI advisor → Next: multi-room pipeline & full retailer catalogs → Then: unified iOS app & built-in renovation categories).
 
 ## Files
 

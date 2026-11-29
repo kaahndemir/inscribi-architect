@@ -94,7 +94,48 @@
     "requestId": "01a223aa-678c-7333-ba8a-890870187bb6",
     "generationSec": 230.6,
     "triangles": 30000,
-    "costUsd": 0.348
+    "costUsd": 0.348,
+    "variants": [
+      {
+        "id": "cream",
+        "label": "Cream Woven",
+        "labelTr": "Krem dokuma",
+        "hex": "#dfd3c2",
+        "glbUrl": "/catalog/models/vivense_masse_corner_sofa.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45174/llB7xR-3Fxtq-HiD7BvHS_game.glb",
+        "thumbnailUrl": "/catalog/images/vivense_masse_corner_sofa.jpg",
+        "requestId": "01a223aa-678c-7333-ba8a-890870187bb6",
+        "generationSec": 230.6,
+        "costUsd": 0.348,
+        "default": true
+      },
+      {
+        "id": "warm_camel",
+        "label": "Warm Camel Linen",
+        "labelTr": "Sıcak karamel keten",
+        "hex": "#b58954",
+        "glbUrl": "/catalog/models/vivense_masse_corner_sofa_warm_camel.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45c45/PxxmIgmnj5ZhhzQl3LeNF_game.glb",
+        "thumbnailUrl": "/catalog/images/vivense_masse_corner_sofa_warm_camel.jpg",
+        "recolorRequestId": "01a2254f-b39e-7593-81dd-36d68034caf2",
+        "requestId": "01a22550-f148-7ea0-a874-695dd7e68bb2",
+        "generationSec": 226.5,
+        "costUsd": 0.348
+      },
+      {
+        "id": "deep_forest",
+        "label": "Deep Forest Velvet",
+        "labelTr": "Koyu orman kadife",
+        "hex": "#284a3c",
+        "glbUrl": "/catalog/models/vivense_masse_corner_sofa_deep_forest.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45c3f/C6KnzmrAr6utDapUxZODA_game.glb",
+        "thumbnailUrl": "/catalog/images/vivense_masse_corner_sofa_deep_forest.jpg",
+        "recolorRequestId": "01a2254f-b39e-7ef1-ba67-5d9218b29ae1",
+        "requestId": "01a22550-f14b-77e0-b6cb-4f653ab4ebfe",
+        "generationSec": 170.1,
+        "costUsd": 0.348
+      }
+    ]
   },
   {
     "id": "kelebek_tune_armchair",
@@ -123,7 +164,48 @@
     "requestId": "01a223aa-6ca0-79b2-bdb7-df95a1e537fc",
     "generationSec": 292.3,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "variants": [
+      {
+        "id": "burnt_orange",
+        "label": "Burnt Orange Weave",
+        "labelTr": "Yanık turuncu dokuma",
+        "hex": "#c85d24",
+        "glbUrl": "/catalog/models/kelebek_tune_armchair.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4517b/K3A05Xk2zkhkgrzbRGyKC_game.glb",
+        "thumbnailUrl": "/catalog/images/kelebek_tune_armchair.jpg",
+        "requestId": "01a223aa-6ca0-79b2-bdb7-df95a1e537fc",
+        "generationSec": 292.3,
+        "costUsd": 0.3,
+        "default": true
+      },
+      {
+        "id": "sage_olive",
+        "label": "Sage Olive Boucle",
+        "labelTr": "Adaçayı bukle",
+        "hex": "#7a8a66",
+        "glbUrl": "/catalog/models/kelebek_tune_armchair_sage_olive.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45c47/y8iIrm9MJL-DfYUXL0Afr_game.glb",
+        "thumbnailUrl": "/catalog/images/kelebek_tune_armchair_sage_olive.jpg",
+        "recolorRequestId": "01a2254f-b3a8-7a33-b547-c52c2fa828de",
+        "requestId": "01a22550-f157-7052-88ba-40a679d7fdaa",
+        "generationSec": 243.4,
+        "costUsd": 0.348
+      },
+      {
+        "id": "cognac_velvet",
+        "label": "Warm Cognac Velvet",
+        "labelTr": "Sıcak konyak kadife",
+        "hex": "#8c5628",
+        "glbUrl": "/catalog/models/kelebek_tune_armchair_cognac_velvet.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45c6d/kVUgiCSTEjEp0eXCWYzXc_game.glb",
+        "thumbnailUrl": "/catalog/images/kelebek_tune_armchair_cognac_velvet.jpg",
+        "recolorRequestId": "01a22556-1ed3-70e2-9bbb-a6da2dabaad9",
+        "requestId": "01a22557-078c-7091-80ca-3bd263c507c3",
+        "generationSec": 231.3,
+        "costUsd": 0.348
+      }
+    ]
   },
   {
     "id": "tepehome_carmen_table",
@@ -271,7 +353,48 @@
     "generationSec": 87.2,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 97455
+    "listPriceTry": 97455,
+    "variants": [
+      {
+        "id": "ivory_linen",
+        "label": "Ivory Linen",
+        "labelTr": "Fildişi keten",
+        "hex": "#ded8ce",
+        "glbUrl": "/catalog/models/tepehome_edmond_sofa.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab4560e/IRucyg-rodUFRIhnGX1NK_game.glb",
+        "thumbnailUrl": "/catalog/images/tepehome_edmond_sofa.jpg",
+        "requestId": "01a22460-3c7c-74e2-89f8-28d02d085a89",
+        "generationSec": 87.2,
+        "costUsd": 0.3,
+        "default": true
+      },
+      {
+        "id": "terracotta_boucle",
+        "label": "Terracotta Boucle",
+        "labelTr": "Terrakota bukle",
+        "hex": "#a8523b",
+        "glbUrl": "/catalog/models/tepehome_edmond_sofa_terracotta_boucle.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45c47/HzE09-3jR4RQmspi9bAmC_game.glb",
+        "thumbnailUrl": "/catalog/images/tepehome_edmond_sofa_terracotta_boucle.jpg",
+        "recolorRequestId": "01a2254f-b3ad-7462-89ee-7ced2f26db59",
+        "requestId": "01a22550-f15c-7e62-83c6-3cfc8db81cb9",
+        "generationSec": 242.7,
+        "costUsd": 0.348
+      },
+      {
+        "id": "slate_charcoal",
+        "label": "Slate Charcoal Linen",
+        "labelTr": "Antrasit keten",
+        "hex": "#5d646e",
+        "glbUrl": "/catalog/models/tepehome_edmond_sofa_slate_charcoal.glb",
+        "cdnGlbUrl": "https://v3b.fal.media/files/b/0ab45c37/sdLUp0AF-QnLc1qndkGkk_game.glb",
+        "thumbnailUrl": "/catalog/images/tepehome_edmond_sofa_slate_charcoal.jpg",
+        "recolorRequestId": "01a2254f-b3ad-7202-9415-afa755fd7254",
+        "requestId": "01a22550-f143-78a3-8b93-21f1ff4249a9",
+        "generationSec": 83.8,
+        "costUsd": 0.348
+      }
+    ]
   },
   {
     "id": "kelebek_noven_sofa",
