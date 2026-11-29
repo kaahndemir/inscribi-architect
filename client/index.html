@@ -613,7 +613,7 @@
     .mc-style-tag {
       position: absolute;
       top: 5px;
-      left: 5px;
+      right: 5px;
       font: 600 9.5px/1 var(--sans);
       padding: 3px 6px;
       border-radius: 5px;
@@ -621,6 +621,70 @@
       color: var(--ink-2);
       border: 1px solid var(--border);
     }
+    .mc-brand-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.97);
+      border: 1px solid rgba(27, 26, 24, 0.09);
+      box-shadow: 0 2px 6px rgba(27, 26, 24, 0.08);
+      max-width: 78px;
+      height: 20px;
+    }
+    .brand-lg { display: inline-block; width: auto; height: 12px; vertical-align: middle; flex: none; object-fit: contain; }
+    .brand-lg.lg-mudo { height: 11px; }
+    .brand-lg.lg-vivense { height: 9.5px; }
+    .brand-lg.lg-tepe { height: 12.5px; }
+    .brand-lg.lg-kelebek { height: 12.5px; }
+    .cat-brand-strip {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-brand-strip::-webkit-scrollbar { display: none; }
+    .cat-brand-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex: none;
+    }
+    .brand-pill-btn {
+      flex: none;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper-solid);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 120ms, background 120ms, box-shadow 120ms;
+    }
+    .brand-pill-btn:hover { border-color: var(--border-strong); background: var(--well); }
+    .brand-pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .brand-pill-cnt {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .brand-pill-btn.active .brand-pill-cnt { color: var(--accent); }
     .mc-sw-pill {
       position: absolute;
       bottom: 5px;
@@ -633,17 +697,246 @@
       border: 1px solid var(--border);
     }
     .mc-sw-pill .swatch-dot { width: 12px; height: 12px; }
-    .mc-body { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; min-width: 0; }
-    .mc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .mc-body { display: flex; flex-direction: column; gap: 3px; padding: 0 2px; min-width: 0; }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .mc-brand { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
     .mc-price-wrap { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-    .mc-price { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .mc-price { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
     .mc-list-price { font-family: var(--mono); font-size: 9.5px; color: var(--dim); text-decoration: line-through; }
+    .mc-shop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font: 600 10px/1 var(--sans);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(181, 77, 43, 0.22);
+      border-radius: 999px;
+      padding: 3px 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex: none;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .mc-shop-link:hover { background: var(--accent); color: #fffdf9; border-color: var(--accent); }
     .mc-name { font-weight: 600; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mc-dim { font-family: var(--mono); font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mc-btns { display: flex; gap: 5px; margin-top: 2px; }
     .mc-btns .act-replace { flex: 1; height: 27px; font-size: 11px; padding: 0 8px; }
     .mc-btns .act-free { flex: none; width: 28px; height: 27px; padding: 0; font-size: 13px; font-weight: 600; }
+
+    /* UNIFIED CUSTOM DROPDOWN (Zero native OS select appearance) */
+    .csel-native {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      pointer-events: none !important;
+    }
+    .csel {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+    }
+    .csel-trigger {
+      height: 28px;
+      padding: 0 9px 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--ink-2);
+      font: 500 11px/1 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 185px;
+      transition: border-color 120ms, background 120ms, color 120ms;
+    }
+    .csel-trigger:hover { border-color: var(--border-strong); background: var(--paper-solid); color: var(--ink); }
+    .csel.open .csel-trigger { border-color: var(--accent); background: var(--paper-solid); color: var(--ink); }
+    .csel-trigger-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .csel-chev { width: 12px; height: 12px; flex: none; stroke: currentColor; stroke-width: 1.7; fill: none; transition: transform 140ms ease; opacity: 0.72; }
+    .csel.open .csel-chev { transform: rotate(180deg); opacity: 1; color: var(--accent); }
+    .csel.csel-preset .csel-trigger {
+      height: 26px;
+      border-color: transparent;
+      background: transparent;
+      padding: 0 6px 0 4px;
+      font: 500 12px/1 var(--sans);
+      color: var(--muted);
+      max-width: 215px;
+    }
+    .csel.csel-preset .csel-trigger:hover,
+    .csel.csel-preset.open .csel-trigger {
+      color: var(--ink);
+      background: var(--well);
+      border-color: var(--border);
+    }
+    .csel-menu {
+      position: fixed;
+      z-index: 120;
+      min-width: 168px;
+      max-width: min(260px, calc(100vw - 20px));
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--paper-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 34px rgba(27, 26, 24, 0.16), 0 2px 8px rgba(27, 26, 24, 0.08);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .csel-menu.open { display: flex; }
+    .csel-opt {
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font: 500 12px/1.2 var(--sans);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 100ms, color 100ms;
+    }
+    .csel-opt:hover, .csel-opt:focus-visible { background: var(--well); color: var(--ink); outline: none; }
+    .csel-opt.selected { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .csel-opt-main { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .csel-check { width: 13px; height: 13px; flex: none; stroke: var(--accent); stroke-width: 2; fill: none; opacity: 0; }
+    .csel-opt.selected .csel-check { opacity: 1; }
+
+    /* FIRST-VISIT PLATFORM CLARITY BANNER (Compact, non-blocking, auto-dismiss) */
+    .welcome-banner {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(620px, calc(100vw - 24px));
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      z-index: 28;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .welcome-banner.show { display: flex; }
+    .welcome-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .welcome-title { font-weight: 650; font-size: 13px; color: var(--ink); line-height: 1.25; }
+    .welcome-sub { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+    .welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .welcome-logos {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--well);
+      border: 1px solid var(--border);
+    }
+    .welcome-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* MOBILE MINECRAFT-STYLE WALK JOYSTICK */
+    .mobile-joystick {
+      position: absolute;
+      left: 14px;
+      bottom: calc(64px + env(safe-area-inset-bottom));
+      z-index: 27;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: bottom 160ms ease;
+    }
+    body.mobile-joy-visible .mobile-joystick { display: flex; }
+    body.mobile-joy-visible.mobile-float-open .mobile-joystick {
+      bottom: calc(210px + env(safe-area-inset-bottom));
+    }
+    .joy-ring {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1.5px solid rgba(27, 26, 24, 0.22);
+      box-shadow: 0 8px 22px rgba(27, 26, 24, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .joy-ring.active {
+      border-color: var(--accent);
+      background: rgba(255, 253, 249, 0.90);
+      box-shadow: 0 0 0 3px rgba(181, 77, 43, 0.14), 0 8px 22px rgba(27, 26, 24, 0.16);
+    }
+    .joy-dir {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-right: 1.6px solid rgba(27, 26, 24, 0.36);
+      border-top: 1.6px solid rgba(27, 26, 24, 0.36);
+      pointer-events: none;
+    }
+    .joy-n { top: 10px; left: 50%; transform: translateX(-50%) rotate(-45deg); }
+    .joy-s { bottom: 10px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+    .joy-e { right: 10px; top: 50%; transform: translateY(-50%) rotate(45deg); }
+    .joy-w { left: 10px; top: 50%; transform: translateY(-50%) rotate(-135deg); }
+    .joy-knob {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid #fffdf9;
+      box-shadow: 0 4px 12px rgba(27, 26, 24, 0.28);
+      transform: translate3d(0, 0, 0);
+      pointer-events: none;
+      transition: background 100ms;
+    }
+    .joy-ring.active .joy-knob { background: var(--accent); }
+    .joy-label {
+      font: 600 10px/1 var(--mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px;
+      pointer-events: none;
+    }
+
+    /* FLOATING BAR BUY BUTTON & BRAND LOGO */
+    .float-brand-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .float-buy-btn {
+      display: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .float-buy-btn.show { display: inline-flex; }
+    .sum-platform-chip { display: inline-flex; align-items: center; gap: 6px; }
+    .sum-brand-inline { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
 
     .cat-pop-foot {
       flex: none;
@@ -1522,8 +1815,18 @@
         padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
       }
       .cat-pop-sub { display: none; }
-      .cat-search { width: 100%; flex: 1 1 110px; height: 34px; }
-      .cat-sort { height: 34px; }
+      .cat-tools-right { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+      .cat-tools-right .csel { flex: 1 1 calc(50% - 3px); min-width: 0; }
+      .cat-tools-right .csel-trigger { width: 100%; max-width: none; height: 34px; font-size: 11.5px; }
+      .cat-search { width: 100%; flex: 1 1 100%; height: 34px; order: -1; }
+      .cat-sort { height: 34px; font-size: 11.5px; }
+      .csel.csel-preset .csel-trigger { height: 24px; font-size: 10.5px; max-width: 82px; }
+      .welcome-banner { top: 52px; left: 10px; right: 10px; width: auto; transform: none; padding: 9px 11px; gap: 7px; }
+      .welcome-title { font-size: 12px; }
+      .welcome-sub { font-size: 10.5px; }
+      .welcome-logos { gap: 8px; padding: 3px 8px; }
+      .welcome-actions .btn { height: 30px; font-size: 11px; padding: 0 10px; }
+      .float-buy-btn { flex: 0 0 auto !important; padding: 0 9px !important; }
       .cat-chip, .filter-chip { height: 30px; padding: 0 11px; font-size: 11.5px; }
       .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .mc-btns .act-replace, .mc-btns .act-free { height: 36px; font-size: 11.5px; }
@@ -1576,7 +1879,10 @@
     <div class="floating-item-bar" id="floatingItemBar" role="toolbar" aria-label="Selected furniture actions">
       <div class="float-row">
         <div class="float-info">
-          <span class="float-name" id="floatItemName">Selected Item</span>
+          <div class="float-brand-wrap">
+            <span id="floatBrandLogo"></span>
+            <span class="float-name" id="floatItemName">Selected Item</span>
+          </div>
           <span class="float-meta" id="floatItemMeta">215×100×H90 cm · 0°</span>
         </div>
         <span class="float-fit ok" id="floatFitChip">1:1 cm</span>
@@ -1585,6 +1891,7 @@
           <button class="btn" id="floatRotP15" data-i18n-title="rotP15Title" title="Rotate +15° (E)">+15°</button>
           <button class="btn" id="floatRotP90" data-i18n-title="rotP90Title" title="Rotate +90° (R)">+90°</button>
           <button class="btn" id="floatDuplicate" data-i18n="btnCopy" data-i18n-title="btnCopyTitle" title="Duplicate 1:1 piece">Copy</button>
+          <a class="btn btn-accent float-buy-btn" id="floatBuyLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="floatBuyBtn">Buy ↗</a>
           <button class="btn" id="floatResetPose" data-i18n="btnReset" data-i18n-title="btnResetTitle" title="Reset to original LiDAR scan pose" style="display:none">Reset</button>
           <button class="btn btn-ghost btn-danger" id="floatRemove" data-i18n-title="btnRemoveTitle" title="Remove item (Del)" aria-label="Remove item">
             <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
@@ -1596,6 +1903,43 @@
         <span class="float-swatch-title"><span data-i18n="finishLabel">Finish (60 FPS):</span> <strong id="floatSwatchLabel" style="color:var(--ink)"></strong></span>
         <div class="swatch-row" id="floatSwatchRow"></div>
       </div>
+    </div>
+
+    <!-- FIRST-VISIT PLATFORM CLARITY STRIP (Akakçe/Epey-style multi-brand try & buy framing) -->
+    <aside class="welcome-banner" id="welcomeBanner" aria-label="Platform overview">
+      <div class="welcome-top">
+        <div style="min-width:0">
+          <div class="welcome-title" data-i18n="welcomeTitle">Compare &amp; place real furniture in your 1:1 room</div>
+          <div class="welcome-sub" data-i18n="welcomeSub">35 live-priced pieces across 4 stores · Verified cm fit &amp; 80 cm door check · Direct retailer links</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;flex:none" id="btnDismissWelcome" data-i18n-title="welcomeDismiss" title="Dismiss intro" aria-label="Dismiss intro">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="welcome-row">
+        <div class="welcome-logos" aria-label="Supported furniture stores">
+          <img class="brand-lg lg-mudo" src="/logos/mudo.svg" alt="Mudo">
+          <img class="brand-lg lg-vivense" src="/logos/vivense.svg" alt="Vivense">
+          <img class="brand-lg lg-tepe" src="/logos/tepehome.svg" alt="Tepe Home">
+          <img class="brand-lg lg-kelebek" src="/logos/kelebek.png" alt="Kelebek">
+        </div>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-accent btn-sm" id="btnWelcomeBrowse" data-i18n="welcomeBrowse">Browse 35 Products</button>
+          <button type="button" class="btn btn-sm" id="btnWelcomeAi" data-i18n="welcomeAi">AI Room Plan</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE MINECRAFT-STYLE WALK JOYSTICK (Portrait-safe, visible in Walk mode on mobile) -->
+    <div class="mobile-joystick" id="mobileJoystick" role="application" aria-label="Walk movement joystick">
+      <div class="joy-ring" id="joyRing">
+        <span class="joy-dir joy-n" aria-hidden="true"></span>
+        <span class="joy-dir joy-s" aria-hidden="true"></span>
+        <span class="joy-dir joy-e" aria-hidden="true"></span>
+        <span class="joy-dir joy-w" aria-hidden="true"></span>
+        <div class="joy-knob" id="joyKnob"></div>
+      </div>
+      <span class="joy-label" data-i18n="joyMove">Walk</span>
     </div>
 
     <!-- TOP-RIGHT FLOATING ACTION CLUSTER -->
@@ -1818,7 +2162,7 @@
     <section class="island-card catalog-popover" id="catalogPopover" role="dialog" aria-label="Multi-Brand Furniture Catalog">
       <div class="cat-pop-head">
         <div style="min-width:0">
-          <span class="cat-pop-title" data-i18n="catalogTitle">Multi-Brand Catalog</span>
+          <span class="cat-pop-title" id="catalogTitle" data-i18n="catalogTitle">Multi-Brand Catalog</span>
           <span class="cat-pop-sub" id="catalogSub"></span>
         </div>
         <div class="cat-pop-actions">
@@ -1829,6 +2173,9 @@
           </button>
         </div>
       </div>
+
+      <!-- Brand Logo Comparison Strip (Instant multi-store recognition & 1-tap brand filter) -->
+      <div class="cat-brand-strip" id="catalogBrandStrip" role="group" aria-label="Filter by furniture brand"></div>
 
       <!-- Dynamic Category Filter Row (scales cleanly for 30-40+ SKU catalogs) -->
       <div class="cat-cat-bar" id="catalogFilters" role="group" aria-label="Filter by furniture category"></div>

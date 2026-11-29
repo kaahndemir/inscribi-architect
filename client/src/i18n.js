@@ -137,7 +137,18 @@ export const DICT = {
     doorwayItemVenueFail: "Won't fit {cm} cm venue door ({margin} cm)",
 
     catalogTitle: "Multi-Brand Catalog",
-    catalogSub: "{count} SKUs · 1:1 verified cm · Compare across {brands} stores",
+    catalogTitleFull: "Multi-Brand Catalog ({count} Products · {brands} Brands)",
+    catalogSub: "1:1 verified cm · Compare & buy direct",
+    brandStripLabel: "Compare & buy:",
+    cardShopBtn: "Store ↗",
+    cardShopTitle: "Open live product page at {brand}",
+    floatBuyBtn: "Buy ↗",
+    welcomeTitle: "Compare & place real furniture in your 1:1 room",
+    welcomeSub: "35 live-priced pieces across 4 stores · Verified cm fit & 80 cm door check · Direct retailer links",
+    welcomeBrowse: "Browse 35 Products",
+    welcomeAi: "AI Room Plan",
+    welcomeDismiss: "Dismiss intro",
+    joyMove: "Walk",
     btnStageSet: "4-Brand Stage Set",
     btnStageSetTitle: "Load curated 4-brand stage layout",
     btnPin: "Pin",
@@ -451,7 +462,18 @@ export const DICT = {
     doorwayItemVenueFail: "{cm} cm mekân kapısından geçmez ({margin} cm)",
 
     catalogTitle: "Çoklu Marka Kataloğu",
-    catalogSub: "{count} ürün · 1:1 gerçek cm · {brands} mağazada fiyat kıyası",
+    catalogTitleFull: "Çoklu Marka Kataloğu ({count} Ürün · {brands} Marka)",
+    catalogSub: "1:1 gerçek cm · Doğrudan mağazadan al",
+    brandStripLabel: "Kıyasla ve al:",
+    cardShopBtn: "Mağaza ↗",
+    cardShopTitle: "{brand} mağazasında canlı ürün sayfasını aç",
+    floatBuyBtn: "Satın Al ↗",
+    welcomeTitle: "4 markanın gerçek mobilyalarını odanda 1:1 dene ve kıyasla",
+    welcomeSub: "35 canlı fiyatlı ürün · Gerçek cm uyum ve 80 cm kapı kontrolü · Doğrudan mağazadan satın al",
+    welcomeBrowse: "35 Ürünü Gör",
+    welcomeAi: "AI Oda Planı",
+    welcomeDismiss: "Tanıtımı kapat",
+    joyMove: "Yürü",
     btnStageSet: "4 Markalı Sahne Seti",
     btnStageSetTitle: "4 markadan seçilmiş sahne düzenini yükle",
     btnPin: "Sabitle",
@@ -687,4 +709,35 @@ export function translateStyle(style, lang) {
   if (lang !== "tr") return s;
   const map = { Modern: "Modern", Minimal: "Minimal", Lounge: "Lounge", "Warm Wood": "Sıcak Ahşap" };
   return map[s] || s;
+}
+
+const VENUE_LABEL_TR_MAP = {
+  "Hackathon Roll-Up Banner (Entrance)": "Hackathon Roll-Up Afişi (Giriş)",
+  "Hackathon Roll-Up Banner (Stage)": "Hackathon Roll-Up Afişi (Sahne)",
+  "Turcorn 3D Floor Sign": "Turcorn 3B Zemin Tabelası",
+  "# Hashtag Floor Sculpture": "# Hashtag Zemin Heykeli",
+  "Speaker Lectern Podium": "Konuşmacı Kürsüsü",
+  "Yamaha Audio Mixing Desk": "Yamaha Ses Mikser Masası",
+  "Curved Reception Desk": "Kavisli Karşılama Bankosu",
+  "White Planter Palm (Hackathon Banner Pillar)": "Saksı Palmiyesi (Hackathon Afiş Sütunu)",
+  "White Planter Palm (Wooden Bleacher Pillar)": "Saksı Palmiyesi (Ahşap Tribün Sütunu)",
+  "White Planter Palm (Audio Mixer Corner)": "Saksı Palmiyesi (Ses Mikseri Köşesi)",
+  "White Planter Palm (Lobby Entrance Pillar)": "Saksı Palmiyesi (Lobi Giriş Sütunu)",
+  "White Planter Palm (Lobby Reception Corner)": "Saksı Palmiyesi (Lobi Karşılama Köşesi)",
+};
+
+export function localizeVenueLabel(label, lang) {
+  const s = String(label || "");
+  if (lang !== "tr" || !s) return s;
+  if (VENUE_LABEL_TR_MAP[s]) return VENUE_LABEL_TR_MAP[s];
+  let m;
+  if ((m = s.match(/^Audience Chair #(\d+)$/i))) return `İzleyici Sandalyesi #${m[1]}`;
+  if ((m = s.match(/^Potted Palm Planter #(\d+)$/i))) return `Saksı Palmiyesi #${m[1]}`;
+  if ((m = s.match(/^Chair #(\d+)$/i))) return `Sandalye #${m[1]}`;
+  if ((m = s.match(/^Table #(\d+)$/i))) return `Masa #${m[1]}`;
+  if ((m = s.match(/^Sofa #(\d+)$/i))) return `Koltuk #${m[1]}`;
+  if ((m = s.match(/^Desk #(\d+)$/i))) return `Çalışma Masası #${m[1]}`;
+  if ((m = s.match(/^Storage #(\d+)$/i))) return `Dolap / Konsol #${m[1]}`;
+  if ((m = s.match(/^Other #(\d+)$/i))) return `Eşya #${m[1]}`;
+  return s;
 }

@@ -1,4 +1,4 @@
-import { CATALOG, CATALOG_META } from "./catalog-data.js?v=42";
+import { CATALOG, CATALOG_META } from "./catalog-data.js?v=43";
 
 const STUDIO_BASE_URL = "https://studio.inscribi.com/";
 const LANG_STORAGE_KEY = "inscribi-lang";
@@ -262,7 +262,7 @@ function renderCard(p) {
   const body = el(
     "div",
     { class: "card-body" },
-    `<h3>${p.name}</h3>
+    `<h3>${both(p.name, p.nameTr || p.name)}</h3>
      ${priceHtml}
      <div class="dims">${w} × ${d} × ${h} cm${finishHtml}</div>`
   );
@@ -450,6 +450,7 @@ function setLang(lang, remember) {
     if (labels[opt.value]) opt.textContent = labels[opt.value];
   }
   sortSelectEl.setAttribute("aria-label", lang === "tr" ? "Kataloğu sırala" : "Sort catalog");
+  syncSiteCustomSort();
 
   // Update studio bridge URL with active language
   if (studioLaunchLink) {
@@ -534,8 +535,82 @@ matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
   if (e.matches) setMenu(false);
 });
 
+// Unified Custom Dropdown for #catalog-sort (matches Studio custom dropdowns)
+let siteSortUi = null;
+function initSiteCustomSort() {
+  if (!sortSelectEl || siteSortUi) return;
+  const wrap = el("div", { class: "csel" });
+  const trigger = el(
+    "button",
+    { type: "button", class: "csel-trigger", "aria-haspopup": "listbox", "aria-expanded": "false" },
+    `<span class="csel-lbl"></span><svg class="csel-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`
+  );
+  const menu = el("div", { class: "csel-menu", role: "listbox" });
+  sortSelectEl.classList.add("sr-only");
+  sortSelectEl.tabIndex = -1;
+  sortSelectEl.parentNode.insertBefore(wrap, sortSelectEl);
+  wrap.append(trigger, sortSelectEl, menu);
+  siteSortUi = { wrap, trigger, lbl: trigger.querySelector(".csel-lbl"), menu };
+
+  const close = () => {
+    wrap.classList.remove("open");
+    menu.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+  };
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = !wrap.classList.contains("open");
+    if (open) {
+      syncSiteCustomSort();
+      wrap.classList.add("open");
+      menu.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+    } else close();
+  });
+  document.addEventListener("click", (e) => {
+    if (!wrap.contains(e.target)) close();
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+}
+
+function syncSiteCustomSort() {
+  if (!siteSortUi) return;
+  const opts = [...sortSelectEl.options];
+  const cur = opts.find((o) => o.value === sortSelectEl.value) || opts[0];
+  siteSortUi.lbl.textContent = cur ? cur.textContent : "";
+  siteSortUi.trigger.setAttribute("aria-label", sortSelectEl.getAttribute("aria-label") || "Sort");
+  siteSortUi.menu.innerHTML = "";
+  for (const o of opts) {
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "csel-opt" + (o.value === sortSelectEl.value ? " selected" : ""),
+        role: "option",
+        "aria-selected": String(o.value === sortSelectEl.value),
+      },
+      `<span>${o.textContent}</span><svg class="csel-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`
+    );
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (sortSelectEl.value !== o.value) {
+        sortSelectEl.value = o.value;
+        sortSelectEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      syncSiteCustomSort();
+      siteSortUi.wrap.classList.remove("open");
+      siteSortUi.menu.classList.remove("open");
+      siteSortUi.trigger.setAttribute("aria-expanded", "false");
+    });
+    siteSortUi.menu.append(b);
+  }
+}
+
 // Initialize
 document.documentElement.classList.replace("no-js", "js");
+initSiteCustomSort();
 syncCatalogCounters();
 buildBrandFilters();
 buildCategoryFilters();

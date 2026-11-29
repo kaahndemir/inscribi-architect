@@ -24,6 +24,7 @@ import {
   createTranslator,
   translateCategory,
   translateStyle,
+  localizeVenueLabel,
 } from "./i18n.js";
 import { SURFACE_PRESETS, createSurfacesController } from "./scene/surfaces.js";
 import { createDaylightController } from "./scene/daylight.js";
@@ -243,6 +244,9 @@ const state = {
     loading: false,
     result: null,
   },
+  // Mobile Minecraft-style virtual walk joystick & first-visit clarity banner
+  joystick: { active: false, pointerId: null, x: 0, y: 0 },
+  welcomeDismissed: false,
 };
 
 scene.add(state.roomGroup);
@@ -260,13 +264,249 @@ scene.add(state.selectionGroup);
 scene.add(state.rotateHandleGroup);
 scene.add(state.rulersGroup);
 
-// ---- Locale-Aware Translator & Helpers
+// ---- Locale-Aware Translator, Brand Logos, Custom Dropdowns, Welcome Banner & Mobile Joystick Helpers
 const t = createTranslator(() => state.lang);
+
+const BRAND_LOGO_MAP = {
+  Mudo: { src: "/logos/mudo.svg", cls: "lg-mudo" },
+  Vivense: { src: "/logos/vivense.svg", cls: "lg-vivense" },
+  "Tepe Home": { src: "/logos/tepehome.svg", cls: "lg-tepe" },
+  Kelebek: { src: "/logos/kelebek.png", cls: "lg-kelebek" },
+};
+
+function brandLogoHtml(brand, extraCls = "") {
+  const info = BRAND_LOGO_MAP[brand];
+  if (!info) return `<span class="mc-brand">${brand || ""}</span>`;
+  return `<img class="brand-lg ${info.cls}${extraCls ? ` ${extraCls}` : ""}" src="${info.src}" alt="${brand}" decoding="async">`;
+}
+
+function getItemName(item) {
+  if (!item) return "";
+  return (state.lang === "tr" && item.nameTr) ? item.nameTr : (item.name || item.id || "");
+}
+
+function getItemMaterial(item) {
+  if (!item) return "";
+  return (state.lang === "tr" && item.materialTr) ? item.materialTr : (item.material || "");
+}
+
+function getVenueLabel(raw) {
+  return localizeVenueLabel(raw, state.lang);
+}
+
+// ---- Unified Custom Dropdown Engine (Replaces native OS <select> everywhere with zero clipping)
+const customSelectRegistry = new Map();
+
+function closeAllCustomSelects(exceptSelect = null) {
+  for (const [sel, rec] of customSelectRegistry.entries()) {
+    if (sel === exceptSelect) continue;
+    rec.wrap.classList.remove("open");
+    rec.menu.classList.remove("open");
+    rec.trigger.setAttribute("aria-expanded", "false");
+  }
+}
+
+function positionCustomSelectMenu(rec) {
+  const r = rec.trigger.getBoundingClientRect();
+  const menu = rec.menu;
+  const estH = Math.min(260, Math.max(88, (rec.select.options.length || 3) * 34 + 10));
+  const spaceBelow = window.innerHeight - r.bottom - 12;
+  const openUp = spaceBelow < estH && r.top > estH + 12;
+  const minW = Math.max(Math.round(r.width), rec.minWidth || 168);
+  const left = Math.max(10, Math.min(r.left, window.innerWidth - minW - 10));
+  menu.style.minWidth = `${minW}px`;
+  menu.style.left = `${Math.round(left)}px`;
+  if (openUp) {
+    menu.style.top = "auto";
+    menu.style.bottom = `${Math.round(window.innerHeight - r.top + 6)}px`;
+  } else {
+    menu.style.bottom = "auto";
+    menu.style.top = `${Math.round(r.bottom + 6)}px`;
+  }
+}
+
+function syncCustomSelect(selectEl) {
+  const rec = customSelectRegistry.get(selectEl);
+  if (!rec) return;
+  const opts = [...selectEl.options];
+  const activeOpt = opts.find((o) => o.value === selectEl.value) || opts[0];
+  const lblHtml = activeOpt
+    ? (rec.brandLogos && BRAND_LOGO_MAP[activeOpt.value]
+      ? `${brandLogoHtml(activeOpt.value)}<span>${activeOpt.textContent}</span>`
+      : `<span>${activeOpt.textContent}</span>`)
+    : "";
+  rec.labelSpan.innerHTML = lblHtml;
+
+  rec.menu.innerHTML = "";
+  for (const o of opts) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "csel-opt" + (o.value === selectEl.value ? " selected" : "");
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(o.value === selectEl.value));
+    const logoPrefix = rec.brandLogos && BRAND_LOGO_MAP[o.value] ? brandLogoHtml(o.value) : "";
+    btn.innerHTML = `
+      <span class="csel-opt-main">${logoPrefix}<span>${o.textContent}</span></span>
+      <svg class="csel-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+    `;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (selectEl.value !== o.value) {
+        selectEl.value = o.value;
+        selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      syncCustomSelect(selectEl);
+      closeAllCustomSelects();
+      rec.trigger.focus();
+    });
+    rec.menu.appendChild(btn);
+  }
+}
+
+function syncAllCustomSelects() {
+  for (const sel of customSelectRegistry.keys()) syncCustomSelect(sel);
+}
+
+function enhanceCustomSelect(selectEl, { presetStyle = false, brandLogos = false, minWidth = 172 } = {}) {
+  if (!selectEl || customSelectRegistry.has(selectEl)) return;
+  const wrap = document.createElement("div");
+  wrap.className = "csel" + (presetStyle ? " csel-preset" : "");
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "csel-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  if (selectEl.getAttribute("aria-label")) trigger.setAttribute("aria-label", selectEl.getAttribute("aria-label"));
+  if (selectEl.title) trigger.title = selectEl.title;
+  const labelSpan = document.createElement("span");
+  labelSpan.className = "csel-trigger-lbl";
+  const chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  chev.setAttribute("class", "csel-chev");
+  chev.setAttribute("viewBox", "0 0 24 24");
+  chev.innerHTML = `<path d="m6 9 6 6 6-6"/>`;
+  trigger.append(labelSpan, chev);
+
+  const menu = document.createElement("div");
+  menu.className = "csel-menu";
+  menu.setAttribute("role", "listbox");
+  if (selectEl.id) menu.dataset.forSelect = selectEl.id;
+  document.body.appendChild(menu);
+
+  selectEl.classList.add("csel-native");
+  selectEl.tabIndex = -1;
+  selectEl.parentNode.insertBefore(wrap, selectEl);
+  wrap.appendChild(trigger);
+  wrap.appendChild(selectEl);
+
+  const rec = { select: selectEl, wrap, trigger, labelSpan, menu, brandLogos, minWidth };
+  customSelectRegistry.set(selectEl, rec);
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !wrap.classList.contains("open");
+    closeAllCustomSelects(willOpen ? selectEl : null);
+    if (willOpen) {
+      syncCustomSelect(selectEl);
+      positionCustomSelectMenu(rec);
+      wrap.classList.add("open");
+      menu.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+    } else {
+      closeAllCustomSelects();
+    }
+  });
+  trigger.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!wrap.classList.contains("open")) trigger.click();
+      const first = menu.querySelector(".csel-opt.selected") || menu.querySelector(".csel-opt");
+      first?.focus();
+    } else if (e.key === "Escape") {
+      closeAllCustomSelects();
+    }
+  });
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll(".csel-opt")];
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[(idx + 1) % items.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(idx - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeAllCustomSelects();
+      trigger.focus();
+    }
+  });
+
+  syncCustomSelect(selectEl);
+}
+
+// ---- First-Visit Welcome Banner & Mobile Joystick Visibility
+function shouldAutoShowWelcome() {
+  if (state.welcomeDismissed) return false;
+  if (params.get("welcome") === "0") return false;
+  if (params.has("preset") || params.has("swap") || params.has("item") || params.get("summary") === "1" || params.get("pipeline") === "1" || params.has("cam")) {
+    return false;
+  }
+  try {
+    if (sessionStorage.getItem("inscribi-welcome-dismissed") === "1") return false;
+  } catch {}
+  return true;
+}
+
+function showWelcomeBannerIfEligible() {
+  const el = $("welcomeBanner");
+  if (!el) return;
+  el.classList.toggle("show", shouldAutoShowWelcome());
+}
+
+function dismissWelcomeBanner(persist = true) {
+  state.welcomeDismissed = true;
+  $("welcomeBanner")?.classList.remove("show");
+  if (persist) {
+    try { sessionStorage.setItem("inscribi-welcome-dismissed", "1"); } catch {}
+  }
+}
+
+function isAnyOverlayOpen() {
+  return Boolean(
+    $("catalogPopover")?.classList.contains("open")
+    || $("inRoomPopover")?.classList.contains("open")
+    || $("roomLightPopover")?.classList.contains("open")
+    || $("aiDesignerPopover")?.classList.contains("open")
+    || $("summaryModal")?.classList.contains("open")
+    || $("pipelineDrawer")?.classList.contains("open")
+    || $("qrModal")?.classList.contains("open")
+  );
+}
+
+function updateMobileJoystickVisibility() {
+  const isMobileEnv = window.matchMedia("(max-width: 820px)").matches
+    || window.matchMedia("(pointer: coarse)").matches
+    || params.get("joy") === "1";
+  const show = isMobileEnv && state.camMode === "walk" && !isAnyOverlayOpen();
+  document.body.classList.toggle("mobile-joy-visible", show);
+  const floatOpen = Boolean($("floatingItemBar")?.classList.contains("show"));
+  document.body.classList.toggle("mobile-float-open", floatOpen);
+  if (!show && state.joystick.active) {
+    state.joystick.active = false;
+    state.joystick.pointerId = null;
+    state.joystick.x = 0;
+    state.joystick.y = 0;
+    $("joyRing")?.classList.remove("active");
+    if ($("joyKnob")) $("joyKnob").style.transform = "translate3d(0, 0, 0)";
+  }
+}
 
 function syncPresetsVisibility() {
   const sel = $("presetSelect");
+  const rec = sel ? customSelectRegistry.get(sel) : null;
   const pill = $("roomLabelPill");
-  if (sel) sel.style.display = state.presetsVisible ? "inline-block" : "none";
+  if (rec) rec.wrap.style.display = state.presetsVisible ? "inline-flex" : "none";
+  else if (sel) sel.style.display = state.presetsVisible ? "inline-block" : "none";
   if (pill) pill.style.display = state.presetsVisible ? "none" : "inline-block";
 }
 
@@ -337,6 +577,7 @@ function applyLanguage(lang, persist = false) {
   renderRoomLightSurfaceChips();
   updateDaylightReadout();
   syncAiDesignerLang();
+  syncAllCustomSelects();
 }
 
 function setLanguage(lang) {
@@ -1368,7 +1609,7 @@ function clearRoomAll() {
   state.activePresetId = "empty";
   state.activeAssetId = null;
   state.selectedObjectIdx = null;
-  if ($("presetSelect")) $("presetSelect").value = "empty";
+  if ($("presetSelect")) { $("presetSelect").value = "empty"; syncCustomSelect($("presetSelect")); }
   for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true, false);
   // Tuck any moved stage props (like the keynote lectern) cleanly back to their architectural perimeter poses
   for (const a of state.sceneAssets) {
@@ -1394,7 +1635,7 @@ function restoreRealObjectsAll() {
   state.roomCleared = false;
   state.activePresetId = "default";
   state.activeAssetId = null;
-  if ($("presetSelect")) $("presetSelect").value = "default";
+  if ($("presetSelect")) { $("presetSelect").value = "default"; syncCustomSelect($("presetSelect")); }
   for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true, false);
   for (const o of state.objectEntries) o.extractedHidden = false;
   for (const a of state.sceneAssets) {
@@ -1748,7 +1989,7 @@ function getActiveEntity() {
         type: "placed",
         key: `pl:${pl.uid}`,
         id: pl.uid,
-        label: pl.item.name,
+        label: getItemName(pl.item),
         brand: pl.item.brand,
         group: pl.group,
         liftTarget: pl.fitGroup,
@@ -1769,7 +2010,7 @@ function getActiveEntity() {
         type: "asset",
         key: `as:${a.id}`,
         id: a.id,
-        label: a.label,
+        label: getVenueLabel(a.label),
         brand: t("venueBrand"),
         group: a.group,
         liftTarget: a.liftTarget,
@@ -1793,7 +2034,7 @@ function getAllObstacleObbs(excludeKey = null) {
     if (k === excludeKey) continue;
     obs.push({
       id: k,
-      label: pl.item.name,
+      label: getItemName(pl.item),
       cx: pl.pos.x,
       cz: pl.pos.z,
       hw: pl.finalW * 0.5,
@@ -1807,7 +2048,7 @@ function getAllObstacleObbs(excludeKey = null) {
     if (k === excludeKey) continue;
     obs.push({
       id: k,
-      label: a.label,
+      label: getVenueLabel(a.label),
       cx: a.pos.x,
       cz: a.pos.z,
       hw: a.w * 0.5,
@@ -2029,7 +2270,7 @@ function setHoverObject(idx, clientX, clientY) {
   }
   canvas.classList.add("hover-slot");
   const rect = canvas.getBoundingClientRect();
-  tip.textContent = t("tipClickSelect", { label: obj.label, w: obj.w.toFixed(2), d: obj.d.toFixed(2) });
+  tip.textContent = t("tipClickSelect", { label: getVenueLabel(obj.label), w: obj.w.toFixed(2), d: obj.d.toFixed(2) });
   tip.style.left = `${Math.min(rect.width - 220, Math.max(8, clientX - rect.left))}px`;
   tip.style.top = `${Math.max(36, clientY - rect.top)}px`;
   tip.classList.add("show");
@@ -2192,12 +2433,13 @@ function setCamMode(mode) {
   document.querySelector(".island-tr")?.style && (document.querySelector(".island-tr").style.display = isCompare ? "none" : "flex");
   document.querySelector(".island-bl")?.style && (document.querySelector(".island-bl").style.display = isCompare ? "none" : "");
   document.querySelector(".island-br")?.style && (document.querySelector(".island-br").style.display = isCompare ? "none" : "");
-  if (isCompare) { closeCatalogPopover(); closeInRoomPopover(); closeRoomLightPopover(); closeAiDesignerPopover(); }
+  if (isCompare) { dismissWelcomeBanner(false); closeCatalogPopover(); closeInRoomPopover(); closeRoomLightPopover(); closeAiDesignerPopover(); }
   const rulerOverlay = $("rulerOverlay");
   if (rulerOverlay) rulerOverlay.style.display = isCompare ? "none" : "block";
   const floatBar = $("floatingItemBar");
   if (floatBar && isCompare) floatBar.classList.remove("show");
   $("planLegend").classList.toggle("show", mode === "plan");
+  updateMobileJoystickVisibility();
 
   orbitControls.enabled = (mode === "orbit");
 
@@ -2395,6 +2637,7 @@ async function loadCatalog(silent = false) {
       remote = arr.filter((x) => x && x.glbUrl).map((x) => ({
         id: x.id || x.name,
         name: x.name || x.id,
+        nameTr: x.nameTr || null,
         brand: x.brand || "Demo",
         category: x.category || "furniture",
         style: x.style || "Modern",
@@ -2403,6 +2646,7 @@ async function loadCatalog(silent = false) {
         listPriceTry: Number(x.listPriceTry) || null,
         currency: x.currency || "TRY",
         material: x.material || "",
+        materialTr: x.materialTr || null,
         dimensions_m: x.dimensions_m || { w: 1.8, d: 0.9, h: 0.8 },
         thumbnailUrl: x.thumbnailUrl || null,
         glbUrl: x.glbUrl,
@@ -2435,7 +2679,7 @@ async function loadCatalog(silent = false) {
   }
   if (!state.selectedCatalogId && state.catalog.length) state.selectedCatalogId = state.catalog[0].id;
   const brandCount = new Set(remote.map((x) => x.brand).filter(Boolean)).size;
-  if ($("catalogTitle")) $("catalogTitle").textContent = `Furniture Catalog (${remote.length} SKUs · ${brandCount} Brands)`;
+  if ($("catalogTitle")) $("catalogTitle").textContent = t("catalogTitleFull", { count: remote.length, brands: brandCount || 4 });
   if ($("tabCatalogCount")) $("tabCatalogCount").textContent = String(remote.length);
 
   renderCatalogFilterControls();
@@ -2568,13 +2812,14 @@ async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 
   if (recordUndo && !silent && !state.isRestoringUndo) pushUndoSnapshot("place");
   const activeVar = (overrideVariantId && item.variants?.find((v) => v.id === overrideVariantId)) || getActiveVariant(item);
   const targetGlbUrl = activeVar?.glbUrl || item.glbUrl;
-  if (!silent) showToast(t("toastLoadingItem", { name: item.name }), 0);
+  const itemName = getItemName(item);
+  if (!silent) showToast(t("toastLoadingItem", { name: itemName }), 0);
 
   let rawScene;
   try {
     rawScene = await loadGlbCloned(targetGlbUrl);
   } catch (err) {
-    showToast(t("toastLoadFailed", { name: item.name, err: err.message }), 4000);
+    showToast(t("toastLoadFailed", { name: itemName, err: err.message }), 4000);
     return null;
   }
   if (expectedPresetRunId !== null && state.presetRunId !== expectedPresetRunId) return null;
@@ -2657,7 +2902,7 @@ async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 
   renderObjectsList();
   updatePlacedHud();
   updateCoverageBadge();
-  if (!silent) showToast(slot ? t("toastReplacedSlot", { slot: slot.label, name: item.name }) : t("toastPlacedFree", { name: item.name }));
+  if (!silent) showToast(slot ? t("toastReplacedSlot", { slot: getVenueLabel(slot.label), name: itemName }) : t("toastPlacedFree", { name: itemName }));
   return rec;
 }
 
@@ -2828,7 +3073,7 @@ async function undoLastAction() {
   try {
     state.roomCleared = !!snap.roomCleared;
     state.activePresetId = snap.activePresetId || "default";
-    if ($("presetSelect")) $("presetSelect").value = state.activePresetId;
+    if ($("presetSelect")) { $("presetSelect").value = state.activePresetId; syncCustomSelect($("presetSelect")); }
 
     // Clear current placed items silently
     for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true, false);
@@ -3050,7 +3295,7 @@ function removeActiveEntity() {
   renderObjectsList();
   updatePlacedHud();
   updateCoverageBadge();
-  showToast(t("toastRemovedAsset", { label: a.label }), 2200);
+  showToast(t("toastRemovedAsset", { label: getVenueLabel(a.label) }), 2200);
 }
 
 function resetActiveAssetPose() {
@@ -3064,7 +3309,7 @@ function resetActiveAssetPose() {
   a.group.rotation.y = a.origYaw;
   updateSelectionAndRulers();
   renderSlotPanel();
-  showToast(t("toastResetAsset", { label: a.label }), 1800);
+  showToast(t("toastResetAsset", { label: getVenueLabel(a.label) }), 1800);
 }
 
 function deselectAll() {
@@ -3084,7 +3329,7 @@ async function applyEventPreset(presetId, { focusCam = true } = {}) {
     b.classList.toggle("active", b.dataset.preset === presetId);
   }
   const presetSel = $("presetSelect");
-  if (presetSel) presetSel.value = presetId;
+  if (presetSel) { presetSel.value = presetId; syncCustomSelect(presetSel); }
 
   if (presetId === "default") {
     pushUndoSnapshot("preset_default");
@@ -3295,16 +3540,33 @@ function renderFloatingItemBar() {
   const ent = getActiveEntity();
   if (!ent || state.camMode === "compare") {
     bar.classList.remove("show");
+    updateMobileJoystickVisibility();
     return;
   }
 
+  dismissWelcomeBanner(false);
   bar.classList.add("show");
   const dims = ent.type === "placed"
     ? getExactDimsCm(ent.ref, ent.w, ent.d, ent.h)
     : { w: Math.round(ent.w * 100), d: Math.round(ent.d * 100), h: Math.round(ent.h * 100) };
   const priceTxt = ent.type === "placed" && ent.ref.item?.priceTry ? ` · ${formatTry(ent.ref.item.priceTry)}` : "";
+  if ($("floatBrandLogo")) {
+    $("floatBrandLogo").innerHTML = ent.type === "placed" ? brandLogoHtml(ent.brand) : "";
+  }
   $("floatItemName").textContent = ent.label;
   $("floatItemMeta").textContent = `${ent.brand}${priceTxt} · ${dims.w}×${dims.d}×H${dims.h} cm`;
+
+  const buyLink = $("floatBuyLink");
+  if (buyLink) {
+    const srcUrl = ent.type === "placed" ? ent.ref.item?.sourceUrl : "";
+    if (srcUrl) {
+      buyLink.href = srcUrl;
+      buyLink.title = t("cardShopTitle", { brand: ent.brand });
+      buyLink.classList.add("show");
+    } else {
+      buyLink.classList.remove("show");
+    }
+  }
 
   const fitChip = $("floatFitChip");
   if (fitChip) {
@@ -3350,11 +3612,12 @@ function renderFloatingItemBar() {
       swWrap.style.display = "none";
     }
   }
+  updateMobileJoystickVisibility();
 }
 
 const _projVec = new THREE.Vector3();
 function getVisibleIslandRects(wrapRect) {
-  const selectors = ["#brandIsland", ".island-tr", "#bottomDock", "#floatingItemBar", ".island-bl", ".island-br", "#planLegend"];
+  const selectors = ["#brandIsland", ".island-tr", "#bottomDock", "#floatingItemBar", ".island-bl", ".island-br", "#planLegend", "#mobileJoystick", "#welcomeBanner"];
   const rects = [];
   for (const sel of selectors) {
     const el = document.querySelector(sel);
@@ -3545,7 +3808,7 @@ function renderSummaryModal() {
       a.href = firstUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = `${brand} (${entry.items.length}${subStr}) ↗`;
+      a.innerHTML = `${brandLogoHtml(brand)}<span>(${entry.items.length}${subStr}) ↗</span>`;
       platBar.appendChild(a);
     }
   }
@@ -3594,11 +3857,12 @@ function renderSummaryModal() {
     const storeLink = it.sourceUrl
       ? `<a class="btn btn-sm btn-accent" href="${it.sourceUrl}" target="_blank" rel="noopener noreferrer">${t("buyAtBrand", { brand: it.brand })}</a>`
       : `<span class="slot-dims">${t("demoSku")}</span>`;
+    const itName = getItemName(it);
     row.innerHTML = `
-      <div class="sum-thumb">${thumb ? `<img src="${thumb}" alt="${it.name}">` : ""}</div>
+      <div class="sum-thumb">${thumb ? `<img src="${thumb}" alt="${itName}">` : ""}</div>
       <div style="min-width:0">
-        <div class="sum-name">${it.name}</div>
-        <div class="sum-dims">${it.brand}${styleText}${finishText} · ${dims.w} × ${dims.d} × H${dims.h} cm · ${fit.detail}</div>
+        <div class="sum-name">${itName}</div>
+        <div class="sum-dims"><span class="sum-brand-inline">${brandLogoHtml(it.brand)}</span>${styleText}${finishText} · ${dims.w} × ${dims.d} × H${dims.h} cm · ${fit.detail}</div>
         ${priceHtml}
         <div class="sum-pills-row">
           <span class="sum-fit-pill ${fit.status}">${fit.label}</span>
@@ -3612,6 +3876,8 @@ function renderSummaryModal() {
 }
 
 function openSummaryModal() {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closePipelineDrawer();
   closeCatalogPopover();
   closeInRoomPopover();
@@ -3619,23 +3885,29 @@ function openSummaryModal() {
   closeAiDesignerPopover();
   renderSummaryModal();
   $("summaryModal").classList.add("open");
+  updateMobileJoystickVisibility();
 }
 
 function closeSummaryModal() {
   $("summaryModal").classList.remove("open");
+  updateMobileJoystickVisibility();
 }
 
 function openPipelineDrawer() {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closeSummaryModal();
   closeCatalogPopover();
   closeInRoomPopover();
   closeRoomLightPopover();
   closeAiDesignerPopover();
   $("pipelineDrawer").classList.add("open");
+  updateMobileJoystickVisibility();
 }
 
 function closePipelineDrawer() {
   $("pipelineDrawer").classList.remove("open");
+  updateMobileJoystickVisibility();
 }
 
 function saveRoomPlanPng() {
@@ -3682,7 +3954,7 @@ function saveRoomPlanPng() {
       const finishLbl = getPlacedVariantLabel(pl);
       const finishStr = finishLbl ? ` [${finishLbl}]` : "";
       const priceStr = pl.item.priceTry ? ` · ${formatTry(pl.item.priceTry)}` : "";
-      g.fillText(`${pl.item.brand} · ${pl.item.name}${finishStr} (${dims.w}×${dims.d}×H${dims.h} cm)${priceStr}`, textX, y);
+      g.fillText(`${pl.item.brand} · ${getItemName(pl.item)}${finishStr} (${dims.w}×${dims.d}×H${dims.h} cm)${priceStr}`, textX, y);
     });
   }
 
@@ -3709,7 +3981,7 @@ async function copyRoomSummaryText() {
       const finishLbl = getPlacedVariantLabel(pl);
       const finishStr = finishLbl ? ` · ${finishLbl}` : "";
       const priceStr = pl.item.priceTry ? ` · ${formatTry(pl.item.priceTry)}` : "";
-      lines.push(`- [${pl.item.brand}] ${pl.item.name}${finishStr} (${dims.w}×${dims.d}×H${dims.h} cm)${priceStr} — ${fit.label}${pl.item.sourceUrl ? `${t("copyBuyPrefix")}${pl.item.sourceUrl}` : ""}`);
+      lines.push(`- [${pl.item.brand}] ${getItemName(pl.item)}${finishStr} (${dims.w}×${dims.d}×H${dims.h} cm)${priceStr} — ${fit.label}${pl.item.sourceUrl ? `${t("copyBuyPrefix")}${pl.item.sourceUrl}` : ""}`);
     }
   }
   try {
@@ -3722,27 +3994,37 @@ async function copyRoomSummaryText() {
 
 // ---- UI Rendering (Layout C + Style 1 Popover Catalog, Room & Light, AI Designer, Style Filters & Price Comparison)
 function openCatalogPopover() {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closeInRoomPopover();
   closeRoomLightPopover();
   closeAiDesignerPopover();
   $("rulerPopover")?.classList.remove("open");
   $("catalogPopover")?.classList.add("open");
+  renderCatalogFilterControls();
   renderCatalogList();
   renderSlotPanel();
+  updateMobileJoystickVisibility();
 }
 function closeCatalogPopover() {
+  closeAllCustomSelects();
   $("catalogPopover")?.classList.remove("open");
+  updateMobileJoystickVisibility();
 }
 function openInRoomPopover() {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closeCatalogPopover();
   closeRoomLightPopover();
   closeAiDesignerPopover();
   $("rulerPopover")?.classList.remove("open");
   renderObjectsList();
   $("inRoomPopover")?.classList.add("open");
+  updateMobileJoystickVisibility();
 }
 function closeInRoomPopover() {
   $("inRoomPopover")?.classList.remove("open");
+  updateMobileJoystickVisibility();
 }
 
 // ---- Room & Light Popover Controller (Surfaces + Simulated Istanbul Daylight)
@@ -3767,6 +4049,8 @@ function setRoomLightTab(tab = "surfaces") {
 }
 
 function openRoomLightPopover(tab = null) {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closeCatalogPopover();
   closeInRoomPopover();
   closeAiDesignerPopover();
@@ -3776,10 +4060,12 @@ function openRoomLightPopover(tab = null) {
   $("rulerPopover")?.classList.remove("open");
   setRoomLightTab(tab || state.roomLightTab || "surfaces");
   $("roomLightPopover")?.classList.add("open");
+  updateMobileJoystickVisibility();
 }
 
 function closeRoomLightPopover() {
   $("roomLightPopover")?.classList.remove("open");
+  updateMobileJoystickVisibility();
 }
 
 function renderRoomLightSurfaceChips() {
@@ -3874,6 +4160,8 @@ function updateDaylightReadout() {
 
 // ---- AI Design Advisor Popover Controller (POST /api/advisor/recommend + 0-overlap SAT 3D placement + Undo)
 function openAiDesignerPopover() {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closeCatalogPopover();
   closeInRoomPopover();
   closeRoomLightPopover();
@@ -3884,11 +4172,13 @@ function openAiDesignerPopover() {
   $("btnAiDesigner")?.classList.add("active");
   $("aiDesignerPopover")?.classList.add("open");
   syncAiDesignerLang();
+  updateMobileJoystickVisibility();
 }
 
 function closeAiDesignerPopover() {
   $("aiDesignerPopover")?.classList.remove("open");
   $("btnAiDesigner")?.classList.remove("active");
+  updateMobileJoystickVisibility();
 }
 
 function syncAiDesignerLang() {
@@ -3941,12 +4231,13 @@ function renderAiResultCard(res) {
       const dims = rec.dimsCm
         ? `${rec.dimsCm.w}×${rec.dimsCm.d} cm`
         : (sku?.dimensions_m ? `${Math.round(sku.dimensions_m.w * 100)}×${Math.round(sku.dimensions_m.d * 100)} cm` : "");
+      const dispName = sku ? getItemName(sku) : (rec.name || skuId);
       const row = document.createElement("div");
       row.className = "ai-item-row";
       row.innerHTML = `
-        <div class="ai-item-thumb">${thumb ? `<img src="${thumb}" alt="${rec.name || sku?.name || skuId}">` : ""}</div>
+        <div class="ai-item-thumb">${thumb ? `<img src="${thumb}" alt="${dispName}">` : ""}</div>
         <div style="min-width:0">
-          <div class="ai-item-name">${rec.name || sku?.name || skuId}</div>
+          <div class="ai-item-name">${dispName}</div>
           <div class="ai-item-meta">${rec.brand || sku?.brand || ""}${dims ? ` · ${dims}` : ""}${reason ? ` · ${reason}` : ""}</div>
         </div>
         <div class="ai-item-price">${formatTry(rec.priceTry || sku?.priceTry || 0)}</div>
@@ -4073,7 +4364,7 @@ function renderSlotPanel() {
 
   if (strip) strip.classList.toggle("show", !!slot);
   if ($("slotTitle") && slot) {
-    $("slotTitle").textContent = slot.label;
+    $("slotTitle").textContent = getVenueLabel(slot.label);
     $("slotDims").textContent = `${Math.round(slot.w * 100)} × ${Math.round(slot.d * 100)} cm`;
   }
 
@@ -4118,6 +4409,9 @@ function renderCatalogFilterControls() {
   }
 
   const brandNames = [...brandCounts.keys()].sort((a, b) => a.localeCompare(b));
+  if ($("catalogTitle")) {
+    $("catalogTitle").textContent = t("catalogTitleFull", { count: total, brands: brandNames.length || 4 });
+  }
   if ($("catalogSub")) {
     $("catalogSub").textContent = t("catalogSub", { count: total, brands: brandNames.length || 4 });
   }
@@ -4127,6 +4421,32 @@ function renderCatalogFilterControls() {
     });
   }
   if ($("tabCatalogCount")) $("tabCatalogCount").textContent = String(total);
+
+  // Build clickable 4-Brand Logo Comparison Strip (Akakçe/Epey-style instant brand recognition)
+  const brandStrip = $("catalogBrandStrip");
+  if (brandStrip) {
+    const order = ["Mudo", "Vivense", "Tepe Home", "Kelebek"];
+    const orderedBrands = [
+      ...order.filter((b) => brandCounts.has(b)),
+      ...brandNames.filter((b) => !order.includes(b)),
+    ];
+    brandStrip.innerHTML = `<span class="cat-brand-lbl">${t("brandStripLabel")}</span>`;
+    for (const b of orderedBrands) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "brand-pill-btn" + (state.catalogBrand === b ? " active" : "");
+      btn.dataset.brand = b;
+      btn.setAttribute("aria-pressed", String(state.catalogBrand === b));
+      btn.innerHTML = `${brandLogoHtml(b)}<span class="brand-pill-cnt">${brandCounts.get(b)}</span>`;
+      btn.addEventListener("click", () => {
+        state.catalogBrand = state.catalogBrand === b ? "all" : b;
+        if ($("catalogBrand")) $("catalogBrand").value = state.catalogBrand;
+        renderCatalogFilterControls();
+        renderCatalogList();
+      });
+      brandStrip.appendChild(btn);
+    }
+  }
 
   // Build dynamic Category chips in clean architectural order
   const catWrap = $("catalogFilters");
@@ -4172,7 +4492,9 @@ function renderCatalogFilterControls() {
       brandSel.appendChild(opt);
     }
     brandSel.value = state.catalogBrand;
+    syncCustomSelect(brandSel);
   }
+  if ($("catalogSort")) syncCustomSelect($("catalogSort"));
 }
 
 function renderCatalogList() {
@@ -4191,7 +4513,7 @@ function renderCatalogList() {
       if (!tags.includes(styleFilter)) return false;
     }
     if (q) {
-      const hay = `${it.name} ${it.brand} ${it.category} ${it.style || ""} ${(it.styleTags || []).join(" ")} ${it.material}`.toLowerCase();
+      const hay = `${it.name} ${it.nameTr || ""} ${it.brand} ${it.category} ${translateCategory(it.category, "tr")} ${it.style || ""} ${(it.styleTags || []).join(" ")} ${it.material} ${it.materialTr || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -4219,31 +4541,38 @@ function renderCatalogList() {
     const thumbSrc = activeVar?.thumbnailUrl || item.thumbnailUrl;
     const priceStr = formatTry(item.priceTry);
     const listPriceStr = item.listPriceTry && item.listPriceTry > item.priceTry ? formatTry(item.listPriceTry) : "";
+    const dispName = getItemName(item);
+    const dispMat = getItemMaterial(item);
 
     const thumbHtml = thumbSrc
-      ? `<img src="${thumbSrc}" alt="${item.name}" loading="lazy" decoding="async">`
+      ? `<img src="${thumbSrc}" alt="${dispName}" loading="lazy" decoding="async">`
       : `<svg class="icon" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 11h20v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/><path d="M5 18v2M19 18v2"/></svg>`;
 
     const swatchesHtml = item.variants?.length > 1
       ? `<div class="mc-sw-pill">${item.variants.map((v) => { const vl = getVariantLabel(v); return `<button type="button" class="swatch-dot ${v.id === activeVar?.id ? "active" : ""}" data-vid="${v.id}" style="background:${v.hex || v.swatch || "#888"}" title="${vl} (60 FPS)" aria-label="${vl}"></button>`; }).join("")}</div>`
       : "";
 
+    const shopLinkHtml = item.sourceUrl
+      ? `<a class="mc-shop-link" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" title="${t("cardShopTitle", { brand: item.brand || "Store" })}">${t("cardShopBtn")}</a>`
+      : "";
+
     div.innerHTML = `
       <div class="mc-img" title="${t("selectCardTitle")}">
         ${thumbHtml}
+        <span class="mc-brand-badge" title="${item.brand || ""}">${brandLogoHtml(item.brand)}</span>
         <span class="mc-style-tag">${translateStyle(item.style || "Modern", state.lang)}</span>
         ${swatchesHtml}
       </div>
       <div class="mc-body">
         <div class="mc-top">
-          <span class="mc-brand">${item.brand || "3D"}</span>
           <span class="mc-price-wrap">
-            ${listPriceStr ? `<span class="mc-list-price">${listPriceStr}</span>` : ""}
             <span class="mc-price">${priceStr || "—"}</span>
+            ${listPriceStr ? `<span class="mc-list-price">${listPriceStr}</span>` : ""}
           </span>
+          ${shopLinkHtml}
         </div>
-        <div class="mc-name" title="${item.name}">${item.name}</div>
-        <div class="mc-dim" title="${item.material || ""}">${dims.w}×${dims.d}×${dims.h} cm${item.material ? ` · ${item.material.split(",")[0]}` : ""}</div>
+        <div class="mc-name" title="${dispName}">${dispName}</div>
+        <div class="mc-dim" title="${dispMat}">${dims.w}×${dims.d}×${dims.h} cm${dispMat ? ` · ${dispMat.split(",")[0]}` : ""}</div>
       </div>
       <div class="mc-btns">
         <button class="btn btn-ink act-replace">${hasActiveSlot ? t("btnSwapBay") : t("btnAdd1to1")}</button>
@@ -4251,7 +4580,7 @@ function renderCatalogList() {
       </div>
     `;
     div.addEventListener("click", (e) => {
-      if (e.target.closest("button")) return;
+      if (e.target.closest("button, a")) return;
       state.selectedCatalogId = item.id;
       renderCatalogList();
       renderSlotPanel();
@@ -4314,7 +4643,7 @@ function renderObjectsList() {
       row.innerHTML = `
         <span class="obj-label">
           <span class="obj-tag real">${pl.item.brand}</span>
-          <span class="obj-name-txt">${pl.item.name}</span>
+          <span class="obj-name-txt">${getItemName(pl.item)}</span>
         </span>
         <span class="obj-dim">${pl.item.priceTry ? `${formatTry(pl.item.priceTry)} · ` : ""}${dims.w}×${dims.d} cm</span>
       `;
@@ -4341,7 +4670,7 @@ function renderObjectsList() {
       row.innerHTML = `
         <span class="obj-label">
           <span class="obj-tag">${a.kind === "plant" ? t("tagPlant") : t("tagProp")}</span>
-          <span class="obj-name-txt">${a.label}</span>
+          <span class="obj-name-txt">${getVenueLabel(a.label)}</span>
         </span>
         <span class="obj-dim">${Math.round(a.w * 100)}×${Math.round(a.d * 100)} cm</span>
       `;
@@ -4383,7 +4712,7 @@ function renderObjectsList() {
       row.innerHTML = `
         <span class="obj-label">
           <span class="obj-idx">#${String(o.index).padStart(2, "0")}</span>
-          <span class="obj-name-txt">${o.label}</span>
+          <span class="obj-name-txt">${getVenueLabel(o.label)}</span>
           ${tag}
         </span>
         <span class="obj-dim">${Math.round(o.w * 100)}×${Math.round(o.d * 100)} cm</span>
@@ -4433,11 +4762,11 @@ function hitMovableEntity(e) {
   const ud = hits[0].object.userData;
   if (ud.placedUid) {
     const pl = state.placedItems.find((p) => p.uid === ud.placedUid);
-    if (pl) return { type: "placed", key: `pl:${pl.uid}`, label: pl.item.name, ref: pl };
+    if (pl) return { type: "placed", key: `pl:${pl.uid}`, label: getItemName(pl.item), ref: pl };
   }
   if (ud.sceneAssetId) {
     const a = state.sceneAssets.find((x) => x.id === ud.sceneAssetId);
-    if (a && a.group.visible) return { type: "asset", key: `as:${a.id}`, label: a.label, ref: a };
+    if (a && a.group.visible) return { type: "asset", key: `as:${a.id}`, label: getVenueLabel(a.label), ref: a };
   }
   return null;
 }
@@ -4526,6 +4855,8 @@ function beginDragEntity(hit, clientX, clientY, pointerId, isTouchLift = false) 
 
 canvas.addEventListener("pointerdown", (e) => {
   if ((e.pointerType === "mouse" && e.button !== 0) || state.camMode === "compare") return;
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   $("rulerPopover")?.classList.remove("open");
   if (!state.catalogPinned) closeCatalogPopover();
   closeInRoomPopover();
@@ -4905,6 +5236,8 @@ window.addEventListener("keydown", (e) => {
   }
   state.walkKeys.add(e.code);
   if (e.key === "Escape") {
+    closeAllCustomSelects();
+    dismissWelcomeBanner();
     closeSummaryModal();
     closePipelineDrawer();
     closeQrModal();
@@ -5098,9 +5431,74 @@ document.addEventListener("click", (e) => {
   }
   const ir = $("inRoomPopover");
   if (ir && ir.classList.contains("open") && !ir.contains(e.target) && !e.target.closest("#btnInRoomToggle")) {
-    ir.classList.remove("open");
+    closeInRoomPopover();
+  }
+  if (!e.target.closest(".csel") && !e.target.closest(".csel-menu")) {
+    closeAllCustomSelects();
   }
 });
+
+// Welcome Banner CTAs
+$("btnDismissWelcome")?.addEventListener("click", () => dismissWelcomeBanner(true));
+$("btnWelcomeBrowse")?.addEventListener("click", () => {
+  dismissWelcomeBanner(true);
+  openCatalogPopover();
+});
+$("btnWelcomeAi")?.addEventListener("click", () => {
+  dismissWelcomeBanner(true);
+  openAiDesignerPopover();
+});
+
+// Mobile Minecraft-Style Walk Joystick (Multi-touch safe via pointerId capture; left thumb moves, right thumb looks)
+(function wireMobileJoystick() {
+  const ring = $("joyRing");
+  const knob = $("joyKnob");
+  if (!ring || !knob) return;
+  const MAX_R = 30;
+  const updateFromEvent = (e) => {
+    const r = ring.getBoundingClientRect();
+    const cx = r.left + r.width * 0.5;
+    const cy = r.top + r.height * 0.5;
+    let dx = e.clientX - cx;
+    let dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > MAX_R) {
+      dx = (dx / dist) * MAX_R;
+      dy = (dy / dist) * MAX_R;
+    }
+    knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    state.joystick.x = dx / MAX_R;
+    state.joystick.y = -dy / MAX_R;
+  };
+  const endJoy = (e) => {
+    if (!state.joystick.active) return;
+    if (e && state.joystick.pointerId !== null && e.pointerId !== state.joystick.pointerId) return;
+    state.joystick.active = false;
+    state.joystick.pointerId = null;
+    state.joystick.x = 0;
+    state.joystick.y = 0;
+    ring.classList.remove("active");
+    knob.style.transform = "translate3d(0, 0, 0)";
+  };
+  ring.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    dismissWelcomeBanner();
+    state.joystick.active = true;
+    state.joystick.pointerId = e.pointerId;
+    ring.classList.add("active");
+    try { ring.setPointerCapture(e.pointerId); } catch {}
+    updateFromEvent(e);
+  });
+  ring.addEventListener("pointermove", (e) => {
+    if (!state.joystick.active || e.pointerId !== state.joystick.pointerId) return;
+    e.stopPropagation();
+    e.preventDefault();
+    updateFromEvent(e);
+  });
+  ring.addEventListener("pointerup", (e) => { e.stopPropagation(); endJoy(e); });
+  ring.addEventListener("pointercancel", (e) => { e.stopPropagation(); endJoy(e); });
+})();
 
 // Floating Contextual Item Toolbar actions
 $("floatRotM90")?.addEventListener("click", () => rotateActiveEntity(-90));
@@ -5124,10 +5522,12 @@ $("styleFilters")?.addEventListener("click", (e) => {
 });
 $("catalogBrand")?.addEventListener("change", (e) => {
   state.catalogBrand = e.target.value || "all";
+  renderCatalogFilterControls();
   renderCatalogList();
 });
 $("catalogSort")?.addEventListener("change", (e) => {
   state.catalogSort = e.target.value || "featured";
+  syncCustomSelect($("catalogSort"));
   renderCatalogList();
 });
 $("catalogSearch")?.addEventListener("input", (e) => {
@@ -5290,10 +5690,14 @@ function ensureLiveHostConnected() {
 }
 
 async function openQrModal() {
+  dismissWelcomeBanner();
+  closeAllCustomSelects();
   closeSummaryModal();
   closePipelineDrawer();
   closeRoomLightPopover();
   closeAiDesignerPopover();
+  closeCatalogPopover();
+  closeInRoomPopover();
   // Ensure there are live multi-brand pieces on stage for audience phones to move immediately!
   if (!state.placedItems.length) {
     await applyEventPreset("vip_lounge", { focusCam: true });
@@ -5304,12 +5708,14 @@ async function openQrModal() {
   if ($("btnOpenRemotePreview")) $("btnOpenRemotePreview").href = remoteUrl;
   if ($("qrSvgImg")) $("qrSvgImg").src = `/api/live/qr.svg?url=${encodeURIComponent(remoteUrl)}`;
   $("qrModal")?.classList.add("open");
+  updateMobileJoystickVisibility();
   updateQrStatusText();
   pushLiveSnapshotSoon(true);
 }
 
 function closeQrModal() {
   $("qrModal")?.classList.remove("open");
+  updateMobileJoystickVisibility();
 }
 
 $("btnLiveQr")?.addEventListener("click", () => openQrModal());
@@ -5366,6 +5772,8 @@ function onResize() {
   perspCam.updateProjectionMatrix();
   if (state.camMode === "plan") applyPlanCamera();
   if (state.camMode === "compare") applyCompareFrame(state.compareFrameIdx);
+  closeAllCustomSelects();
+  updateMobileJoystickVisibility();
 }
 window.addEventListener("resize", onResize);
 
@@ -5394,17 +5802,31 @@ function animate(now) {
     if (fpsPill) fpsPill.textContent = t("fpsScale", { fps: state.fps });
   }
 
-  if (state.camMode === "walk" && state.walkKeys.size) {
-    const speed = (state.walkKeys.has("ShiftLeft") || state.walkKeys.has("ShiftRight") ? 3.8 : 2.1) * dt;
+  const joyMag = Math.hypot(state.joystick.x, state.joystick.y);
+  if (state.camMode === "walk" && (state.walkKeys.size || joyMag > 0.08)) {
     const fwd = new THREE.Vector3(-Math.sin(state.walkYaw), 0, -Math.cos(state.walkYaw));
     const right = new THREE.Vector3(Math.cos(state.walkYaw), 0, -Math.sin(state.walkYaw));
     const move = new THREE.Vector3();
-    if (state.walkKeys.has("KeyW") || state.walkKeys.has("ArrowUp")) move.add(fwd);
-    if (state.walkKeys.has("KeyS") || state.walkKeys.has("ArrowDown")) move.sub(fwd);
-    if (state.walkKeys.has("KeyD") || state.walkKeys.has("ArrowRight")) move.add(right);
-    if (state.walkKeys.has("KeyA") || state.walkKeys.has("ArrowLeft")) move.sub(right);
+    if (state.walkKeys.size) {
+      const keyMove = new THREE.Vector3();
+      if (state.walkKeys.has("KeyW") || state.walkKeys.has("ArrowUp")) keyMove.add(fwd);
+      if (state.walkKeys.has("KeyS") || state.walkKeys.has("ArrowDown")) keyMove.sub(fwd);
+      if (state.walkKeys.has("KeyD") || state.walkKeys.has("ArrowRight")) keyMove.add(right);
+      if (state.walkKeys.has("KeyA") || state.walkKeys.has("ArrowLeft")) keyMove.sub(right);
+      if (keyMove.lengthSq() > 0) {
+        const keySpeed = (state.walkKeys.has("ShiftLeft") || state.walkKeys.has("ShiftRight") ? 3.8 : 2.1) * dt;
+        move.add(keyMove.normalize().multiplyScalar(keySpeed));
+      }
+    }
+    if (joyMag > 0.08) {
+      const clampedMag = Math.min(1, joyMag);
+      const jx = (state.joystick.x / joyMag) * clampedMag;
+      const jy = (state.joystick.y / joyMag) * clampedMag;
+      const joySpeed = 2.35 * dt;
+      move.addScaledVector(fwd, jy * joySpeed);
+      move.addScaledVector(right, jx * joySpeed);
+    }
     if (move.lengthSq() > 0) {
-      move.normalize().multiplyScalar(speed);
       state.walkPos.copy(clampToRoom(state.walkPos.clone().add(move)));
       applyWalkCamera();
     }
@@ -5433,6 +5855,9 @@ function animate(now) {
 
 // ---- Boot & Automation API
 async function boot() {
+  enhanceCustomSelect($("presetSelect"), { presetStyle: true, minWidth: 205 });
+  enhanceCustomSelect($("catalogBrand"), { brandLogos: true, minWidth: 185 });
+  enhanceCustomSelect($("catalogSort"), { minWidth: 165 });
   onResize();
   syncPresetsVisibility();
   syncQrVisibility();
@@ -5545,6 +5970,9 @@ async function boot() {
   if (params.get("summary") === "1") openSummaryModal();
   if (params.get("pipeline") === "1") openPipelineDrawer();
 
+  showWelcomeBannerIfEligible();
+  updateMobileJoystickVisibility();
+
   const api = {
     state,
     perspCam,
@@ -5608,6 +6036,12 @@ async function boot() {
     switchPlacedVariant,
     liveSync,
     saveRoomPlanPng,
+    dismissWelcomeBanner,
+    updateMobileJoystickVisibility,
+    setJoystickVector: (x, y) => {
+      state.joystick.x = THREE.MathUtils.clamp(Number(x) || 0, -1, 1);
+      state.joystick.y = THREE.MathUtils.clamp(Number(y) || 0, -1, 1);
+    },
     ready: true,
   };
   window.__inscribi = api;

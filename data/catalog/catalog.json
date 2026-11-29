@@ -38,7 +38,8 @@
         "requestId": "01a222d4-7375-7153-9d9b-a53bc60864b6",
         "generationSec": 92.2,
         "costUsd": 0.3,
-        "default": true
+        "default": true,
+        "labelTr": "Terrakota kadife"
       },
       {
         "id": "forest_green",
@@ -50,7 +51,8 @@
         "recolorRequestId": "01a223a8-c760-7be2-bd88-d2801e566597",
         "requestId": "01a223aa-678a-7963-890a-761003a05890",
         "generationSec": 163.4,
-        "costUsd": 0.348
+        "costUsd": 0.348,
+        "labelTr": "Orman yeşili kadife"
       },
       {
         "id": "linen_beige",
@@ -62,9 +64,12 @@
         "recolorRequestId": "01a223a8-c76f-7243-9530-7eb16bc93f26",
         "requestId": "01a223aa-678c-7132-a02e-2b174aa4b3c1",
         "generationSec": 219.6,
-        "costUsd": 0.348
+        "costUsd": 0.348,
+        "labelTr": "Sıcak keten bej"
       }
-    ]
+    ],
+    "nameTr": "March 3'lü Kadife Koltuk",
+    "materialTr": "Polyester kadife, siyah ahşap ayak"
   },
   {
     "id": "vivense_masse_corner_sofa",
@@ -135,7 +140,9 @@
         "generationSec": 170.1,
         "costUsd": 0.348
       }
-    ]
+    ],
+    "nameTr": "Masse L Köşe Koltuk (Krem)",
+    "materialTr": "Dokulu krem kumaş, ceviz ahşap ayak"
   },
   {
     "id": "kelebek_tune_armchair",
@@ -205,7 +212,9 @@
         "generationSec": 231.3,
         "costUsd": 0.348
       }
-    ]
+    ],
+    "nameTr": "Tune Berjer (Yanık Turuncu)",
+    "materialTr": "Yanık turuncu pamuklu dokuma, siyah çelik gövde, ceviz kolçak"
   },
   {
     "id": "tepehome_carmen_table",
@@ -235,7 +244,9 @@
     "requestId": "01a223a8-f1e9-7f42-ad67-4cc2e6a60a5e",
     "generationSec": 62.7,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Carmen Taş Tablalı Yemek Masası (180×108)",
+    "materialTr": "Antrasit taş dokulu tabla, açılı mat siyah ayak"
   },
   {
     "id": "mudo_rachel_table",
@@ -264,7 +275,9 @@
     "requestId": "01a222db-e9df-7b53-9499-f233f06fb6c1",
     "generationSec": 186.3,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Rachel Seramik Orta Sehpa (120×80)",
+    "materialTr": "Porselen seramik tabla, şampanya demir ayak"
   },
   {
     "id": "mudo_wabi_console",
@@ -293,7 +306,9 @@
     "requestId": "01a222db-e9fb-7da0-833c-5b74efe36d8c",
     "generationSec": 228.4,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Wabi Masif Meşe Konsol (180×40)",
+    "materialTr": "Masif meşe"
   },
   {
     "id": "vivense_vesta_lamp",
@@ -323,7 +338,9 @@
     "requestId": "01a223aa-678e-7710-9d40-a6c3235c5382",
     "generationSec": 219.4,
     "triangles": 30000,
-    "costUsd": 0.348
+    "costUsd": 0.348,
+    "nameTr": "Vesta Yaylı Lambader (Bordo & Krem)",
+    "materialTr": "Bordo elektrostatik çelik gövde, krem metal başlık"
   },
   {
     "id": "tepehome_edmond_sofa",
@@ -394,7 +411,9 @@
         "generationSec": 83.8,
         "costUsd": 0.348
       }
-    ]
+    ],
+    "nameTr": "Edmond 3'lü Fildişi Keten Koltuk",
+    "materialTr": "Fildişi dokulu keten kumaş, ceviz ahşap ayak"
   },
   {
     "id": "kelebek_noven_sofa",
@@ -423,7 +442,9 @@
     "requestId": "01a22463-f2fd-7022-aa3b-b11bb1757195",
     "generationSec": 107.1,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Noven 3'lü Sıcak Bej Koltuk",
+    "materialTr": "Sıcak bej şönil dokuma kumaş, yuvarlak silindir kolçak"
   },
   {
     "id": "vivense_side_coffee_table",
@@ -452,7 +473,9 @@
     "requestId": "01a2245d-c991-7ac0-ae62-b8d5a2d334dd",
     "generationSec": 155.4,
     "triangles": 29994,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Side Yivli Meşe Yuvarlak Orta Sehpa (Ø80)",
+    "materialTr": "Doğal meşe yuvarlak tabla, yivli ahşap sütun ayak"
   },
   {
     "id": "mudo_lagos_armchair",
@@ -481,7 +504,9 @@
     "requestId": "01a2245b-8a73-77f1-b893-b4eb9312a0c5",
     "generationSec": 194.5,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Lagos Fildişi Bukle Döner Berjer",
+    "materialTr": "Fildişi dokulu bukle kumaş, gizli döner mekanizma"
   },
   {
     "id": "tepehome_roma_sofa",
@@ -511,7 +536,9 @@
     "generationSec": 80.9,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 89818
+    "listPriceTry": 89818,
+    "nameTr": "Roma 3'lü Espresso Kadife Koltuk",
+    "materialTr": "Espresso kadife kumaş, klasik kavisli kolçak, koyu ahşap ayak"
   },
   {
     "id": "kelebek_savia_sofa",
@@ -540,7 +567,9 @@
     "requestId": "01a22464-5eba-7363-a4d3-1c0290428052",
     "generationSec": 109,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Savia 2'li Kakao Kadife Koltuk",
+    "materialTr": "Kakao kahve kadife dokulu kumaş, doğal ahşap ayak"
   },
   {
     "id": "vivense_lesley_coffee_table",
@@ -569,7 +598,9 @@
     "requestId": "01a2245e-8e2a-7c20-a5ef-8becf54ef247",
     "generationSec": 89.5,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Lesley Traverten Kare Orta Sehpa (80×80)",
+    "materialTr": "Mat traverten dokulu gövde, girintili mimari kaide"
   },
   {
     "id": "mudo_bond_armchair",
@@ -599,7 +630,9 @@
     "generationSec": 253,
     "triangles": 30000,
     "costUsd": 0.348,
-    "isolateRequestId": "01a2245b-8a88-7ba2-b29b-c1cf426984eb"
+    "isolateRequestId": "01a2245b-8a88-7ba2-b29b-c1cf426984eb",
+    "nameTr": "Bond Vizon Bukle Berjer",
+    "materialTr": "Sıcak vizon bukle kumaş, mat siyah kaide"
   },
   {
     "id": "tepehome_oregon_armchair",
@@ -629,7 +662,9 @@
     "generationSec": 148.7,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 42364
+    "listPriceTry": 42364,
+    "nameTr": "Oregon Krem Bukle Döner Berjer",
+    "materialTr": "Krem bukle kumaş, saran sırt formu, döner kaide"
   },
   {
     "id": "kelebek_lisa_armchair",
@@ -658,7 +693,9 @@
     "requestId": "01a22464-9949-7b60-b256-7fd4dccb190a",
     "generationSec": 97.9,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Lisa Zümrüt Yeşili Sallanan Berjer",
+    "materialTr": "Zümrüt yeşili pamuklu dokuma, bükme meşe sallanan ayak"
   },
   {
     "id": "vivense_madera_dining_table",
@@ -687,7 +724,9 @@
     "requestId": "01a2245f-2a85-7e70-8c72-ed18f9728fcb",
     "generationSec": 81.1,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Madera Çift Renk Yemek Masası (190×92)",
+    "materialTr": "Açık dişbudak tabla, mimari ceviz kızak ayak"
   },
   {
     "id": "mudo_lina_dining_table",
@@ -716,7 +755,9 @@
     "requestId": "01a2245b-8c05-73c3-a3b9-6bebf0df6506",
     "generationSec": 233.2,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Lina Oval Yemek Masası (220×125)",
+    "materialTr": "Füme meşe kaplama oval tabla, heykelsi konik ayak"
   },
   {
     "id": "tepehome_stockholm_armchair",
@@ -746,7 +787,9 @@
     "generationSec": 148.7,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 60182
+    "listPriceTry": 60182,
+    "nameTr": "Stockholm Vizon Heykelsi Berjer",
+    "materialTr": "Sıcak vizon nubuk dokulu kumaş, alçak lounge form"
   },
   {
     "id": "kelebek_poggie_armchair",
@@ -775,7 +818,9 @@
     "requestId": "01a22464-d127-7e41-b56c-428ec5278a19",
     "generationSec": 85.4,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Poggie Antrasit Ahşap Gövdeli Berjer",
+    "materialTr": "Antrasit pamuklu kumaş, doğal dişbudak ahşap iskelet"
   },
   {
     "id": "vivense_calen_chair",
@@ -804,7 +849,9 @@
     "requestId": "01a2245f-2f87-7f41-b5dc-e90d47291e43",
     "generationSec": 66.3,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Calen Terrakota Kumaş Yemek Sandalyesi",
+    "materialTr": "Terrakota dokuma kumaş, konik doğal kayın ayak"
   },
   {
     "id": "mudo_harvey_tv_console",
@@ -833,7 +880,9 @@
     "requestId": "01a2245b-8a2b-70d2-a222-ffb4dfe8c52e",
     "generationSec": 59.9,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Harvey Oval Vizon TV Ünitesi (196)",
+    "materialTr": "Mat lake vizon ahşap, yuvarlak kenarlar, koyu bronz ayak"
   },
   {
     "id": "tepehome_alaska_coffee_table",
@@ -863,7 +912,9 @@
     "generationSec": 198.3,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 81667
+    "listPriceTry": 81667,
+    "nameTr": "Alaska Organik Taş Orta Sehpa (130×80)",
+    "materialTr": "Taş dokulu pahlı tabla, heykelsi bronz-vizon çift ayak"
   },
   {
     "id": "kelebek_armin_coffee_table",
@@ -892,7 +943,9 @@
     "requestId": "01a22465-0d88-7571-92f5-ab7c1086a579",
     "generationSec": 111.2,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Armin Ceviz & Cam Orta Sehpa (120×73)",
+    "materialTr": "Ceviz tabla ve füme cam detay, mat siyah çelik gövde"
   },
   {
     "id": "vivense_sento_chair",
@@ -921,7 +974,9 @@
     "requestId": "01a2245f-f9e9-76a2-bab1-eea7096aacc4",
     "generationSec": 65.8,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Sento Krem Kavisli Yemek Sandalyesi",
+    "materialTr": "Krem dokulu kumaş, kavisli sırtlık, ceviz ahşap ayak"
   },
   {
     "id": "mudo_gala_bookcase",
@@ -950,7 +1005,9 @@
     "requestId": "01a2245b-8a36-74a3-bb0d-38139517c773",
     "generationSec": 144.3,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Gala Asimetrik Pirinç Kitaplık",
+    "materialTr": "Fırçalanmış pirinç çelik gövde, şeffaf temperli cam raflar"
   },
   {
     "id": "tepehome_orenda_desk",
@@ -980,7 +1037,9 @@
     "generationSec": 116.6,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 20833
+    "listPriceTry": 20833,
+    "nameTr": "Orenda Ceviz & Çelik Çalışma Masası (123)",
+    "materialTr": "Ceviz kaplama 2 çekmeceli tabla, mat siyah X çelik ayak"
   },
   {
     "id": "kelebek_savia_console",
@@ -1009,7 +1068,9 @@
     "requestId": "01a22465-9f70-7b31-855e-5b0555864e2c",
     "generationSec": 157,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Savia Açık Meşe Konsol (184)",
+    "materialTr": "Açık meşe yivli kapak, pirinç kulp, açılı ayak"
   },
   {
     "id": "vivense_talia_console",
@@ -1039,7 +1100,9 @@
     "generationSec": 131.9,
     "triangles": 30000,
     "costUsd": 0.348,
-    "isolateRequestId": "01a22460-24eb-7970-873b-9cf91ff07d41"
+    "isolateRequestId": "01a22460-24eb-7970-873b-9cf91ff07d41",
+    "nameTr": "Talia Yivli Adaçayı Konsol (180)",
+    "materialTr": "Mat adaçayı-vizon yivli kapak, masif konik ahşap ayak"
   },
   {
     "id": "mudo_troy_pouf",
@@ -1068,7 +1131,9 @@
     "requestId": "01a2245c-8181-7cc0-828b-d1e997593684",
     "generationSec": 172.5,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Troy Terrakota Kumaş Bench Puf",
+    "materialTr": "Terrakota dokuma kumaş, masif ahşap iç iskelet"
   },
   {
     "id": "tepehome_stafford_chair",
@@ -1098,7 +1163,9 @@
     "generationSec": 81.4,
     "triangles": 30000,
     "costUsd": 0.3,
-    "listPriceTry": 16667
+    "listPriceTry": 16667,
+    "nameTr": "Stafford Konyak Deri Yemek Sandalyesi",
+    "materialTr": "Konyak deri oturum ve kolçak, masif koyu ceviz gövde"
   },
   {
     "id": "kelebek_sanda_bookcase",
@@ -1127,7 +1194,9 @@
     "requestId": "01a22466-13e7-7512-82f4-86eee6ff559c",
     "generationSec": 81.2,
     "triangles": 30000,
-    "costUsd": 0.3
+    "costUsd": 0.3,
+    "nameTr": "Sanda Asimetrik Meşe & Çelik Kitaplık",
+    "materialTr": "Doğal meşe kademeli raflar, mat siyah geometrik çelik gövde"
   },
   {
     "id": "vivense_torenna_cabinet",
@@ -1157,7 +1226,9 @@
     "generationSec": 111.9,
     "triangles": 30000,
     "costUsd": 0.348,
-    "isolateRequestId": "01a22460-3679-7863-a979-43e536f0c321"
+    "isolateRequestId": "01a22460-3679-7863-a979-43e536f0c321",
+    "nameTr": "Torenna Hazeran 4 Kapaklı Dolap",
+    "materialTr": "Doğal meşe gövde, örgü hazeran rattan kapak, masif ayak"
   },
   {
     "id": "tepehome_wood_table_lamp",
@@ -1187,6 +1258,8 @@
     "generationSec": 78.5,
     "triangles": 30000,
     "costUsd": 0.348,
-    "isolateRequestId": "01a22463-57a9-7a91-9125-057dead761a1"
+    "isolateRequestId": "01a22463-57a9-7a91-9125-057dead761a1",
+    "nameTr": "Torna Ceviz Modern Masa Lambası",
+    "materialTr": "Doğal torna ceviz gövde, mat siyah çelik taban, fildişi keten başlık"
   }
 ]

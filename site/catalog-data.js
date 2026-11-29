@@ -54,7 +54,8 @@ export const CATALOG = [
         "hex": "#d4c5b0",
         "glb": "https://v3b.fal.media/files/b/0ab45173/TBkgurNiv1vas5mOoQwo1_game.glb"
       }
-    ]
+    ],
+    "nameTr": "March 3'lü Kadife Koltuk"
   },
   {
     "id": "vivense_masse_corner_sofa",
@@ -98,7 +99,8 @@ export const CATALOG = [
         "glb": "https://v3b.fal.media/files/b/0ab45c3f/C6KnzmrAr6utDapUxZODA_game.glb"
       }
     ],
-    "flag": "too-wide"
+    "flag": "too-wide",
+    "nameTr": "Masse L Köşe Koltuk (Krem)"
   },
   {
     "id": "kelebek_tune_armchair",
@@ -145,7 +147,8 @@ export const CATALOG = [
         "cameraOrbit": "125deg 72deg auto"
       }
     ],
-    "cameraOrbit": "215deg 72deg auto"
+    "cameraOrbit": "215deg 72deg auto",
+    "nameTr": "Tune Berjer (Yanık Turuncu)"
   },
   {
     "id": "tepehome_carmen_table",
@@ -175,7 +178,8 @@ export const CATALOG = [
         "glb": "https://v3b.fal.media/files/b/0ab4515a/4mu74wRr_HE0QKHEFJSTn_game.glb"
       }
     ],
-    "listPriceTry": 55167
+    "listPriceTry": 55167,
+    "nameTr": "Carmen Taş Tablalı Yemek Masası (180×108)"
   },
   {
     "id": "mudo_rachel_table",
@@ -204,7 +208,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab44d2a/RHHOnoNtMvug-e3kouT27_mudo_rachel_table.glb"
       }
-    ]
+    ],
+    "nameTr": "Rachel Seramik Orta Sehpa (120×80)"
   },
   {
     "id": "mudo_wabi_console",
@@ -233,7 +238,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab44d2b/q_a0q2q3GWmCNzBXkPhs5_mudo_wabi_console.glb"
       }
-    ]
+    ],
+    "nameTr": "Wabi Masif Meşe Konsol (180×40)"
   },
   {
     "id": "vivense_vesta_lamp",
@@ -262,7 +268,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab45173/_VdqoGsYV1hwoH88H8wcq_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Vesta Yaylı Lambader (Bordo & Krem)"
   },
   {
     "id": "tepehome_edmond_sofa",
@@ -306,7 +313,8 @@ export const CATALOG = [
         "glb": "https://v3b.fal.media/files/b/0ab45c37/sdLUp0AF-QnLc1qndkGkk_game.glb"
       }
     ],
-    "listPriceTry": 97455
+    "listPriceTry": 97455,
+    "nameTr": "Edmond 3'lü Fildişi Keten Koltuk"
   },
   {
     "id": "kelebek_noven_sofa",
@@ -335,7 +343,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab45628/J-F5VbXaLQOOz25yjQb3X_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Noven 3'lü Sıcak Bej Koltuk"
   },
   {
     "id": "mudo_bond_armchair",
@@ -364,7 +373,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab45604/XcUz_au3o4Bas44doQBkG_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Bond Vizon Bukle Berjer"
   },
   {
     "id": "vivense_madera_dining_table",
@@ -393,7 +403,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab45606/4o7xM07PIyh3pW23aaTzg_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Madera Çift Renk Yemek Masası (190×92)"
   },
   {
     "id": "tepehome_stockholm_armchair",
@@ -423,7 +434,8 @@ export const CATALOG = [
         "glb": "https://v3b.fal.media/files/b/0ab4561d/ZGR9AuA9IuGn5Ktw-EE8U_game.glb"
       }
     ],
-    "listPriceTry": 60182
+    "listPriceTry": 60182,
+    "nameTr": "Stockholm Vizon Heykelsi Berjer"
   },
   {
     "id": "kelebek_lisa_armchair",
@@ -452,7 +464,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab4562b/1k7_-jnJlD3iMbxe7J-vj_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Lisa Zümrüt Yeşili Sallanan Berjer"
   },
   {
     "id": "vivense_talia_console",
@@ -481,7 +494,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab45619/KzUehkkyGKIp2IqGD2rJb_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Talia Yivli Adaçayı Konsol (180)"
   },
   {
     "id": "kelebek_armin_coffee_table",
@@ -510,7 +524,8 @@ export const CATALOG = [
         "hex": "#b5532c",
         "glb": "https://v3b.fal.media/files/b/0ab4562f/l-IMmUpJZBe5YgTQhy-d9_game.glb"
       }
-    ]
+    ],
+    "nameTr": "Armin Ceviz & Cam Orta Sehpa (120×73)"
   },
   {
     "id": "tepehome_stafford_chair",
@@ -540,6 +555,7 @@ export const CATALOG = [
         "glb": "https://v3b.fal.media/files/b/0ab45621/ByYViYGuGP904VL46LeiF_game.glb"
       }
     ],
-    "listPriceTry": 16667
+    "listPriceTry": 16667,
+    "nameTr": "Stafford Konyak Deri Yemek Sandalyesi"
   }
 ];
