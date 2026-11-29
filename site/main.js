@@ -1,6 +1,6 @@
 import { CATALOG, CATALOG_META } from "./catalog-data.js";
 
-const STUDIO_BASE_URL = "https://studio.116.203.199.145.sslip.io/";
+const STUDIO_BASE_URL = "https://studio.inscribi.com/";
 const LANG_STORAGE_KEY = "inscribi-lang";
 const PAGE_SIZE = 8;
 

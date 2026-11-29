@@ -193,6 +193,7 @@ const state = {
   staticObstacles: [],                 // Static architectural OBBs (bleachers + oak column #02)
   showRulers: true,
   activePresetId: "default",
+  presetRunId: 0,
 
   objectEntries: [],   // RoomPlan slot entries
   hoveredObjectIdx: null,
@@ -1331,12 +1332,13 @@ function refreshSlotVisibility() {
 }
 
 function clearRoomAll() {
+  state.presetRunId++;
   state.roomCleared = true;
   state.activePresetId = "empty";
   state.activeAssetId = null;
   state.selectedObjectIdx = null;
   if ($("presetSelect")) $("presetSelect").value = "empty";
-  for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true);
+  for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true, false);
   // Tuck any moved stage props (like the keynote lectern) cleanly back to their architectural perimeter poses
   for (const a of state.sceneAssets) {
     if (a.kind === "prop") {
@@ -1351,16 +1353,18 @@ function clearRoomAll() {
   updateSelectionAndRulers();
   renderSlotPanel();
   renderObjectsList();
+  updatePlacedHud();
   updateCoverageBadge();
   showToast(t("toastEmptyHall"));
 }
 
 function restoreRealObjectsAll() {
+  state.presetRunId++;
   state.roomCleared = false;
   state.activePresetId = "default";
   state.activeAssetId = null;
   if ($("presetSelect")) $("presetSelect").value = "default";
-  for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true);
+  for (const pl of [...state.placedItems]) removePlacedItem(pl.uid, true, false);
   for (const o of state.objectEntries) o.extractedHidden = false;
   for (const a of state.sceneAssets) {
     a.hidden = false;
@@ -1373,6 +1377,7 @@ function restoreRealObjectsAll() {
   updateSelectionAndRulers();
   renderSlotPanel();
   renderObjectsList();
+  updatePlacedHud();
   updateCoverageBadge();
   const n = state.sceneAssets.filter((a) => a.group.visible).length;
   showToast(n ? t("toastRestoredObjects", { count: n }) : t("toastRestoredSlots"));
@@ -2471,8 +2476,9 @@ function normalizeAndScaleModel(rawScene, targetW, targetD, itemW, itemD) {
   return { fit, scale: k, finalW: alignedW * k, finalD: alignedD * k, finalH: size.y * k, rawAlignedW: alignedW };
 }
 
-async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 0, fitToSlot = false, slotIndex = null, overridePos = null, overrideYaw = null, silent = false, overrideUid = null, overrideVariantId = null, recordUndo = true } = {}) {
+async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 0, fitToSlot = false, slotIndex = null, overridePos = null, overrideYaw = null, silent = false, overrideUid = null, overrideVariantId = null, recordUndo = true, expectedPresetRunId = null } = {}) {
   if (!item) return null;
+  if (expectedPresetRunId !== null && state.presetRunId !== expectedPresetRunId) return null;
   if (recordUndo && !silent && !state.isRestoringUndo) pushUndoSnapshot("place");
   const activeVar = (overrideVariantId && item.variants?.find((v) => v.id === overrideVariantId)) || getActiveVariant(item);
   const targetGlbUrl = activeVar?.glbUrl || item.glbUrl;
@@ -2485,6 +2491,7 @@ async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 
     showToast(t("toastLoadFailed", { name: item.name, err: err.message }), 4000);
     return null;
   }
+  if (expectedPresetRunId !== null && state.presetRunId !== expectedPresetRunId) return null;
 
   const targetSlotIdx = slotIndex !== null ? slotIndex : (replaceSelected ? state.selectedObjectIdx : null);
   const slot = targetSlotIdx !== null ? state.objectEntries.find((o) => o.index === targetSlotIdx) : null;
@@ -2569,7 +2576,9 @@ async function placeCatalogItem(item, { replaceSelected = false, yawOffsetDeg = 
 }
 
 async function loadMudoLoungeSet({ focusCam = true } = {}) {
+  const runId = ++state.presetRunId;
   if (!state.catalog.some((c) => c.id === "mudo_march_sofa")) await loadCatalog(true);
+  if (state.presetRunId !== runId) return [];
   const byId = (id) => state.catalog.find((c) => c.id === id);
   const sofa = byId("mudo_march_sofa");
   const armchair = byId("kelebek_tune_armchair");
@@ -2612,18 +2621,23 @@ async function loadMudoLoungeSet({ focusCam = true } = {}) {
 
     const placed = [];
     // 1. Mudo March Velvet Sofa in measured 2.30×1.05 m Stage Center Bay (#99 -> Fits +15 cm; faces presentation stage +Z)
-    placed.push(await placeCatalogItem(sofa, { slotIndex: 99, silent: true }));
+    placed.push(await placeCatalogItem(sofa, { slotIndex: 99, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return [];
     // 2. Mudo Rachel Ceramic Coffee Table centered cleanly in front of sofa (45 cm legroom gap)
-    placed.push(await placeCatalogItem(table, { slotIndex: null, overridePos: w0Pt(-1.10, 8.55), overrideYaw: faceStageYaw, silent: true }));
+    placed.push(await placeCatalogItem(table, { slotIndex: null, overridePos: w0Pt(-1.10, 8.55), overrideYaw: faceStageYaw, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return [];
     // 3. Kelebek Tune Lounge Armchair angled warmly toward coffee table & stage
-    placed.push(await placeCatalogItem(armchair, { slotIndex: null, overridePos: w0Pt(0.98, 8.15), overrideYaw: faceStageYaw - 0.56, silent: true }));
+    placed.push(await placeCatalogItem(armchair, { slotIndex: null, overridePos: w0Pt(0.98, 8.15), overrideYaw: faceStageYaw - 0.56, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return [];
     // 4. Vivense Vesta Arched Floor Lamp beside left sofa armrest with generous 32 cm clearance
     if (lamp) {
-      placed.push(await placeCatalogItem(lamp, { slotIndex: null, overridePos: w0Pt(-2.62, 7.15), overrideYaw: faceStageYaw + 0.48, silent: true }));
+      placed.push(await placeCatalogItem(lamp, { slotIndex: null, overridePos: w0Pt(-2.62, 7.15), overrideYaw: faceStageYaw + 0.48, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+      if (state.presetRunId !== runId) return [];
     }
     // 5. Tepe Home Carmen Stone-Top Hospitality Table on left VIP wing (generous 85 cm walkway)
     if (diningTable) {
-      placed.push(await placeCatalogItem(diningTable, { slotIndex: null, overridePos: w0Pt(-3.88, 7.90), overrideYaw: faceStageYaw + Math.PI * 0.5, silent: true }));
+      placed.push(await placeCatalogItem(diningTable, { slotIndex: null, overridePos: w0Pt(-3.88, 7.90), overrideYaw: faceStageYaw + Math.PI * 0.5, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+      if (state.presetRunId !== runId) return [];
     }
 
     state.selectedCatalogId = sofa.id;
@@ -3009,6 +3023,7 @@ async function applyEventPreset(presetId, { focusCam = true } = {}) {
   const w0 = state.room?.walls?.[0];
   if (!w0) return;
 
+  const runId = ++state.presetRunId;
   pushUndoSnapshot(`preset_${presetId}`);
   const Mw0 = toMat4(w0.transform);
   const zdir = new THREE.Vector3(Mw0.elements[8], 0, Mw0.elements[10]).normalize();
@@ -3062,10 +3077,14 @@ async function applyEventPreset(presetId, { focusCam = true } = {}) {
     const cTable = byId("mudo_rachel_table");
     const lamp = byId("vivense_vesta_lamp");
     // Fireside panel: 2-guest Mudo March sofa + moderator Kelebek Tune armchair + Rachel table + Vesta lamp facing bleachers!
-    if (sofa) placed.push(await placeCatalogItem(sofa, { slotIndex: null, overridePos: w0Pt(0.05, 9.55), overrideYaw: faceAudienceYaw - 0.16, silent: true, recordUndo: false }));
-    if (kChair) placed.push(await placeCatalogItem(kChair, { slotIndex: null, overridePos: w0Pt(-2.05, 9.15), overrideYaw: faceAudienceYaw + 0.46, silent: true, recordUndo: false }));
-    if (cTable) placed.push(await placeCatalogItem(cTable, { slotIndex: null, overridePos: w0Pt(-0.62, 8.10), overrideYaw: faceAudienceYaw, silent: true, recordUndo: false }));
-    if (lamp) placed.push(await placeCatalogItem(lamp, { slotIndex: null, overridePos: w0Pt(1.55, 9.55), overrideYaw: faceAudienceYaw - 0.55, silent: true, recordUndo: false }));
+    if (sofa) placed.push(await placeCatalogItem(sofa, { slotIndex: null, overridePos: w0Pt(0.05, 9.55), overrideYaw: faceAudienceYaw - 0.16, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (kChair) placed.push(await placeCatalogItem(kChair, { slotIndex: null, overridePos: w0Pt(-2.05, 9.15), overrideYaw: faceAudienceYaw + 0.46, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (cTable) placed.push(await placeCatalogItem(cTable, { slotIndex: null, overridePos: w0Pt(-0.62, 8.10), overrideYaw: faceAudienceYaw, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (lamp) placed.push(await placeCatalogItem(lamp, { slotIndex: null, overridePos: w0Pt(1.55, 9.55), overrideYaw: faceAudienceYaw - 0.55, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
 
     if (placed[0]) selectPlaced(placed[0].uid);
     if (focusCam) focusKeynoteAudienceView();
@@ -3088,11 +3107,16 @@ async function applyEventPreset(presetId, { focusCam = true } = {}) {
     const sofa = byId("mudo_march_sofa");
     const kChair = byId("kelebek_tune_armchair");
     const cTable = byId("mudo_rachel_table");
-    if (sofa) placed.push(await placeCatalogItem(sofa, { slotIndex: 99, silent: true, recordUndo: false }));
-    if (cTable) placed.push(await placeCatalogItem(cTable, { slotIndex: null, overridePos: w0Pt(-1.10, 8.60), overrideYaw: faceCamYaw, silent: true, recordUndo: false }));
-    if (kChair) placed.push(await placeCatalogItem(kChair, { slotIndex: null, overridePos: w0Pt(0.95, 8.40), overrideYaw: faceCamYaw - 0.78, silent: true, recordUndo: false }));
-    if (dining) placed.push(await placeCatalogItem(dining, { slotIndex: null, overridePos: w0Pt(-3.88, 7.80), overrideYaw: faceCamYaw + Math.PI * 0.5, silent: true, recordUndo: false }));
-    if (consoleIt) placed.push(await placeCatalogItem(consoleIt, { slotIndex: null, overridePos: w0Pt(2.45, 7.35), overrideYaw: faceCamYaw - Math.PI * 0.5, silent: true, recordUndo: false }));
+    if (sofa) placed.push(await placeCatalogItem(sofa, { slotIndex: 99, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (cTable) placed.push(await placeCatalogItem(cTable, { slotIndex: null, overridePos: w0Pt(-1.10, 8.60), overrideYaw: faceCamYaw, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (kChair) placed.push(await placeCatalogItem(kChair, { slotIndex: null, overridePos: w0Pt(0.95, 8.40), overrideYaw: faceCamYaw - 0.78, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (dining) placed.push(await placeCatalogItem(dining, { slotIndex: null, overridePos: w0Pt(-3.88, 7.80), overrideYaw: faceCamYaw + Math.PI * 0.5, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
+    if (consoleIt) placed.push(await placeCatalogItem(consoleIt, { slotIndex: null, overridePos: w0Pt(2.45, 7.35), overrideYaw: faceCamYaw - Math.PI * 0.5, silent: true, recordUndo: false, expectedPresetRunId: runId }));
+    if (state.presetRunId !== runId) return;
 
     if (placed[0]) selectPlaced(placed[0].uid);
     if (focusCam) focusLoungeHero();
@@ -3144,6 +3168,7 @@ function updatePlacedHud() {
       totalPill.textContent = `· ${formatTry(totalTry)}`;
       totalPill.style.display = "inline";
     } else {
+      totalPill.textContent = "";
       totalPill.style.display = "none";
     }
   }

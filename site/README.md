@@ -7,11 +7,11 @@ cd site
 python3 -m http.server 5191 --bind 127.0.0.1   # http://127.0.0.1:5191
 ```
 
-Deploy: serve this folder as static files (e.g. Coolify static site at `https://architect.116.203.199.145.sslip.io/`). No `.glb` files are stored here; interactive `<model-viewer>` cards stream GLBs directly from the fal CDN.
+Deploy: serve this folder as static files (e.g. Coolify static site at `https://architect.inscribi.com/`). No `.glb` files are stored here; interactive `<model-viewer>` cards stream GLBs directly from the fal CDN.
 
 ## Page structure
 
-1. **Hero + Try Free Bridge**: "Try every brand in your own room", brand strip (Mudo · Vivense · Tepe Home · Kelebek), primary **Try Free / Ücretsiz Dene** modal bridging to the pre-scanned Bilişim Vadisi Main Stage (`187.3 m² · 1:1`) live 3D studio (`https://studio.116.203.199.145.sslip.io/?lang=<lang>`).
+1. **Hero + Try Free Bridge**: "Try every brand in your own room", brand strip (Mudo · Vivense · Tepe Home · Kelebek), primary **Try Free / Ücretsiz Dene** modal bridging to the pre-scanned Bilişim Vadisi Main Stage (`187.3 m² · 1:1`) live 3D studio (`https://studio.inscribi.com/?lang=<lang>`).
 2. **Two sides**: Shoppers (free, multi-brand 1:1 room try-on, live TRY price comparison, buy straight from each brand) and Furniture Brands (white-glove 1:1 3D onboarding from existing photos, direct store checkout, fewer returns).
 3. **Shop every brand**: Your Room Summary with estimated room total, store subtotals, centimeter fit badges, and direct per-brand product links.
 4. **How it works**: LiDAR smartphone scan → cross-brand price/style filtering & centimeter fit check → mobile 3D studio & Live QR 2D remote collaboration.

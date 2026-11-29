@@ -10,9 +10,9 @@ Built for the **e2vc × fal.ai × Terminal Istanbul Generative Media Hackathon**
 
 ## Live Demo
 
-- **3D Studio (English):** [`https://studio.116.203.199.145.sslip.io/?lang=en`](https://studio.116.203.199.145.sslip.io/?lang=en)
-- **3D Studio with Event Layouts (`?presets=1`):** [`https://studio.116.203.199.145.sslip.io/?lang=en&presets=1`](https://studio.116.203.199.145.sslip.io/?lang=en&presets=1)
-- **Product Promo Site (English):** [`https://architect.116.203.199.145.sslip.io/?lang=en`](https://architect.116.203.199.145.sslip.io/?lang=en)
+- **3D Studio (English):** [`https://studio.inscribi.com/?lang=en`](https://studio.inscribi.com/?lang=en)
+- **3D Studio with Event Layouts (`?presets=1`):** [`https://studio.inscribi.com/?lang=en&presets=1`](https://studio.inscribi.com/?lang=en&presets=1)
+- **Product Promo Site (English):** [`https://architect.inscribi.com/?lang=en`](https://architect.inscribi.com/?lang=en)
 
 ---
 
