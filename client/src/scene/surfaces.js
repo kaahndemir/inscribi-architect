@@ -811,6 +811,12 @@ export function createSurfacesController({
     setCurtainClosure,
     resetAll,
     getState,
+    /** Solid interior wall panels (same set the Room & Light wall finishes use). target: "all" or a wall index. */
+    getWallMeshes: (target = "all") => {
+      refreshTargets();
+      const keys = target === "all" ? [...wallMeshesByIndex.keys()] : [String(target)];
+      return keys.flatMap((k) => wallMeshesByIndex.get(k) || []);
+    },
     getRugGroup: () => rugRoot,
     getCurtainGroup: () => curtainRoot,
     refreshTargets,

@@ -6238,6 +6238,8 @@ async function boot() {
 
   const api = {
     state,
+    renderer, // exposed for Faz 0 / Agent 6 render harnesses (exposure + canvas capture)
+    scene,
     perspCam,
     orthoCam,
     orbitControls,
